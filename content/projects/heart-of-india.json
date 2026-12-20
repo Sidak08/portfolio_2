@@ -1,0 +1,14 @@
+{
+  "title": "Heart of India Ordering Platform",
+  "categories": ["Full Stack"],
+  "technologies": ["Next.js", "TypeScript", "Google Sheets", "Playwright"],
+  "summary": "Online pickup ordering for a Brampton restaurant, from customizable dishes to kitchen notifications.",
+  "sections": {
+    "Checkout reliability": "A retry after a slow response could send the same order to the kitchen twice. I made ordering idempotent and validated prices on the server so clients cannot set the total.",
+    "Operations": "Private tracking lets guests check an order without creating an account. Web push alerts staff to incoming orders through the operator dashboard.",
+    "Protection and testing": "I added rate limiting and a Content Security Policy. Test coverage includes 38 automated tests and 73 cross-browser Playwright scenarios."
+  },
+  "featured": 2,
+  "status": "In production",
+  "role": "Full-Stack Web Developer"
+}

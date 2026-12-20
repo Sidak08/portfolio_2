@@ -1,0 +1,20 @@
+{
+  "title": "AI Que Cards",
+  "categories": ["Artificial Intelligence", "Hackathons"],
+  "technologies": [
+    "JavaScript",
+    "React",
+    "MediaPipe",
+    "Next.js",
+    "Vercel",
+    "Expo"
+  ],
+  "summary": "A 24-hour GDSC Hacks project that turns lecture audio into interactive study materials.",
+  "sections": {
+    "Study flow": "The app transcribes lecture audio and generates flashcards from the transcript. MediaPipe hand gestures let students control the cards during review."
+  },
+  "github": "https://github.com/Sidak08/AIQueCards",
+  "status": "Hackathon prototype",
+  "role": "Developer",
+  "live": "https://ai-que-cards.vercel.app/"
+}

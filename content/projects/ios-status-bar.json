@@ -1,0 +1,15 @@
+{
+  "title": "iOS Status Bar",
+  "categories": ["Mobile", "Open Source"],
+  "technologies": ["React Native", "JavaScript", "npm", "Expo", "GitHub"],
+  "summary": "An open-source React Native package for controlling the background color of the iOS status bar.",
+  "sections": {
+    "Maintenance": "I documented the package, investigated community bug reports and shipped fixes and feature updates through npm.",
+    "Reach": "More than 3,000 downloads."
+  },
+  "github": "https://github.com/Sidak08/Status-Bar",
+  "featured": 4,
+  "status": "Published",
+  "role": "Maintainer",
+  "npm": "https://www.npmjs.com/package/ios-status-bar"
+}

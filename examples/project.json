@@ -1,0 +1,13 @@
+{
+  "title": "EMNIST Character Classifier",
+  "categories": ["Artificial Intelligence", "Machine Learning"],
+  "technologies": ["Python", "PyTorch", "CUDA", "EMNIST"],
+  "summary": "A neural network for recognizing handwritten letters and digits across 62 EMNIST ByClass classes.",
+  "sections": {
+    "Architecture": "Two convolutional blocks extract features. Each uses batch normalization, ReLU and max pooling. Adaptive average pooling feeds a two-layer multilayer perceptron.",
+    "Training": "The installable Python module loads the dataset automatically and trains with AdamW and cross-entropy loss. Configurable checkpoints and architecture tests support reproducible runs on CPU and CUDA."
+  },
+  "github": "https://github.com/Sidak08/convolutional_multilayer_perceptron",
+  "featured": 1,
+  "role": "Developer"
+}

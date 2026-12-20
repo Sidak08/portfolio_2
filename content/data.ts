@@ -1,0 +1,39 @@
+import fs from "node:fs";
+import { z } from "zod";
+const str = z.string().trim().min(1),
+  list = z.array(str).min(1),
+  link = z.url({ protocol: /^https$/ }).optional();
+const schema = z.strictObject({
+  slug: str.regex(/^[a-z0-9-]+$/),
+  title: str,
+  summary: str,
+  technologies: list,
+  categories: list,
+  featured: z.number().positive().optional(),
+  tags: list.optional(),
+  role: str.optional(),
+  status: str.optional(),
+  github: link,
+  live: link,
+  npm: link,
+  sections: z.record(str, str).optional(),
+  screenshots: z
+    .array(z.object({ src: str.regex(/^\/projects\//), alt: str }))
+    .optional(),
+});
+export type Project = z.infer<typeof schema>;
+const root = process.cwd() + "/content/projects";
+export const projects = fs
+  .readdirSync(root)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) =>
+    schema.parse({
+      ...JSON.parse(fs.readFileSync(root + "/" + f, "utf8")),
+      slug: f.slice(0, -5),
+    }),
+  )
+  .sort(
+    (a, b) =>
+      (a.featured ?? Infinity) - (b.featured ?? Infinity) ||
+      a.title.localeCompare(b.title),
+  );

@@ -1,0 +1,48 @@
+# Sidak Singh · sidak.dev
+
+A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail or use the glowing storefront marker to open the restaurant case study. The header controls motion, optional rain audio and the command palette (⌘K or Ctrl+K). Volume and motion preferences are local. Audio starts muted on each page load.
+
+## Run locally
+
+Use Node 24 and npm. No credentials, database or environment variables are needed.
+
+    npm ci
+    npm run dev
+
+Open http://localhost:3000. Run a production build with the following commands.
+
+    npm run build
+    npm start -- -p 3100
+
+Open http://localhost:3100. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
+
+    npx playwright install chromium firefox webkit
+    npm test
+
+Tests cover the production routes, browser history, keyboard commands, mobile menu, filtering, missing artwork, motion controls, audio and clipboard in Chromium, a 60-entry search fixture and a Chromium axe audit. Screenshots go to qa/. The local Lighthouse summary in qa/lighthouse.json is one simulated mobile run against localhost. Field INP and device-specific frame rates remain unmeasured.
+
+## Add a project
+
+Copy examples/project.json to content/projects/my-project.json. Replace the example content and remove optional keys you cannot verify. The filename is the unique lowercase, hyphenated URL slug. Supply title, summary and nonempty arrays for technologies and categories. Use existing category spellings where possible. Search also checks tags and section text.
+
+Optional fields include role, status, tags, github, live, npm, sections, featured and screenshots. Links require HTTPS. Use a canonical npm package URL for the install command. The sections object maps each heading to its paragraph, in reading order. Each screenshot has src and alt fields. Place permitted images under public/projects/my-project/ and reference them as /projects/my-project/filename.webp. Record their rights in ASSETS.md.
+
+A positive featured number sets display order. The first five appear on the billboard. The résumé lists all featured projects. Omit featured for ordinary entries. Related links use shared categories. Rebuild to validate the content and refresh the archive, generated routes and sitemap. Restart the dev server if a new file does not appear.
+
+## Maintain the profile
+
+Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. Set resume in content/profile.ts to /documents/resume.pdf after placing the supplied file in public/documents/. The HTML version at /resume remains printable.
+
+## Replace scenery
+
+Keep originals and licence evidence. Update ASSETS.md, the footer and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, featured images in app/billboard.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
+
+## Deployment
+
+After owner authorization, import the repository into Vercel using the Next.js preset, Node 24 and the default output settings. Use a protected preview to verify navigation, media rights, contact links, printable résumé and canonical URLs. Promote only with explicit approval. The intended canonical origin is https://sidak.dev in app/layout.tsx, app/page.tsx, app/sitemap.ts and app/robots.ts. No deployment or DNS changes are part of local setup.
+
+## Scope and research
+
+The public Spritefolio listing informed the environmental navigation. Rauno Freiberg, Emil Kowalski, Takuya Matsuyama, Bruno Simon and Brittany Chiang informed the interaction and reading hierarchy. Reference access was through public pages and listings, without an exhaustive hands-on interaction review. The asset search covered the six suggested itch.io listings, OpenGameArt, CraftPix, Lospec, GameDev Market, public repositories and The Spriters Resource for reference. The 2017 street archive supplied independently licensed source layers. Other packs lacked a matching visual style, clear provenance or suitable freely available layers.
+
+The portfolio uses one nighttime street and skyline. About and AI Lab are reading and technical sections. The arcade uses a featured project selector. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.

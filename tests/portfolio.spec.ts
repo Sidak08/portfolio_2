@@ -1,0 +1,107 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { projects } from "../content/data";
+test("tour", async ({ page: p, browserName }) => {
+  await p.goto("/");
+  await expect(p.locator("body")).toHaveClass("paused");
+  await p.keyboard.press("Control+k");
+  await expect(p.getByRole("dialog")).toBeVisible();
+  await p.keyboard.press("ArrowDown");
+  await p.keyboard.press("Escape");
+  await p.locator(".spot").click();
+  await expect(p.locator("h1")).toContainText("Heart of India");
+  await p.goBack();
+  await p.locator(".primary").click();
+  await p.getByRole("button", { name: "Mobile", exact: true }).click();
+  await expect(p.locator("#projects .row")).toHaveCount(1);
+  await p.getByRole("button", { name: "All", exact: true }).click();
+  await p.locator("#search").fill("CUDA");
+  await p.locator("#projects .row").click();
+  await expect(p).toHaveURL(/emnist/);
+  await p.goto("/#lab");
+  await p.locator("#lab summary").first().click();
+  await p.goto("/resume");
+  await expect(p.locator(".print")).toBeVisible();
+  if (browserName === "chromium") {
+    await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await p.goto("/#contact");
+    await p.getByRole("button", { name: "Copy email" }).click();
+    expect(await p.evaluate(() => navigator.clipboard.readText())).toBe(
+      "SidakSingh318@gmail.com",
+    );
+    await p.getByLabel("Rain sound").click();
+    await expect(p.getByLabel("Rain volume")).toBeVisible();
+    await p.getByLabel("Rain sound").click();
+  }
+});
+test("screens", async ({ page: p, browserName }) => {
+  await p.goto("/");
+  for (const [width, height] of [
+    [1440, 900],
+    [768, 1024],
+    [390, 844],
+    [320, 650],
+    [375, 800],
+    [430, 932],
+    [1280, 720],
+    [1536, 960],
+    [1728, 1117],
+    [1920, 1080],
+    [2560, 1440],
+    [2560, 1080],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.evaluate(() => document.fonts.ready);
+    if ([1440, 768, 390, 320].includes(width))
+      await p.screenshot({ path: "qa/" + browserName + width + ".png" });
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+      String(width),
+    ).toBe(width);
+  }
+  await p.setViewportSize({ width: 320, height: 700 });
+  await p.getByLabel("Menu").click();
+  await p.locator("nav").getByText("About").click();
+  await expect(p).toHaveURL(/#about/);
+});
+test("routes", async ({ request }) => {
+  for (const p of projects)
+    expect((await request.get("/projects/" + p.slug)).ok()).toBeTruthy();
+  expect((await request.get("/projects/unknown")).status()).toBe(404);
+});
+test("fallback", async ({ page: p }) => {
+  await p.route("**/art/**", (r) => r.abort());
+  await p.goto("/");
+  await p.getByRole("link", { name: "View Résumé" }).click();
+  await expect(p.locator("h1")).toHaveText("Sidak Singh");
+});
+test("audit", async ({ page: p, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await p.goto("/");
+  const violations = (await new AxeBuilder({ page: p }).analyze()).violations;
+  expect(violations.map((v) => [v.id, v.nodes[0].target])).toEqual([]);
+});
+import { searchProjects } from "../content/search";
+test("large archive with sparse entries", () => {
+  const items = Array.from({ length: 60 }, (_, i) => ({
+    slug: "item-" + i,
+    title: "Item " + i,
+    summary: "A summary",
+    technologies: ["Rust"],
+    categories: ["Hardware"],
+  }));
+  expect(searchProjects(items, "rust", "Hardware").results).toHaveLength(60);
+  expect(searchProjects(items, "item 59", "All").results).toHaveLength(1);
+  expect(searchProjects(items, "", "All").filters).toEqual(["All", "Hardware"]);
+});
+test("motion preference and discovery", async ({ page: p }) => {
+  await p.goto("/");
+  await p.getByLabel("Enable animations").click();
+  await expect(p.locator(".scene i").first()).toHaveCSS("transform", /matrix/);
+  await p.getByLabel("Pause animations").click();
+  await expect(p.locator(".scene i").first()).toHaveCSS("transform", "none");
+  await p.locator(".clock").click();
+  await expect(p.locator(".clock")).toContainText("Badminton");
+  await p.getByLabel("Next featured project").click();
+  await expect(p.locator(".bill a")).toContainText(projects[1].title);
+});

@@ -1,0 +1,11 @@
+{
+  "title": "UNI-Sign",
+  "categories": ["Artificial Intelligence", "Machine Learning"],
+  "technologies": ["JavaScript", "React", "MediaPipe", "Node.js", "TensorFlow"],
+  "summary": "A computer vision prototype for converting recognized hand signs into text.",
+  "sections": {
+    "Accessibility and scope": "Recognized signs become text that can be translated into other languages. The prototype handles individual signs and does not interpret continuous sign-language conversations."
+  },
+  "status": "Prototype",
+  "role": "Developer"
+}

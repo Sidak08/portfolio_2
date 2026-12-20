@@ -1,0 +1,14 @@
+{
+  "title": "Reservation Management System",
+  "categories": ["Full Stack"],
+  "technologies": ["Next.js", "React", "TypeScript", "MongoDB", "Stripe"],
+  "summary": "A reservation and point-of-sale platform for restaurants and venues.",
+  "sections": {
+    "Layout and bookings": "The venue editor lets operators rearrange seating, manage guests and handle bookings from a dashboard. Customers use a dedicated booking URL.",
+    "Payments": "Stripe handles payment processing. Webhooks bring payment events back to the application backend. MongoDB stores application data.",
+    "Scope": "Approximately 8,900 lines across 96 files, covering frontend, backend and deployment workflows."
+  },
+  "github": "https://github.com/Sidak08/RsvpSysNext",
+  "featured": 3,
+  "role": "Developer"
+}
