@@ -103,7 +103,9 @@ test("motion preference and discovery", async ({ page: p }) => {
   await p.locator(".clock").click();
   await expect(p.locator(".clock")).toContainText("Badminton");
   await p.getByLabel("Next featured project").click();
-  await expect(p.locator(".bill a")).toContainText(projects[1].title);
+  await expect(p.locator(".bill .slide:not([inert]) a")).toContainText(
+    projects[1].title,
+  );
 });
 test("keyboard menu, search recovery and muted audio", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -128,4 +130,34 @@ test("street controls", async ({ page }) => {
   await expect(weather).toContainText("Clear");
   await page.locator(".signal").click();
   await expect(page).toHaveURL(/#lab$/);
+});
+test("centered sections and stationary controls", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const selector of [
+      "#experience > h2",
+      "#projects > h2",
+      ".bill",
+      "#experience .row",
+      "#projects .row",
+    ]) {
+      const box = await page.locator(selector).first().boundingBox();
+      expect(Math.abs(box!.x + box!.width / 2 - width / 2)).toBeLessThan(1);
+    }
+    const next = page.getByLabel("Next featured project");
+    await next.scrollIntoViewIfNeeded();
+    const start = await next.boundingBox();
+    for (let i = 0; i < 4; i++) {
+      await next.click();
+      expect(await next.boundingBox()).toEqual(start);
+    }
+    const input = page.locator("#search");
+    await input.scrollIntoViewIfNeeded();
+    const top = (await input.boundingBox())!.y;
+    await input.fill("React");
+    expect(Math.abs((await input.boundingBox())!.y - top)).toBeLessThan(1);
+    await input.clear();
+  }
 });

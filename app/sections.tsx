@@ -31,9 +31,9 @@ export function Work() {
   return jobs.map((j) => (
     <article key={j.company} className="row">
       <small>
-        {j.period}
+        <span>{j.period}</span>
         <br />
-        {j.location}
+        <span>{j.location}</span>
       </small>
       <div>
         <h3>{j.company}</h3>

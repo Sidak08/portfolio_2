@@ -1,23 +1,17 @@
-# Homepage review
+# Interactive portfolio review
 
-Impeccable critique used two independent reviewers, one for design and one for detector and browser evidence. First pass on each variant scored 26/36 across nine applicable Nielsen heuristics. Help was inapplicable. The pixel street and real restaurant shortcut anchored the site. The repeated featured entry and a wall of mobile filters made the project archive harder to scan.
+The paired JPEGs in this directory show the original on the left and the final version on the right. The before and after folders include four viewport widths, 390, 768, 1440 and 1920. Full-page images start with a route number. In order from 0 through 11 these are home, archive, résumé, 404, AI Que Cards, Boom-Box.ai, EMNIST, Heart of India, iOS Status Bar, Reservations, Scrapyard and UNI-Sign. The motion captures show a transition in progress. The after folder also includes reverse transitions.
 
-## Audit before polish
+## Five passes
 
-|Dimension|Score|Finding|
-|---|---|---|
-|Accessibility|3/4|Menu opening left keyboard focus after the links|
-|Performance|3/4|Parallax stops offscreen. No physical device profiling|
-|Theming|3/4|Existing palette tokens coexist with local scene colors|
-|Responsive layout|3/4|Filter rows dominated a phone screen|
-|Implementation integrity|3/4|Long paragraphs and ambiguous navigation cues|
+1. Centered both sections on a shared grid, adjusted typography, softened controls and moved project search above the carousel. Baseline typing caused a 392px jump.
+2. Separated dates and locations at small widths. Restored a two-column tablet layout, adjusted heading spacing and sorted the directory alphabetically. Captures now scroll to lazy images without modifying hydration attributes.
+3. Removed cross-fading text overlap while retaining the city layer transitions. Reviewed forward and reverse animation frames.
+4. Compared the production build with the development layout. New bounds tests found a roughly 3px horizontal shift as the featured number changed.
+5. Reserved counter space. Verified centered rows and headings, stable controls and search position across four widths in three engines. Independently checked detail navigation state and synthesized touch.
 
-Total 15/20. No blocking findings. The main priorities were keyboard focus and the density of project controls.
+## Critique, audit and polish
 
-## Polish and verification
+Impeccable independent heuristic review moved from 30/36 to 34/36. The source detector and independent rendered checks found no remaining major issue. The main technical audit findings involved control movement, long text measure, inherited animation transitions and responsive metadata spacing. Reviewed the full archive and all eight detail routes. The visual hierarchy favors a single centered section heading and left-aligned descriptions. Retained the six original destinations and the scene controls after Taste flagged the number of hero labels and section count. These controls are the interactive navigation the brief requests.
 
-Opening the mobile menu focuses Home and Escape returns focus. Common filters remain visible and other categories expand on demand. Search hides the featured selector. A contextual explanation and a reset action help recover from empty results. The storefront names Heart of India. About me identifies the scroll destination. Paragraphs use a shorter measure and headings balance across lines. Navigation uses larger hit areas. The command launcher uses a search icon on phones.
-
-The final changed-file detector returned no findings. Chromium axe and Playwright ran locally, with automated screenshots from Chromium, WebKit and Firefox. Desktop and mobile screenshots were also reviewed visually. These are browser emulations. Physical devices and screen-reader speech were not tested.
-
-Interactive-specific checks covered weather cycling, keyboard activation and scene navigation. The weather control now exposes its visible label in its accessible name.
+28 Playwright checks passed. Two Chromium-only axe checks were skipped on other engines. No unexpected browser console errors or horizontal overflow in the final Chromium capture sweep. Lighthouse is a local simulated mobile run. Physical devices, screen-reader speech and field performance remain unverified. The skyline is licensed environmental artwork. No unverified inference outputs or customer examples were added.

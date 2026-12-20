@@ -26,7 +26,7 @@ export default async function Page({ params }: Props) {
     )
     .slice(0, 3);
   return (
-    <div className="block detail">
+    <div className="block detail caseStudy">
       <a href="/#projects">← Projects</a>
       <h1>{p.title}</h1>
       <small>
@@ -35,6 +35,9 @@ export default async function Page({ params }: Props) {
       <p>{p.summary}</p>
       <strong>{p.technologies.join(" · ")}</strong>
       <div className="links">
+        {p.slug === "emnist" && (
+          <a href="/#lab">Explore the layers in AI Lab</a>
+        )}
         {p.github && <a href={p.github}>Source ↗</a>}
         {p.live && <a href={p.live}>Live site ↗</a>}
         {p.npm && <a href={p.npm}>npm ↗</a>}

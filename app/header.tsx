@@ -119,7 +119,7 @@ export default function Header() {
               .filter(
                 (s) =>
                   (document
-                    .querySelector(url(s).slice(1))
+                    .getElementById(url(s).slice(2))
                     ?.getBoundingClientRect().top ?? Infinity) <
                   innerHeight * 0.55,
               )

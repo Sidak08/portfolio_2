@@ -41,64 +41,74 @@ export function Archive({ items }: { items: Project[] }) {
   );
   return (
     <>
+      <div className="archiveBar">
+        <input
+          id="search"
+          type="search"
+          aria-label="Search projects"
+          placeholder="Search projects or technologies…"
+          value={term}
+          onChange={(e) => search(e.target.value)}
+        />
+        <div className="filters">
+          {visible.map((f) => (
+            <button
+              key={f}
+              aria-pressed={filter === f}
+              onClick={() => select(f)}
+            >
+              {f}
+            </button>
+          ))}
+          {filters.some((f) => !quick.includes(f)) && (
+            <button
+              className="more"
+              aria-expanded={more}
+              onClick={() => expand(!more)}
+            >
+              {more ? "Fewer filters" : "More filters"}
+            </button>
+          )}
+        </div>
+      </div>
       {!active && (
         <Billboard items={items.filter((p) => p.featured).slice(0, 5)} />
       )}
-      <input
-        id="search"
-        type="search"
-        aria-label="Search projects"
-        placeholder="Search projects or technologies…"
-        value={term}
-        onChange={(e) => search(e.target.value)}
-      />
-      <div className="filters">
-        {visible.map((f) => (
-          <button key={f} aria-pressed={filter === f} onClick={() => select(f)}>
-            {f}
-          </button>
-        ))}
-        {filters.some((f) => !quick.includes(f)) && (
+      <div className="resultStatus">
+        <small aria-live="polite">
+          {results.length
+            ? results.length + (results.length === 1 ? " project" : " projects")
+            : "No projects match " +
+              (term ? "“" + term + "”" : "") +
+              (filter !== "All" ? " in " + filter : "") +
+              "."}
+        </small>
+        {active && (
           <button
-            className="more"
-            aria-expanded={more}
-            onClick={() => expand(!more)}
+            className="reset"
+            onClick={() => {
+              search("");
+              select("All");
+              document.getElementById("search")?.focus();
+            }}
           >
-            {more ? "Fewer filters" : "More filters"}
+            Clear search and filters
           </button>
         )}
       </div>
-      <small aria-live="polite">
-        {results.length
-          ? results.length + (results.length === 1 ? " project" : " projects")
-          : "No projects match " +
-            (term ? "“" + term + "”" : "") +
-            (filter !== "All" ? " in " + filter : "") +
-            "."}
-      </small>
-      {active && (
-        <button
-          className="reset"
-          onClick={() => {
-            search("");
-            select("All");
-            document.getElementById("search")?.focus();
-          }}
-        >
-          Clear search and filters
-        </button>
-      )}
-      {results.map((x) => (
-        <a className="row" key={x.slug} href={"/projects/" + x.slug}>
-          <small>{x.featured ? "Featured" : x.categories[0]}</small>
-          <div>
-            <h3>{x.title}</h3>
-            <p>{x.summary}</p>
-            <small>{x.technologies.join(" · ")}</small>
-          </div>
-          <ArrowUpRight />
-        </a>
-      ))}
+      {[...results]
+        .sort((a, b) => a.title.localeCompare(b.title, "en"))
+        .map((x) => (
+          <a className="row" key={x.slug} href={"/projects/" + x.slug}>
+            <small>{x.categories[0]}</small>
+            <div>
+              <h3>{x.title}</h3>
+              <p>{x.summary}</p>
+              <small>{x.technologies.join(" · ")}</small>
+            </div>
+            <ArrowUpRight />
+          </a>
+        ))}
     </>
   );
 }
