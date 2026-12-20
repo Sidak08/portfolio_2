@@ -790,3 +790,31 @@ footer a {
   min-height: 40px;
   min-width: 32px;
 }
+::selection{color:#08091b;background:var(--mint)}
+html{scrollbar-color:#706a95 #101023;caret-color:var(--mint)}
+body:not(.paused) :is(.primary,.row) svg{transition:transform .28s cubic-bezier(.2,1,.3,1)}
+body:not(.paused) .primary:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+body:not(.paused) .row:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}
+.actions .primary{box-shadow:0 6px 20px #00192155}
+.actions a:active{translate:0 1px}
+.clock{position:absolute;bottom:28px;right:var(--pad);font-variant-numeric:tabular-nums;min-height:44px;text-transform:none;letter-spacing:0}
+.social{bottom:30px}
+.scroll{font:14px "Geist Variable",sans-serif;text-transform:none;letter-spacing:0}
+.block h2{margin-top:0}.detail h2{margin-top:32px}
+.block>small,.row>small{letter-spacing:0;text-transform:none}
+.row>small{color:#ffc1ba}
+.filters button,.tools button,.social a{min-height:44px}
+.filters button{font:15px "Geist Variable",sans-serif;border-color:transparent}
+.filters button:hover{border-color:currentColor}
+.reset{color:var(--mint);text-decoration:underline}
+summary{font:600 18px "Geist Variable",sans-serif;line-height:1.5}
+summary:hover{color:#fff}
+details[open] summary{color:#ffc1ba}
+nav.show{max-height:calc(100svh - 64px);overflow:auto;gap:4px}
+nav.show a{padding:12px}
+nav.show [aria-current]:after{display:none}
+nav.show~.tools .volume{visibility:hidden}
+.volume{width:160px;height:44px}
+@media(max-width:700px){.scroll{display:none}.clock{bottom:22px;font-size:11px;gap:6px;padding:0}.social{bottom:22px;gap:8px}.social:after{display:none}}
+.paused *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

@@ -33,7 +33,7 @@ export default function Home() {
         <Scene />
         <div className="intro">
           <h1>
-            Sidak Singh<span>.</span>
+            Sidak Singh
           </h1>
           <h2>Full-Stack Software Engineer</h2>
           <p>
@@ -81,7 +81,7 @@ export default function Home() {
           </a>
         </div>
         <a href="#about" className="scroll">
-          Scroll to explore <ChevronsDown />
+          Explore <ChevronsDown />
         </a>
       </section>
       <Sections />

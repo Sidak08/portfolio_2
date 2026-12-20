@@ -55,7 +55,6 @@ export function Skills() {
 export function Gallery() {
   return (
     <section className="block" id="projects">
-      <small>03 / Underground arcade</small>
       <h2>Projects</h2>
       <Billboard items={projects.filter((p) => p.featured).slice(0, 5)} />
       <Archive items={projects} />
@@ -66,7 +65,6 @@ export default function Sections() {
   return (
     <>
       <section id="about" className="block">
-        <small>01 / After hours</small>
         <h2>About me</h2>
         <div className="columns">
           <div>
@@ -102,13 +100,11 @@ export default function Sections() {
         />
       </div>
       <section id="experience" className="block">
-        <small>02 / Business district</small>
         <h2>Experience</h2>
         <Work />
       </section>
       <Gallery />
       <section className="block" id="lab">
-        <small>04 / Model inspection</small>
         <h2>AI Lab</h2>
         <div className="columns">
           <div>
@@ -152,7 +148,6 @@ export default function Sections() {
         </article>
       </section>
       <section id="contact" className="block">
-        <small>05 / Toronto, Ontario</small>
         <h2>Get in touch</h2>
         <p>
           Working on developer tools, AI or robotics? I’d love to hear from you.

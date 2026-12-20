@@ -12,9 +12,9 @@ Use Node 24 and npm. No credentials, database or environment variables are neede
 Open http://localhost:3000. Run a production build with the following commands.
 
     npm run build
-    npm start -- -p 3100
+    npm start -- -p 3201
 
-Open http://localhost:3100. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
+Open http://localhost:3201. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
 
     npx playwright install chromium firefox webkit
     npm test

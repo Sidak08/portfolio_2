@@ -121,8 +121,8 @@ export default function Header() {
     document.body.classList.toggle("paused", paused);
   }, [paused]);
   return (
-    <header>
-      <a className="logo" href="/#home">
+    <header onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))open(false)}}>
+      <a onClick={()=>open(false)} className="logo" href="/#home">
         <b>&gt;_</b> sidak.dev
       </a>
       <nav className={mobile ? "show" : ""}>
@@ -146,7 +146,7 @@ export default function Header() {
           onPlay={() => play(true)}
           onPause={() => play(false)}
         />
-        <button aria-label="Rain sound" aria-pressed={playing} onClick={sound}>
+        <button title={playing?"Mute rain":"Listen to rain"} aria-label="Rain sound" aria-pressed={playing} onClick={sound}>
           {playing ? <Volume2 /> : <VolumeX />}
         </button>
         {playing && (

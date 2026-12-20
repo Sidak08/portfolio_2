@@ -50,9 +50,10 @@ export function Archive({ items }: { items: Project[] }) {
         ))}
       </div>
       <small aria-live="polite">{results.length} projects</small>
+      {results.length===0 && <button className="reset" onClick={()=>{search("");select("All")}}>Clear search and filters</button>}
       {results.map((x) => (
         <a className="row" key={x.slug} href={"/projects/" + x.slug}>
-          <small>{x.featured ? "★ Featured" : x.categories[0]}</small>
+          <small>{x.featured ? "Featured" : x.categories[0]}</small>
           <div>
             <h3>{x.title}</h3>
             <p>{x.summary}</p>
