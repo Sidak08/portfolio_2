@@ -52,12 +52,48 @@ export const achievements = [
   "First place at STEAM Works",
 ];
 export const skills = {
-  Languages: "Java, JavaScript, TypeScript, Python, Rust, HTML5, CSS3",
-  "Frontend & mobile": "React, Next.js, React Native, Tailwind CSS, Expo",
-  Backend: "Node.js, Express.js, REST APIs, Stripe, Webhooks",
-  "AI & ML":
-    "PyTorch, TensorFlow, CUDA, EMNIST, neural networks, computer vision, model evaluation, coding agents, agent harnesses, Model Context Protocol (MCP)",
-  Databases: "MongoDB, MySQL",
-  "Infrastructure & tools":
-    "Git, GitHub, GitHub Actions, Docker, Kubernetes, AWS, Vercel, CI/CD, Playwright, automated testing, Codex, Claude Code",
-};
+  Languages: [
+    "Java",
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Rust",
+    "HTML5",
+    "CSS3",
+  ],
+  "Frontend & mobile": [
+    "React",
+    "Next.js",
+    "React Native",
+    "Tailwind CSS",
+    "Expo",
+  ],
+  Backend: ["Node.js", "Express.js", "REST APIs", "Stripe", "Webhooks"],
+  "AI & ML": [
+    "PyTorch",
+    "TensorFlow",
+    "CUDA",
+    "EMNIST",
+    "neural networks",
+    "computer vision",
+    "model evaluation",
+    "coding agents",
+    "agent harnesses",
+    "Model Context Protocol (MCP)",
+  ],
+  Databases: ["MongoDB", "MySQL"],
+  "Infrastructure & tools": [
+    "Git",
+    "GitHub",
+    "GitHub Actions",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Vercel",
+    "CI/CD",
+    "Playwright",
+    "automated testing",
+    "Codex",
+    "Claude Code",
+  ],
+} as const;

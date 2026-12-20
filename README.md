@@ -50,3 +50,9 @@ The portfolio uses one nighttime street and skyline. About and AI Lab are readin
 ## Interactive branch
 
 Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. Use the lit storefront, AI Lab and Contact signs to navigate. See qa/review.md for the critique and audit.
+
+### Technical skills
+
+The About section opens with two looping skill tracks at /#skills. Page scroll adds movement in opposite directions. Drag horizontally, use the previous and next buttons, or use the arrow keys while a control has focus. Keyboard entry and manual stepping pause automatic motion. View all switches to a static categorized list. The global motion preference takes precedence.
+
+Edit the arrays in content/profile.ts for both the website and print résumé. Add a matching entry to the typed icon map in app/skills-carousel.tsx. Use an existing Lucide glyph for concepts or a licensed, transparent SVG under public/skills for a technology mark. Record any new icon source in ASSETS.md and public/credits.txt.

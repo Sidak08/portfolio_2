@@ -1,3 +1,4 @@
+import SkillsCarousel from "./skills-carousel";
 import {
   jobs,
   skills,
@@ -47,7 +48,7 @@ export function Work() {
 export function Skills() {
   return Object.entries(skills).map(([group, items]) => (
     <p key={group}>
-      <strong>{group}</strong> · {items}
+      <strong>{group}</strong> · {items.join(", ")}
     </p>
   ));
 }
@@ -83,10 +84,7 @@ export default function Sections() {
             <Study />
           </div>
         </div>
-        <details>
-          <summary>Technical skills & tools</summary>
-          <Skills />
-        </details>
+        <SkillsCarousel />
       </section>
       <div className="district">
         <img

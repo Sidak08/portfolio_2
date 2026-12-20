@@ -82,6 +82,7 @@ export default function Header() {
         } else location.assign("/projects#search");
       },
     ],
+    ["Technical skills & tools", () => location.assign("/#skills")],
     ["GitHub", () => location.assign(github)],
     ["LinkedIn", () => location.assign(linkedin)],
     ["View résumé", () => location.assign(resume)],
@@ -105,11 +106,14 @@ export default function Header() {
   const [active, set] = useState("Home"),
     [paused, pause] = useState(false);
   useEffect(() => {
-    pause(
-      localStorage.motion
-        ? localStorage.motion === "off"
-        : matchMedia("(prefers-reduced-motion: reduce)").matches,
-    );
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    function syncPreference() {
+      pause(
+        localStorage.motion ? localStorage.motion === "off" : motion.matches,
+      );
+    }
+    syncPreference();
+    motion.addEventListener("change", syncPreference);
     function scroll() {
       set(
         document.getElementById("contact") &&
@@ -129,7 +133,10 @@ export default function Header() {
     }
     scroll();
     window.addEventListener("scroll", scroll);
-    return () => window.removeEventListener("scroll", scroll);
+    return () => {
+      motion.removeEventListener("change", syncPreference);
+      window.removeEventListener("scroll", scroll);
+    };
   }, []);
   useEffect(() => {
     document.body.classList.toggle("paused", paused);
