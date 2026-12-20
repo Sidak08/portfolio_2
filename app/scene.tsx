@@ -14,6 +14,7 @@ export default function Scene() {
       layers = el.querySelectorAll("i"),
       canvas = el.querySelector("canvas")!,
       ctx = canvas.getContext("2d")!;
+    let inView = false;
     let x = 0,
       y = 0,
       a = 0,
@@ -34,15 +35,11 @@ export default function Scene() {
     function draw(t: number) {
       id = 0;
       if (document.hidden) return;
-      if (
-        scrollY > el.clientHeight ||
-        document.body.classList.contains("paused")
-      ) {
-        if (last) {
-          layers.forEach((l) => (l.style.transform = ""));
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          last = 0;
-        }
+      if (!inView || document.body.classList.contains("paused")) {
+        // The first transform can be applied before the throttled rain frame.
+        layers.forEach((l) => (l.style.transform = ""));
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        last = 0;
         return;
       }
       id = requestAnimationFrame(draw);
@@ -88,7 +85,12 @@ export default function Scene() {
     function visibility() {
       if (!document.hidden && !id) draw(performance.now());
     }
-    const observer = new IntersectionObserver(visibility);
+    // Use the same visibility signal to stop and restart the loop. A rapid
+    // footer-to-home jump can happen entirely between observer deliveries.
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      visibility();
+    });
     observer.observe(el);
     const motion = new MutationObserver(visibility);
     motion.observe(document.body, {
@@ -107,7 +109,7 @@ export default function Scene() {
     tick();
     const timer = setInterval(tick, 10000);
     window.addEventListener("pointermove", move);
-    draw(0);
+
     return () => {
       observer.disconnect();
       motion.disconnect();

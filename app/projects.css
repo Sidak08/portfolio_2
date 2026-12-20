@@ -1,0 +1,610 @@
+.preferences {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 20px;
+  font-size: 14px;
+  color: #d7daeb;
+}
+.preferences kbd {
+  font: 13px var(--mono);
+  color: var(--sunset);
+}
+@media print {
+  .preferences {
+    display: none;
+  }
+}
+@media (min-width: 961px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  header .tools {
+    justify-self: end;
+  }
+  header .logo {
+    justify-self: start;
+  }
+  nav {
+    gap: clamp(17px, 2vw, 38px);
+  }
+}
+
+/* Keep the space between lit surfaces independent of their inner padding. */
+.panel {
+  --x: 0;
+  --y: 0;
+  --light: var(--accent);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--panel);
+  margin: 0;
+  transition:
+    box-shadow 0.32s,
+    border-color 0.25s,
+    background-color 0.32s;
+}
+.panel.row + .panel.row {
+  margin-top: 20px;
+}
+.stack,
+.projectActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.stack {
+  list-style: none;
+  padding: 0;
+  gap: 10px 19px;
+  color: #e0deee;
+  font:
+    14px/1.5 "Geist Variable",
+    sans-serif;
+  margin: 20px 0 0;
+}
+.stack li,
+.projectActions a,
+.openResume {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.stack svg {
+  color: var(--light);
+}
+.stack :is(img, svg) {
+  object-fit: contain;
+  transition: transform 0.25s;
+}
+.stack li:hover :is(img, svg) {
+  transform: translateY(-2px) scale(1.14);
+}
+#experience .panel {
+  border: 1px solid #9ed9ff25;
+  padding: clamp(20px, 3vw, 36px);
+  background: #101e3366;
+  overflow: hidden;
+}
+#experience .panel:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    440px circle at calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%),
+    #589dff25,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.38s;
+}
+#experience .panel:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  height: 72%;
+  width: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+#experience .panel h3 {
+  transition:
+    color 0.25s,
+    transform 0.32s;
+}
+#experience .panel:hover {
+  background-color: #12233b;
+  border-color: #74cfff80;
+}
+#experience .panel:hover:before {
+  opacity: 1;
+}
+#experience .panel:hover:after {
+  transform: scaleY(1);
+}
+#experience .panel:hover h3 {
+  color: #b5e4ff;
+}
+@media (min-width: 901px) {
+  #experience .row {
+    grid-template-columns: minmax(160px, 21%) 1fr;
+  }
+}
+/* The skyline is already separated by the artist into depth planes. */
+.project {
+  --gutter: clamp(24px, 3vw, 38px);
+  display: block;
+  overflow: hidden;
+  background: #100f22;
+  padding: var(--gutter);
+}
+.vista,
+.vista:after,
+.vista img,
+.sign {
+  position: absolute;
+  pointer-events: none;
+}
+.vista {
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.vista img {
+  inset: -7% -4% auto auto;
+  width: 78%;
+  height: 114%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  transition: transform 0.46s cubic-bezier(0.18, 0.7, 0.3, 1);
+}
+.vista img:first-child {
+  --speed: 4px;
+}
+.vista img:nth-child(2) {
+  --speed: 10px;
+}
+.vista img:nth-child(3) {
+  --speed: 19px;
+}
+.vista:after {
+  content: "";
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #100f22 27%,
+      #100f22e8 47%,
+      #100f2280 64%,
+      transparent 84%
+    ),
+    linear-gradient(transparent 66%, #100f2255);
+}
+.sign {
+  right: 0;
+  top: 0;
+  width: 31%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  --speed: -13px;
+  z-index: 1;
+  transition: transform 0.38s ease-out;
+  filter: drop-shadow(0 4px 0 #0e092d88) drop-shadow(0 0 14px var(--light));
+}
+.sign i {
+  width: clamp(82px, 10vw, 125px);
+  aspect-ratio: 1;
+  mask: center/contain no-repeat;
+  background: color-mix(in srgb, var(--light) 54%, white);
+  transition:
+    transform 0.4s,
+    background-color 0.3s;
+}
+.project:is(:hover, :focus-within) .sign i {
+  background: #fff;
+}
+.project.row:is(:hover, :focus-within),
+.bill:is(:hover, :focus-within) {
+  box-shadow:
+    0 0 0 1px var(--light),
+    0 8px 15px #09081966;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  body:not(.paused) .project :is(.vista img, .sign) {
+    transform: translate3d(
+      calc(var(--x) * var(--speed)),
+      calc(var(--y) * var(--speed) * 0.7),
+      0
+    );
+  }
+  body:not(.paused) .project:hover .sign i {
+    transform: scale(1.12) rotate(-4deg);
+  }
+  body:not(.paused) .project:hover h3 svg {
+    transform: translate(4px, -4px);
+  }
+}
+.description {
+  width: 63%;
+  overflow-wrap: anywhere;
+}
+.description small {
+  color: var(--light);
+  display: block;
+  margin-bottom: 8px;
+}
+.project h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.15vw, 30px);
+}
+.project h3 a:not(.row) {
+  color: white;
+}
+.project h3 a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--panel);
+}
+.project h3 a:focus-visible {
+  outline: none;
+}
+.project h3 a:focus-visible:after {
+  outline: 3px solid var(--light);
+  outline-offset: -4px;
+}
+.project h3 a:hover {
+  text-decoration: none;
+  color: var(--light);
+}
+.project h3 svg {
+  color: var(--light);
+  width: 0.78em;
+  height: 0.78em;
+  vertical-align: -0.08em;
+  transition: transform 0.35s;
+}
+.project p {
+  color: #e6e3f0;
+  line-height: 1.55;
+  margin: 10px 0 0;
+  font-size: clamp(16px, 1.4vw, 18px);
+}
+.projectActions {
+  gap: 0 20px;
+  margin: 14px 0 -10px;
+}
+.projectActions a:not(.row) {
+  position: relative;
+  min-height: 44px;
+  color: var(--light);
+  font-size: 15px;
+  font-weight: 550;
+}
+.projectActions svg {
+  width: 16px;
+  height: 16px;
+}
+.projectActions a:hover {
+  color: white;
+}
+.masthead {
+  margin: 24px 0;
+}
+.masthead h1,
+.slide h3 {
+  font: clamp(44px, 5vw, 68px)/0.94 var(--pixel);
+  margin: 0 0 16px;
+  color: white;
+}
+.slide h3 svg {
+  vertical-align: -0.14em;
+}
+.masthead h1 {
+  font-size: clamp(42px, 4vw, 56px);
+}
+/* All slides share the tallest slide's footprint, even while animating. */
+.bill {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--panel);
+  overflow: hidden;
+  background: #100f22;
+  margin: 0 0 48px;
+  transition: box-shadow 0.3s;
+  --light: var(--pink);
+}
+.progress {
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background: var(--accent);
+  transform-origin: left;
+  animation: timer linear;
+  pointer-events: none;
+}
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.archiveHeading {
+  font: clamp(34px, 3vw, 44px)/1 var(--pixel);
+  margin: 0 0 20px;
+}
+.bill .tools {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 3vw, 38px);
+  top: 28px;
+  gap: 10px;
+}
+.bill .tools small {
+  color: #e6e2ef;
+  text-align: center;
+  min-width: 132px;
+}
+.bill button {
+  justify-content: center;
+  width: 44px;
+  background: #101225bd;
+  border: 1px solid #d1d6ff55;
+}
+.bill button:hover {
+  border-color: var(--accent);
+}
+.slides {
+  display: grid;
+}
+.slide {
+  grid-area: 1/1;
+  min-width: 0;
+  padding-top: 100px;
+  transition: opacity 0.45s;
+  visibility: visible;
+}
+.slide[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+  pointer-events: none;
+}
+.slide .description {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 0.2s 0.08s;
+}
+/* Dissolve scenery, but clear the old words before revealing the next title. */
+.slide[inert] .description {
+  opacity: 0;
+  transition:
+    opacity 0.075s,
+    transform 0s 0.075s;
+  transform: translateY(12px);
+}
+.slide .sign i {
+  width: clamp(100px, 14vw, 168px);
+}
+.slide p {
+  margin-top: 12px;
+}
+.project.row {
+  border: 0;
+}
+.resultStatus {
+  margin-bottom: 12px;
+}
+#resume,
+nav a[href="/#resume"] {
+  --accent: #eda6ff;
+}
+#resume {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 0 40px;
+  align-items: center;
+  background:
+    linear-gradient(100deg, #110e22 6%, #1f112ec9 43%, #18142e42),
+    url("/art/back-buildings.png") center 48% / cover;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+#resume h2 {
+  align-self: end;
+  margin: 0 0 24px;
+}
+.openResume {
+  justify-self: start;
+  align-self: start;
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 550;
+}
+.document {
+  grid-area: 1/2/3/3;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 466px);
+  justify-self: center;
+  image-rendering: auto;
+}
+.document:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: #d3cbeb;
+  transform: rotate(5deg);
+  box-shadow: 0 10px 24px #09061b70;
+}
+.document .paper:not(.row),
+.document object {
+  display: block;
+  background: #fffefa;
+  color: #242234;
+  box-shadow: 0 20px 48px #09061baa;
+  width: 100%;
+  border-radius: 2px;
+  font:
+    clamp(12px, 1.1vw, 15px)/1.55 "Geist Variable",
+    sans-serif;
+}
+.document object {
+  aspect-ratio: 8.5/11;
+}
+.document .paper {
+  padding: 10%;
+  transform: rotate(-3deg);
+  transition: transform 0.42s;
+}
+.document .paper:hover,
+.document .paper:focus-visible {
+  text-decoration: none;
+  transform: rotate(0) translateY(-5px);
+}
+.paper > b:first-child {
+  font-size: 2em;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 900px) {
+  .openResume {
+    font-size: 16px;
+  }
+  .paperDate {
+    display: none;
+  }
+}
+.paper h3 {
+  font-size: 1.1em;
+  margin: 1.18em 0 0.42em;
+  border-bottom: 1px solid;
+  padding-bottom: 0.25em;
+}
+.paperDate {
+  color: inherit;
+  white-space: nowrap;
+}
+.paper div:has(b) {
+  margin-top: 0.65em;
+}
+@media (max-width: 900px) {
+  .description {
+    width: 70%;
+  }
+  .sign {
+    width: 27%;
+  }
+  .vista:after {
+    background: linear-gradient(
+      90deg,
+      #100f22 28%,
+      #100f22dc 58%,
+      #100f2290 71%,
+      transparent 87%
+    );
+  }
+}
+@media (max-width: 700px) {
+  .description {
+    width: auto;
+  }
+  .project {
+    --gutter: 20px;
+  }
+  .vista {
+    height: 140px;
+  }
+  .vista img {
+    width: 116%;
+    height: 124%;
+    right: -8%;
+    top: -10%;
+    object-position: 50% 44%;
+  }
+  .vista:after {
+    background: linear-gradient(transparent 20%, #100f22 99%);
+  }
+  .sign {
+    width: 100%;
+    height: 84%;
+    align-items: center;
+  }
+  .sign i,
+  .slide .sign i {
+    width: 76px;
+  }
+  .project:has(.vista) {
+    padding-top: 132px;
+  }
+  .slide:has(.vista),
+  .slide {
+    padding-top: 204px;
+  }
+  .slide .vista {
+    height: 166px;
+  }
+  .slide h3,
+  .masthead h1 {
+    font-size: clamp(36px, 10vw, 46px);
+  }
+  .project h3 svg {
+    width: 0.7em;
+    height: 0.7em;
+  }
+  .bill {
+    margin-bottom: 32px;
+  }
+  .bill .tools {
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    top: 138px;
+    gap: 4px;
+  }
+  .bill .tools small {
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  .stack,
+  .projectActions {
+    column-gap: 14px;
+  }
+  .stack {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  #resume {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline: 9vw;
+  }
+  #resume h2,
+  .openResume {
+    align-self: center;
+    margin: 0;
+  }
+  .document {
+    margin: 18px 0;
+  }
+  .document .paper:not(.row) {
+    font-size: clamp(12px, 3.5vw, 15px);
+    padding: 8%;
+  }
+}

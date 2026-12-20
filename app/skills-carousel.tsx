@@ -2,71 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  Bot,
-  Braces,
   ChevronLeft,
   ChevronRight,
-  CircuitBoard,
-  ClipboardCheck,
   GalleryHorizontal,
-  Infinity as Loop,
   List,
-  Network,
   Pause,
   Play,
-  ScanEye,
-  ScanText,
-  Webhook,
-  Workflow,
-  type LucideIcon,
 } from "lucide-react";
+import { TechIcon } from "./technology";
 import { skills } from "../content/profile";
 import styles from "./skills.module.css";
 
 type Skill = (typeof skills)[keyof typeof skills][number];
-const icons: Record<Skill, string | LucideIcon> = {
-  Java: "java",
-  JavaScript: "javascript",
-  TypeScript: "typescript",
-  Python: "python",
-  Rust: "rust",
-  HTML5: "html5",
-  CSS3: "css3",
-  React: "react",
-  "Next.js": "nextjs",
-  "React Native": "react",
-  "Tailwind CSS": "tailwindcss",
-  Expo: "expo",
-  "Node.js": "nodejs",
-  "Express.js": "express",
-  "REST APIs": Braces,
-  Stripe: "stripe",
-  Webhooks: Webhook,
-  PyTorch: "pytorch",
-  TensorFlow: "tensorflow",
-  CUDA: "nvidia",
-  EMNIST: ScanText,
-  "neural networks": Network,
-  "computer vision": ScanEye,
-  "model evaluation": ClipboardCheck,
-  "coding agents": Bot,
-  "agent harnesses": Workflow,
-  "Model Context Protocol (MCP)": "mcp",
-  MongoDB: "mongodb",
-  MySQL: "mysql",
-  Git: "git",
-  GitHub: "github",
-  "GitHub Actions": "githubactions",
-  Docker: "docker",
-  Kubernetes: "kubernetes",
-  AWS: "amazonwebservices",
-  Vercel: "vercel",
-  "CI/CD": Loop,
-  Playwright: "playwright",
-  "automated testing": CircuitBoard,
-  Codex: "openai",
-  "Claude Code": "claude",
-};
 const lanes = [
   [
     ...skills.Languages,
@@ -83,21 +30,9 @@ function SkillItem({
   name: Skill;
   compact?: boolean;
 }) {
-  const Icon = icons[name];
   return (
     <li>
-      {typeof Icon === "string" ? (
-        <img
-          width="44"
-          height="44"
-          src={"/skills/" + Icon + ".svg"}
-          loading="lazy"
-          alt=""
-          draggable={false}
-        />
-      ) : (
-        <Icon aria-hidden size={40} strokeWidth={1.65} />
-      )}
+      <TechIcon name={name} size={44} />
       {compact && name === "Model Context Protocol (MCP)" ? (
         <abbr title={name}>MCP</abbr>
       ) : (

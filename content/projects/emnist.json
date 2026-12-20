@@ -9,5 +9,10 @@
   },
   "github": "https://github.com/Sidak08/convolutional_multilayer_perceptron",
   "featured": 1,
-  "role": "Developer"
+  "role": "Developer",
+  "demo": "/#lab",
+  "scene": {
+    "folder": "emnist",
+    "accent": "#aa92ff"
+  }
 }

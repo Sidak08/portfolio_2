@@ -1,6 +1,6 @@
 # Sidak Singh · sidak.dev
 
-A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail or use the glowing storefront marker to open the restaurant case study. The header controls motion, optional rain audio and the command palette (⌘K or Ctrl+K). Volume and motion preferences are local. Audio starts muted on each page load.
+A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. The header controls optional rain audio. Motion settings and the command palette (⌘K or Ctrl+K) are in the footer. Volume and motion preferences are local. Audio starts muted on each page load.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Open http://localhost:3000. Run a production build with the following commands.
     npm run build
     npm start -- -p 3202
 
-Open http://localhost:3202. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
+Open http://localhost:3202. Stop any older production server before rebuilding. The automated tests reuse port 3202 or launch the production build there.
 
     npx playwright install chromium firefox webkit
     npm test
@@ -25,7 +25,7 @@ Tests cover the production routes, browser history, keyboard commands, mobile me
 
 Copy examples/project.json to content/projects/my-project.json. Replace the example content and remove optional keys you cannot verify. The filename is the unique lowercase, hyphenated URL slug. Supply title, summary and nonempty arrays for technologies and categories. Use existing category spellings where possible. Search also checks tags and section text.
 
-Optional fields include role, status, tags, github, live, npm, sections, featured and screenshots. Links require HTTPS. Use a canonical npm package URL for the install command. The sections object maps each heading to its paragraph, in reading order. Each screenshot has src and alt fields. Place permitted images under public/projects/my-project/ and reference them as /projects/my-project/filename.webp. Record their rights in ASSETS.md.
+Optional fields include role, status, tags, github, live, demo, scene, npm, sections, featured and screenshots. Use HTTPS for external links. A demo can also point to the interactive layer walkthrough at /#lab. Use a canonical npm package URL for the install command. The sections object maps each heading to its paragraph, in reading order. Each screenshot has src and alt fields. Place permitted images under public/projects/my-project/ and reference them as /projects/my-project/filename.webp. Record their rights in ASSETS.md.
 
 A positive featured number sets display order. The first five appear on the billboard. The résumé lists all featured projects. Omit featured for ordinary entries. Related links use shared categories. Rebuild to validate the content and refresh the archive, generated routes and sitemap. Restart the dev server if a new file does not appear.
 
@@ -35,7 +35,9 @@ Edit content/profile.ts for jobs, education, achievements, skills and contact de
 
 ## Replace scenery
 
-Keep originals and licence evidence. Update ASSETS.md, the footer and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, featured images in app/billboard.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
+Keep originals and licence evidence. Update ASSETS.md, the footer and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
+
+Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview under AI Lab uses the same resume setting as the navigation links and embeds the PDF once configured.
 
 ## Deployment
 
@@ -45,14 +47,14 @@ After owner authorization, import the repository into Vercel using the Next.js p
 
 The public Spritefolio listing informed the environmental navigation. Rauno Freiberg, Emil Kowalski, Takuya Matsuyama, Bruno Simon and Brittany Chiang informed the interaction and reading hierarchy. Reference access was through public pages and listings, without an exhaustive hands-on interaction review. The asset search covered the six suggested itch.io listings, OpenGameArt, CraftPix, Lospec, GameDev Market, public repositories and The Spriters Resource for reference. The 2017 street archive supplied independently licensed source layers. Other packs lacked a matching visual style, clear provenance or suitable freely available layers.
 
-The portfolio uses one nighttime street and skyline. About and AI Lab are reading and technical sections. The arcade uses a featured project selector. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
+The portfolio uses one nighttime street and eight illustrated project skylines. About and AI Lab are reading and technical sections. The arcade uses a featured project selector. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
 
 ## Interactive branch
 
-Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. Use the lit storefront, AI Lab and Contact signs to navigate. See qa/review.md for the critique and audit.
+Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below. See qa/review.md for the critique and audit.
 
 ### Technical skills
 
 The About section opens with two looping skill tracks at /#skills. Both rows move continuously in opposite directions at 36 pixels per second. Scrolling down speeds them up and scrolling up slows them down. They ease back to cruising speed when scrolling stops. Drag horizontally, use the previous and next buttons, or use the arrow keys while a control has focus. Use the pause control to hold the current position. Hover, keyboard focus and manual stepping leave autoplay enabled. View all switches to a static categorized list. The global motion preference takes precedence.
 
-Edit the arrays in content/profile.ts for both the website and print résumé. Add a matching entry to the typed icon map in app/skills-carousel.tsx. Use an existing Lucide glyph for concepts or a licensed, transparent SVG under public/skills for a technology mark. Record any new icon source in ASSETS.md and public/credits.txt.
+Edit the arrays in content/profile.ts for both the website and print résumé. Add a matching entry to the icon map in app/technology.tsx. Use an existing Lucide glyph for concepts or a licensed, transparent SVG under public/skills for a technology mark. Record any new icon source in ASSETS.md and public/credits.txt.

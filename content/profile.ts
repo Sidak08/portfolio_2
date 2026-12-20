@@ -7,7 +7,7 @@ export const jobs = [
     "Data Annotation",
     "Full-Stack Software Engineer",
     "Remote",
-    "I turn engineering requirements into reproducible tests for AI coding agents working across multi-service repositories. I design tasks that expose failures in deployment automation, service orchestration and distributed clock synchronization. I also review authorization policies and resource planning in Cerbos.",
+    "I test how AI coding agents handle deployments, service orchestration and clock synchronization across multiple services. I build reproducible tests for failures and review authorization policies in Cerbos.",
     "Docker · Kubernetes · Git · MCP · Codex · Claude Code · Agent harnesses",
   ],
   [

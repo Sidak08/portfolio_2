@@ -124,7 +124,7 @@
   --accent: var(--lime);
 }
 .groups > div:nth-child(5) {
-  --accent: var(--mint);
+  --accent: var(--sunset);
 }
 .groups h4 {
   margin: 32px 0 24px;

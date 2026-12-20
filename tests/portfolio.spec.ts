@@ -8,7 +8,8 @@ test("tour", async ({ page: p, browserName }) => {
   await expect(p.getByRole("dialog")).toBeVisible();
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Escape");
-  await p.locator(".spot").click();
+  await p.locator(".primary").click();
+  await p.locator('#projects .row a[href="/projects/heart-of-india"]').click();
   await expect(p.locator("h1")).toContainText("Heart of India");
   await p.goBack();
   await p.locator(".primary").click();
@@ -20,7 +21,7 @@ test("tour", async ({ page: p, browserName }) => {
   await expect(p).toHaveURL(/emnist/);
   await p.goto("/#lab");
   await p.locator("#lab summary").first().click();
-  await p.goto("/resume");
+  await p.locator("#resume .openResume").click();
   await expect(p.locator(".print")).toBeVisible();
   if (browserName === "chromium") {
     await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -96,14 +97,17 @@ test("large archive with sparse entries", () => {
 });
 test("motion preference and discovery", async ({ page: p }) => {
   await p.goto("/");
-  await p.getByLabel("Enable animations").click();
+  await p.getByRole("button", { name: "Enable animations" }).click();
+  await p
+    .locator("#home")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(p.locator(".scene i").first()).toHaveCSS("transform", /matrix/);
-  await p.getByLabel("Pause animations").click();
+  await p.getByRole("button", { name: "Pause animations" }).click();
   await expect(p.locator(".scene i").first()).toHaveCSS("transform", "none");
   await p.locator(".clock").click();
   await expect(p.locator(".clock")).toContainText("Badminton");
   await p.getByLabel("Next featured project").click();
-  await expect(p.locator(".bill .slide:not([inert]) a")).toContainText(
+  await expect(p.locator(".bill .slide:not([inert]) h3 a")).toContainText(
     projects[1].title,
   );
 });
@@ -128,7 +132,12 @@ test("street controls", async ({ page }) => {
   await expect(weather).toContainText("Downpour");
   await weather.press("Enter");
   await expect(weather).toContainText("Clear");
-  await page.locator(".signal").click();
+  await expect(
+    page.locator(
+      "#home .spot, #home .signal, #home .antenna, header .cmd, header button[aria-label*='animations']",
+    ),
+  ).toHaveCount(0);
+  await page.locator('nav a[href="/#lab"]').click();
   await expect(page).toHaveURL(/#lab$/);
 });
 test("centered sections and stationary controls", async ({ page }) => {
@@ -160,4 +169,101 @@ test("centered sections and stationary controls", async ({ page }) => {
     expect(Math.abs((await input.boundingBox())!.y - top)).toBeLessThan(1);
     await input.clear();
   }
+});
+
+test("featured rotation, manual controls and independent parallax layers", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#projects");
+  const bill = page.locator(".bill");
+  await expect(bill).toBeInViewport();
+  await expect(bill).toHaveAttribute("data-project", projects[1].slug, {
+    timeout: 12000,
+  });
+  await bill.locator(".slide:not([inert])").hover();
+  await expect(bill.locator(".progress")).toHaveCount(0);
+  await page.mouse.move(1, 1);
+  await expect(bill.locator(".progress")).toHaveCount(1);
+  await page.getByLabel("Pause featured projects").click();
+  await page.getByLabel("Next featured project").click();
+  const selected = bill.locator(".slide:not([inert])");
+  await expect(selected.locator("h3")).toHaveText(projects[2].title);
+  for (const [label, href] of [
+    ["GitHub", projects[2].github],
+    ["Demo", projects[2].demo],
+    ["Try it", projects[2].live],
+  ] as const) {
+    await expect(selected.getByText(label)).toHaveAttribute("href", href!);
+  }
+  await selected.hover({ position: { x: 80, y: 180 } });
+  await expect
+    .poll(() =>
+      selected
+        .locator(".vista img")
+        .evaluateAll(
+          (els) =>
+            new Set(els.map((el) => getComputedStyle(el).transform)).size,
+        ),
+    )
+    .toBe(3);
+  await page.getByLabel("Previous featured project").click();
+  await expect(bill).toHaveAttribute("data-project", projects[1].slug);
+  await page.getByLabel("Play featured projects").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByLabel("Pause featured projects")).toHaveCount(0);
+  await expect(selected.locator(".vista img").first()).toHaveCSS(
+    "transform",
+    "none",
+  );
+});
+test("archive spacing, complete icon sets, swipe and resume preview", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#projects");
+  const bill = page.locator(".bill");
+  // Firefox desktop does not expose the Touch constructor.
+  await bill.evaluate((el) => {
+    const point = (clientX: number) => ({
+      identifier: 0,
+      clientX,
+      clientY: 160,
+    });
+    el.dispatchEvent(
+      Object.assign(new Event("touchstart", { bubbles: true }), {
+        touches: [point(280)],
+      }),
+    );
+    el.dispatchEvent(
+      Object.assign(new Event("touchend", { bubbles: true }), {
+        changedTouches: [point(40)],
+      }),
+    );
+  });
+  await expect(bill).toHaveAttribute("data-project", projects[1].slug);
+  for (const id of ["experience", "projects"]) {
+    const rows = page.locator("#" + id + " .row");
+    const gaps = await rows.evaluateAll((els) =>
+      els
+        .slice(1)
+        .map(
+          (el, i) =>
+            el.getBoundingClientRect().top -
+            els[i].getBoundingClientRect().bottom,
+        ),
+    );
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(16);
+  }
+  for (const p of projects) {
+    const row = page
+      .locator(".row")
+      .filter({ has: page.locator('h3 a[href="/projects/' + p.slug + '"]') });
+    await expect(row.locator(".stack li :is(img,svg)")).toHaveCount(
+      p.technologies.length,
+    );
+    if (p.scene) await expect(row.locator(".vista img")).toHaveCount(3);
+  }
+  await page.locator("#resume .paper").click();
+  await expect(page.locator(".print")).toBeVisible();
 });

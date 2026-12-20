@@ -10,5 +10,11 @@
   },
   "featured": 2,
   "status": "In production",
-  "role": "Full-Stack Web Developer"
+  "role": "Full-Stack Web Developer",
+  "github": "https://github.com/Sidak08/heart-of-india",
+  "live": "https://heart-of-india.vercel.app/",
+  "scene": {
+    "folder": "heart-of-india",
+    "accent": "#ffb66c"
+  }
 }

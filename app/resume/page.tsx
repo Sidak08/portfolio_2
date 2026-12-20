@@ -20,7 +20,7 @@ export default function Resume() {
         <a href={linkedin}>linkedin.com/in/sidak08</a>
       </div>
       <h2>Experience</h2>
-      <Work />
+      <Work print />
       <h2>Education & awards</h2>
       <Study />
       <h2>Selected projects</h2>

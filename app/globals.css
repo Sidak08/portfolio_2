@@ -4,15 +4,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
-  /* The street signs also identify their destinations in the menu. */
-  --mint: #57ffe1;
+  /* Match each destination to its navigation accent. */
+  --sunset: #ffae70;
   --coral: #ff9983;
   --violet: #c2a0ff;
   --sky: #74cfff;
   --pink: #ff80bd;
   --lime: #bcf67a;
   --gold: #ffce70;
-  --accent: var(--mint);
+  --accent: var(--sunset);
   --work-night: #091326;
   --pad: max(6vw, (100vw - 1400px)/2);
   --pixel: "Jersey 10", monospace;
@@ -32,18 +32,15 @@ nav a[href="/#experience"] {
 }
 #projects,
 .caseStudy,
-nav a[href="/#projects"],
-.spot {
+nav a[href="/#projects"] {
   --accent: var(--pink);
 }
 #lab,
-nav a[href="/#lab"],
-.signal {
+nav a[href="/#lab"] {
   --accent: var(--lime);
 }
 #contact,
-nav a[href="/#contact"],
-.antenna {
+nav a[href="/#contact"] {
   --accent: var(--gold);
 }
 
@@ -152,15 +149,6 @@ button svg,
   width: 19px;
   height: 19px;
 }
-.cmd {
-  border: 1px solid #ffffff40;
-  border-radius: 5px;
-  font: 15px var(--mono);
-  padding: 7px 11px;
-}
-.cmd svg {
-  width: 16px;
-}
 .mobile {
   display: none;
 }
@@ -238,8 +226,8 @@ button svg,
 .clock em {
   width: 8px;
   height: 8px;
-  background: var(--mint);
-  box-shadow: 0 0 12px var(--mint);
+  background: var(--sunset);
+  box-shadow: 0 0 12px var(--sunset);
 }
 h1,
 h2,
@@ -253,7 +241,7 @@ h1 {
 }
 #home h2 {
   font: clamp(30px, 3.1vw, 54px)/1 var(--pixel);
-  color: var(--mint);
+  color: var(--sunset);
 }
 p {
   line-height: 1.65;
@@ -277,14 +265,14 @@ p {
   border-radius: 4px;
 }
 .actions .primary {
-  background: var(--mint);
+  background: var(--sunset);
   color: #06161e;
-  border-color: var(--mint);
-  box-shadow: 0 4px #229c97;
+  border-color: var(--sunset);
+  box-shadow: 0 4px #b25749;
 }
 .actions a:hover {
   translate: 0 -3px;
-  border-color: var(--mint);
+  border-color: var(--sunset);
 }
 .social,
 .scroll {
@@ -308,29 +296,7 @@ p {
   bottom: 22px;
 }
 .scroll svg {
-  color: var(--mint);
-}
-.spot {
-  position: absolute;
-  left: calc(50% + var(--unit) * 42);
-  bottom: 39%;
-  padding: 5px;
-  display: grid;
-  border: 2px solid var(--mint);
-  background: #0c1235;
-  color: var(--mint);
-  box-shadow: 0 0 18px #4affdf99;
-}
-.spot:is(:hover, :focus):after {
-  content: attr(aria-label);
-  position: absolute;
-  background: #090b19;
-  bottom: 125%;
-  padding: 8px;
-  white-space: nowrap;
-  left: 50%;
-  translate: -50%;
-  font: 14px var(--mono);
+  color: var(--sunset);
 }
 @media (max-width: 960px) {
   nav {
@@ -348,9 +314,6 @@ p {
   }
   .mobile {
     display: flex;
-  }
-  .spot {
-    left: 85%;
   }
 }
 @media (max-width: 700px) {
@@ -406,10 +369,6 @@ p {
   .clock {
     font-size: 11px;
   }
-  .spot {
-    bottom: 23%;
-    left: 74%;
-  }
   .scroll {
     left: auto;
     right: 6%;
@@ -431,18 +390,6 @@ html:has(.paused) {
   background-position: calc(50% + var(--unit) * 7) bottom;
   filter: hue-rotate(-23deg) saturate(1.16);
 }
-.spot {
-  bottom: 46%;
-  left: min(91%, calc(50% + var(--unit) * 47));
-  box-shadow: 0 0 16px #57ffe176;
-}
-.spot:hover {
-  background: var(--mint);
-  color: #081925;
-}
-.spot:hover:after {
-  color: white;
-}
 .volume,
 output {
   position: absolute;
@@ -450,7 +397,7 @@ output {
   top: 100%;
   background: #121425;
   padding: 12px;
-  accent-color: var(--mint);
+  accent-color: var(--sunset);
 }
 dialog {
   width: min(480px, 92vw);
@@ -499,7 +446,6 @@ footer {
 /* Limit the strongest color to signage and interactive content. */
 .block a:not(.row),
 .block button:hover,
-.block a.row:hover,
 #lab summary::marker,
 #contact button span,
 #about article small,
@@ -529,7 +475,6 @@ footer {
   background: #180e20;
 }
 #experience .row,
-#projects .row,
 #lab details {
   border-color: color-mix(in srgb, var(--accent) 23%, transparent);
 }
@@ -603,12 +548,6 @@ summary {
 .row h3 {
   margin-top: 0;
 }
-.row svg {
-  color: var(--accent);
-}
-a.row:hover {
-  text-decoration: none;
-}
 .filters,
 .links {
   display: flex;
@@ -677,16 +616,13 @@ footer a {
   overflow: hidden;
 }
 .print {
-  border: 1px solid var(--mint);
+  border: 1px solid var(--sunset);
 }
 @media (max-width: 960px) {
   .columns,
   .row {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-  .row svg {
-    display: none;
   }
   .block {
     padding-block: 58px;
@@ -701,16 +637,6 @@ footer a {
 @media (max-width: 700px) {
   .scene i:nth-child(3) {
     background-position: 62% bottom;
-  }
-  .spot {
-    bottom: 24%;
-    left: 74%;
-  }
-  .cmd {
-    font-size: 0;
-    gap: 0;
-    border: none;
-    padding: 9px;
   }
   .tools {
     gap: 0;
@@ -784,9 +710,6 @@ footer a {
 .clock:hover {
   color: white;
 }
-.spot {
-  padding: 8px;
-}
 .scene i:nth-child(2) {
   background-position: center bottom;
 }
@@ -814,20 +737,17 @@ footer a {
 }
 ::selection {
   color: #08091b;
-  background: var(--mint);
+  background: var(--sunset);
 }
 html {
   scrollbar-color: #706a95 #101023;
-  caret-color: var(--mint);
+  caret-color: var(--sunset);
 }
-body:not(.paused) :is(.primary, .row) svg {
+body:not(.paused) .primary svg {
   transition: transform 0.28s cubic-bezier(0.2, 1, 0.3, 1);
 }
 body:not(.paused) .primary:is(:hover, :focus-visible) svg {
   transform: translateX(4px);
-}
-body:not(.paused) .row:is(:hover, :focus-visible) svg {
-  transform: translate(3px, -3px);
 }
 .actions .primary {
   box-shadow: 0 6px 20px #00192155;
@@ -951,10 +871,7 @@ nav.show ~ .tools .volume {
 #home h2 {
   color: #ffbc90;
 }
-.weather,
-.spot,
-.antenna,
-.signal {
+.weather {
   position: absolute;
   display: flex;
   align-items: center;
@@ -975,30 +892,12 @@ nav.show ~ .tools .volume {
   bottom: 100px;
   border-color: #7e99c4;
 }
-.weather svg,
-.spot svg,
-.antenna svg,
-.signal svg {
+.weather svg {
   color: var(--accent);
   width: 19px;
   height: 19px;
 }
-.spot {
-  bottom: 30%;
-  left: 78%;
-}
-.signal {
-  bottom: 51%;
-  left: 61%;
-}
-.antenna {
-  bottom: 72%;
-  right: 8%;
-}
-.spot:is(:hover, :focus):after {
-  display: none;
-}
-:is(.weather, .spot, .antenna, .signal):is(:hover, :focus-visible) {
+.weather:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--accent) 10%, #080b1b);
   color: var(--accent);
   border-color: var(--accent);
@@ -1007,15 +906,6 @@ nav.show ~ .tools .volume {
     0 0 14px color-mix(in srgb, var(--accent) 25%, transparent);
   transform: translateY(-4px);
 }
-#home:has(.spot:is(:hover, :focus-visible)) i:nth-child(3) {
-  filter: hue-rotate(-23deg) brightness(1.4);
-}
-#home:has(.signal:is(:hover, :focus-visible)) i:nth-child(2) {
-  filter: hue-rotate(-55deg) brightness(1.6);
-}
-#home:has(.antenna:is(:hover, :focus-visible)) i:first-child {
-  filter: hue-rotate(0deg) brightness(2);
-}
 .scene canvas {
   z-index: 1;
   opacity: 0.72;
@@ -1023,38 +913,15 @@ nav.show ~ .tools .volume {
 .scene i {
   transition: filter 0.35s ease-out;
 }
-@media (max-width: 960px) {
-  .spot {
-    left: auto;
-    right: 5%;
-  }
-  .signal {
-    left: 68%;
-  }
-}
 @media (max-width: 700px) {
   #home h1 {
     font-size: 19vw;
     margin-bottom: 6px;
   }
-  .spot,
-  .signal,
-  .weather,
-  .antenna {
+  .weather {
     font-size: 13px;
     padding: 8px;
     gap: 6px;
-  }
-  .spot {
-    bottom: 19%;
-  }
-  .antenna {
-    bottom: 41%;
-    right: 7%;
-  }
-  .signal {
-    bottom: 31%;
-    left: 12%;
   }
   .weather {
     bottom: 13%;
@@ -1084,16 +951,7 @@ h3 {
 .filters .more {
   color: var(--accent);
 }
-.cmd .lucide-search {
-  display: none;
-}
 @media (max-width: 700px) {
-  .cmd .lucide-command {
-    display: none;
-  }
-  .cmd .lucide-search {
-    display: block;
-  }
   .filters button {
     font-size: 14px;
     padding-inline: 6px;
@@ -1137,10 +995,6 @@ h3 {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.paused) .row:is(:hover, :focus-visible) {
-    background: #211d3880;
-    box-shadow: 0 8px 24px #03041350;
-  }
   body:not(.paused) details[open] p {
     animation: disclose 0.25s ease-out;
   }
@@ -1151,19 +1005,9 @@ h3 {
     }
   }
 }
-.paused a.row:hover,
 .paused .actions a:hover {
   transform: none;
   translate: none;
-}
-.signal,
-.antenna {
-  background: #0c0d1de8;
-  border: none;
-  box-shadow: none;
-  color: #f6e7ff;
-  font-size: 14px;
-  padding: 9px;
 }
 .weather {
   background: #0a0e22bd;
@@ -1182,24 +1026,9 @@ h3 {
   }
 }
 @media (max-width: 700px) {
-  .signal,
-  .antenna {
-    font-size: 12px;
-    padding: 4px 8px;
-    gap: 5px;
-  }
   .weather {
     bottom: 11%;
     height: 44px;
-  }
-  .spot {
-    bottom: 20%;
-  }
-  .antenna {
-    bottom: 37%;
-  }
-  .signal {
-    bottom: 29%;
   }
 }
 @media (min-width: 701px) and (max-width: 960px) {
@@ -1238,16 +1067,11 @@ input:not([type="range"]),
 .print {
   border-radius: var(--corner);
 }
-.spot,
-.signal,
-.antenna,
-.cmd,
 .weather,
 .volume {
   border-radius: var(--sign);
 }
-dialog,
-.bill {
+dialog {
   border-radius: var(--panel);
 }
 #projects,
@@ -1259,13 +1083,11 @@ dialog,
   text-align: center;
   margin-bottom: clamp(24px, 3vw, 40px);
 }
-#projects .row,
 #experience .row {
   padding-inline: clamp(12px, 2vw, 30px);
   grid-template-columns: minmax(0, 21%) 1fr 24px;
   column-gap: clamp(20px, 3vw, 48px);
 }
-#projects .row > small,
 #experience .row > small {
   padding-top: 5px;
   font:
@@ -1284,14 +1106,6 @@ dialog,
 }
 .row p {
   margin-bottom: 14px;
-}
-#projects .row {
-  border-radius: 0;
-}
-#projects .row:is(:hover, :focus-visible) {
-  border-radius: var(--corner);
-  background: #2b152c;
-  border-color: transparent;
 }
 .archiveBar,
 .resultStatus {
@@ -1316,107 +1130,6 @@ dialog,
 .resultStatus small {
   overflow-wrap: anywhere;
 }
-.bill {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  align-content: center;
-  gap: 20px;
-  background: #07142d;
-  padding: clamp(22px, 4vw, 48px);
-  margin-top: 26px;
-}
-.bill img,
-.bill:after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 52%;
-  image-rendering: pixelated;
-  z-index: -2;
-  transition:
-    opacity 0.42s ease,
-    transform 0.5s ease-out;
-}
-.bill img:first-child {
-  filter: hue-rotate(22deg);
-}
-.bill img:nth-child(2) {
-  filter: hue-rotate(-18deg);
-  opacity: 0.75;
-}
-.bill img:nth-child(3) {
-  filter: hue-rotate(-24deg);
-  opacity: 0;
-}
-.bill[data-project="heart-of-india"] img:nth-child(3) {
-  opacity: 1;
-}
-.bill[data-project="reservations"] img:nth-child(2) {
-  transform: scale(1.35);
-  opacity: 1;
-}
-.bill[data-project="ios-status-bar"] img:nth-child(2) {
-  opacity: 0;
-}
-.bill:after {
-  content: "";
-  background: linear-gradient(90deg, #08091bf7, #090e23df 48%, #0c0a2114 90%);
-  z-index: -1;
-}
-.bill .tools {
-  gap: 14px;
-}
-.bill button {
-  background: #131831;
-  border: 1px solid #646781;
-  width: 44px;
-}
-.bill button:hover {
-  background: #301b36;
-  border-color: var(--accent);
-}
-.bill small {
-  font:
-    15px/1.5 "Geist Variable",
-    sans-serif;
-  color: #e0e4f7;
-  font-variant-numeric: tabular-nums;
-}
-.bill [aria-live] {
-  display: grid;
-}
-.slide {
-  grid-area: 1/1;
-  max-width: min(57%, 495px);
-  transition:
-    opacity 0.26s,
-    transform 0.32s cubic-bezier(0.2, 1, 0.3, 1);
-}
-.slide[inert] {
-  transition: none;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(8px);
-}
-.slide a {
-  display: block;
-  font: clamp(38px, 4vw, 56px)/0.96 var(--pixel);
-  text-wrap: balance;
-}
-.slide svg {
-  display: inline;
-  width: 0.56em;
-  height: 0.56em;
-}
-.slide p {
-  font-size: 17px;
-  color: #fff;
-  max-width: 42ch;
-}
 .caseStudy {
   padding-inline: max(var(--pad), (100% - 800px)/2);
 }
@@ -1429,8 +1142,7 @@ dialog,
   max-width: 65ch;
 }
 @media (max-width: 900px) {
-  #experience .row,
-  #projects .row {
+  #experience .row {
     grid-template-columns: 1fr;
     padding-inline: 0;
     gap: 10px;
@@ -1442,35 +1154,11 @@ dialog,
     display: flex;
     gap: 14px;
   }
-  .slide {
-    max-width: 76%;
-  }
   .archiveBar {
     justify-content: center;
   }
 }
 @media (max-width: 700px) {
-  .bill {
-    margin-top: 16px;
-    gap: 14px;
-    padding: 22px 18px;
-  }
-  .bill:after {
-    background: linear-gradient(90deg, #090a1ded, #090c21bb);
-  }
-  .slide {
-    max-width: 100%;
-  }
-  .slide p {
-    font-size: 16px;
-    margin-block: 12px;
-  }
-  .bill small {
-    font-size: 14px;
-  }
-  .bill .tools {
-    gap: 10px;
-  }
   .archiveBar {
     gap: 6px;
   }
@@ -1495,7 +1183,6 @@ dialog,
   }
 }
 @media (min-width: 701px) and (max-width: 900px) {
-  #projects .row,
   #experience .row {
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 24px;
@@ -1511,16 +1198,4 @@ dialog,
   #experience .row > small span {
     font-size: 14px;
   }
-  .slide a {
-    font-size: clamp(32px, 9vw, 40px);
-  }
-}
-@media (min-width: 901px) and (max-width: 960px) {
-  #projects .row svg {
-    display: block;
-  }
-}
-.bill .tools small {
-  width: 7.5rem;
-  text-align: center;
 }

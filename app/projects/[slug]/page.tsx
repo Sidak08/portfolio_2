@@ -1,3 +1,4 @@
+import { ProjectPanel } from "../../panels";
 import { projects } from "../../../content/data";
 import { notFound } from "next/navigation";
 import { Clipboard } from "../../controls";
@@ -28,20 +29,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="block detail caseStudy">
       <a href="/#projects">← Projects</a>
-      <h1>{p.title}</h1>
-      <small>
-        {[p.role, p.status, ...p.categories].filter(Boolean).join(" · ")}
-      </small>
-      <p>{p.summary}</p>
-      <strong>{p.technologies.join(" · ")}</strong>
-      <div className="links">
-        {p.slug === "emnist" && (
-          <a href="/#lab">Explore the layers in AI Lab</a>
-        )}
-        {p.github && <a href={p.github}>Source ↗</a>}
-        {p.live && <a href={p.live}>Live site ↗</a>}
-        {p.npm && <a href={p.npm}>npm ↗</a>}
-      </div>
+      <ProjectPanel p={p} detail />
       {install && <Clipboard label={install} value={install} />}
       {p.screenshots?.map((s) => (
         <img key={s.src} src={s.src} alt={s.alt} />

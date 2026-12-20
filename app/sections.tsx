@@ -1,3 +1,6 @@
+import { Stack } from "./technology";
+import { Panel } from "./panels";
+import { FileText, ArrowUpRight } from "lucide-react";
 import SkillsCarousel from "./skills-carousel";
 import {
   jobs,
@@ -28,9 +31,10 @@ export function Study() {
     </>
   );
 }
-export function Work() {
+export function Work({ print = false }: { print?: boolean }) {
+  const Row = print ? "article" : Panel;
   return jobs.map((j) => (
-    <article key={j.company} className="row">
+    <Row key={j.company} className="row">
       <small>
         <span>{j.period}</span>
         <br />
@@ -40,9 +44,13 @@ export function Work() {
         <h3>{j.company}</h3>
         <strong>{j.role}</strong>
         <p>{j.description}</p>
-        <small>{j.tools}</small>
+        {print ? (
+          <small>{j.tools}</small>
+        ) : (
+          <Stack items={j.tools.split(" · ")} />
+        )}
       </div>
-    </article>
+    </Row>
   ));
 }
 export function Skills() {
@@ -143,6 +151,7 @@ export default function Sections() {
           </p>
         </article>
       </section>
+      <ResumeSection />
       <section id="contact" className="block">
         <h2>Get in touch</h2>
         <p>
@@ -158,5 +167,46 @@ export default function Sections() {
         </div>
       </section>
     </>
+  );
+}
+
+function ResumeSection() {
+  const pdf = /\.pdf$/i.test(resume);
+  return (
+    <section className="block" id="resume">
+      <h2>Résumé</h2>
+      <a className="openResume" href={resume}>
+        <FileText aria-hidden />
+        {pdf ? "Open PDF" : "Open résumé"} <ArrowUpRight aria-hidden />
+      </a>
+      <div className="document">
+        {pdf ? (
+          <object
+            data={resume + "#view=FitH&toolbar=0"}
+            type="application/pdf"
+            aria-label="Résumé PDF"
+          >
+            <a href={resume}>Open PDF</a>
+          </object>
+        ) : (
+          <a className="paper" href={resume}>
+            <b>Sidak Singh</b>
+            <div>Full-Stack Software Engineer</div>
+            <div>{email} · sidak.dev</div>
+            <h3>Education</h3>
+            <b>{education[0][0]}</b>
+            <div>{education[0][1]}</div>
+            <h3>Experience</h3>
+            {jobs.map((j) => (
+              <div key={j.company}>
+                <b>{j.company}</b>{" "}
+                <span className="paperDate">· {j.period}</span>
+                <div>{j.role}</div>
+              </div>
+            ))}
+          </a>
+        )}
+      </div>
+    </section>
   );
 }

@@ -2,15 +2,7 @@ import Sections from "./sections";
 import { resume } from "../content/profile";
 export const metadata = { alternates: { canonical: "/" } };
 import Scene from "./scene";
-import {
-  ArrowRight,
-  FileText,
-  Mail,
-  ChevronsDown,
-  Utensils,
-  Cpu,
-  Radio,
-} from "lucide-react";
+import { ArrowRight, FileText, Mail, ChevronsDown } from "lucide-react";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 export default function Home() {
   return (
@@ -55,22 +47,6 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <a
-          href="/projects/heart-of-india"
-          className="spot"
-          aria-label="Heart of India"
-        >
-          <Utensils />
-          Heart of India
-        </a>
-        <a className="signal" href="#lab">
-          <Cpu />
-          AI Lab
-        </a>
-        <a className="antenna" href="#contact">
-          <Radio />
-          Contact
-        </a>
         <div className="social">
           {[faGithub, faLinkedin].map((f, i) => (
             <a

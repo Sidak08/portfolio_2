@@ -10,5 +10,11 @@
   },
   "github": "https://github.com/Sidak08/RsvpSysNext",
   "featured": 3,
-  "role": "Developer"
+  "role": "Developer",
+  "demo": "https://youtu.be/Cdt1e-P3qYs",
+  "live": "https://reservations.sidak.dev/",
+  "scene": {
+    "folder": "reservations",
+    "accent": "#7edaff"
+  }
 }

@@ -7,5 +7,9 @@
     "Accessibility and scope": "Recognized signs become text that can be translated into other languages. The prototype handles individual signs and does not interpret continuous sign-language conversations."
   },
   "status": "Prototype",
-  "role": "Developer"
+  "role": "Developer",
+  "scene": {
+    "folder": "uni-sign",
+    "accent": "#91bcff"
+  }
 }

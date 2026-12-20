@@ -134,6 +134,7 @@ test("section colors distinguish destinations and match the active menu", async 
     "experience",
     "projects",
     "lab",
+    "resume",
     "contact",
   ]) {
     await page
@@ -158,5 +159,5 @@ test("section colors distinguish destinations and match the active menu", async 
       await expect(link).toHaveCSS("color", color);
     }
   }
-  expect(colors.size).toBe(7);
+  expect(colors.size).toBe(8);
 });

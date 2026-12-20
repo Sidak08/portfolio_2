@@ -8,5 +8,9 @@
     "Community": "More than 70 students took part, with mentorship as they built their projects."
   },
   "status": "Completed",
-  "role": "Founder and organizer"
+  "role": "Founder and organizer",
+  "scene": {
+    "folder": "scrapyard",
+    "accent": "#c4ff80"
+  }
 }

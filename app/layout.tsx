@@ -2,6 +2,7 @@ import "@fontsource/jersey-10/latin-400.css";
 import "@fontsource-variable/geist/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
+import "./projects.css";
 import Header from "./header";
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,8 +11,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
+        <Header>
+          <main id="main">{children}</main>
+        </Header>
         <Footer />
       </body>
     </html>

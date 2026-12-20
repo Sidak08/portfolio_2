@@ -1,54 +1,131 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../content/data";
-import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
+import { ProjectPanel } from "./panels";
+
+const interval = 6500;
 export default function Billboard({ items }: { items: Project[] }) {
-  const [index, set] = useState(0);
-  if (!items.length) return null;
-  const p = items[index];
+  const [index, set] = useState(0),
+    [playing, play] = useState(true),
+    [visible, show] = useState(false),
+    [motion, allow] = useState(false),
+    [reading, hold] = useState(false),
+    [hovered, hover] = useState(false);
+  const element = useRef<HTMLDivElement>(null),
+    start = useRef<[number, number] | null>(null);
+  const count = items.length;
+  const running =
+    visible && motion && playing && count > 1 && !reading && !hovered;
+  useEffect(() => {
+    const node = element.current;
+    if (!node) return;
+    let inView = false;
+    const sync = () => {
+      show(inView && !document.hidden);
+      allow(!document.body.classList.contains("paused"));
+    };
+    const view = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.intersectionRatio >= 0.25;
+        sync();
+      },
+      { threshold: 0.25 },
+    );
+    const changes = new MutationObserver(sync);
+    changes.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    view.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      view.disconnect();
+      changes.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [count]);
+  useEffect(() => {
+    if (!running) return;
+    const id = setTimeout(() => set((i) => (i + 1) % count), interval);
+    return () => clearTimeout(id);
+  }, [running, index, count]);
+  if (!count) return null;
+  function step(direction: number) {
+    set((i) => (i + direction + count) % count);
+  }
   return (
     <div
       className="bill"
+      ref={element}
       role="region"
       aria-label="Featured projects"
-      data-project={p.slug}
+      aria-roledescription="carousel"
+      data-project={items[index].slug}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+      }}
+      onTouchEnd={(e) => {
+        if (!start.current) return;
+        const [x, y] = start.current,
+          t = e.changedTouches[0],
+          dx = t.clientX - x;
+        start.current = null;
+        if (Math.abs(dx) > Math.max(46, Math.abs(t.clientY - y) * 1.5))
+          step(dx < 0 ? 1 : -1);
+      }}
     >
-      {["far-buildings", "back-buildings", "foreground"].map((layer, i) => (
-        <img
-          key={layer}
-          width={i === 2 ? 352 : 256}
-          height="192"
-          alt=""
-          loading="lazy"
-          src={"/art/" + layer + ".png"}
+      {running && (
+        <div
+          key={index}
+          aria-hidden
+          className="progress"
+          style={{
+            animationDuration: interval + "ms",
+            background: items[index].scene?.accent,
+          }}
         />
-      ))}
+      )}
       <div className="tools">
-        <button
-          aria-label="Previous featured project"
-          onClick={() => set((index + items.length - 1) % items.length)}
-        >
-          <ChevronLeft />
-        </button>
+        {count > 1 && (
+          <button
+            aria-label="Previous featured project"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft />
+          </button>
+        )}
         <small>
-          Featured {index + 1} of {items.length}
+          Featured {index + 1} of {count}
         </small>
-        <button
-          aria-label="Next featured project"
-          onClick={() => set((index + 1) % items.length)}
-        >
-          <ChevronRight />
-        </button>
+        {count > 1 && (
+          <button aria-label="Next featured project" onClick={() => step(1)}>
+            <ChevronRight />
+          </button>
+        )}
+        {count > 1 && motion && (
+          <button
+            aria-label={(playing ? "Pause" : "Play") + " featured projects"}
+            onClick={() => play(!playing)}
+          >
+            {playing ? <Pause /> : <Play />}
+          </button>
+        )}
       </div>
-      <div aria-live="polite" aria-atomic="true">
-        {items.map((item, i) => (
-          <div className="slide" key={item.slug} inert={index !== i}>
-            <a href={"/projects/" + item.slug}>
-              {item.title} <ArrowUpRight />
-            </a>
-            <p>{item.summary}</p>
-            <small>{item.technologies.join(" · ")}</small>
-          </div>
+      <div
+        className="slides"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") hover(true);
+        }}
+        onPointerLeave={() => hover(false)}
+        aria-live={running ? "off" : "polite"}
+        aria-atomic
+        onFocus={() => hold(true)}
+        onBlur={() => hold(false)}
+      >
+        {items.map((p, i) => (
+          <ProjectPanel key={p.slug} p={p} selected={index === i} />
         ))}
       </div>
     </div>

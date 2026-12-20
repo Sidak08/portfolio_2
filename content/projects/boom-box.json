@@ -7,5 +7,10 @@
     "Interaction": "The app analyzes facial expressions to estimate mood and uses that estimate to select music for a connected Spotify account. The estimate is a playful input to the playlist."
   },
   "github": "https://github.com/Sidak08/boombox.ai",
-  "role": "Developer"
+  "role": "Developer",
+  "live": "https://boombox-ai.vercel.app/",
+  "scene": {
+    "folder": "boom-box",
+    "accent": "#ff82cf"
+  }
 }

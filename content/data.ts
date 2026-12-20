@@ -15,6 +15,13 @@ const schema = z.strictObject({
   status: str.optional(),
   github: link,
   live: link,
+  demo: z.union([link, z.literal("/#lab")]),
+  scene: z
+    .object({
+      folder: str.regex(/^[a-z0-9-]+$/),
+      accent: str.regex(/^#[0-9a-f]{6}$/i),
+    })
+    .optional(),
   npm: link,
   sections: z.record(str, str).optional(),
   screenshots: z

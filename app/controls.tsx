@@ -1,7 +1,8 @@
 "use client";
 import Billboard from "./billboard";
 import { useState } from "react";
-import { Copy, ArrowUpRight } from "lucide-react";
+import { ProjectPanel } from "./panels";
+import { Copy } from "lucide-react";
 import type { Project } from "../content/data";
 export function Clipboard({ value, label }: { value: string; label: string }) {
   const [message, set] = useState("");
@@ -41,6 +42,8 @@ export function Archive({ items }: { items: Project[] }) {
   );
   return (
     <>
+      <Billboard items={items.filter((p) => p.featured).slice(0, 5)} />
+      <h3 className="archiveHeading">Project archive</h3>
       <div className="archiveBar">
         <input
           id="search"
@@ -71,9 +74,6 @@ export function Archive({ items }: { items: Project[] }) {
           )}
         </div>
       </div>
-      {!active && (
-        <Billboard items={items.filter((p) => p.featured).slice(0, 5)} />
-      )}
       <div className="resultStatus">
         <small aria-live="polite">
           {results.length
@@ -99,15 +99,7 @@ export function Archive({ items }: { items: Project[] }) {
       {[...results]
         .sort((a, b) => a.title.localeCompare(b.title, "en"))
         .map((x) => (
-          <a className="row" key={x.slug} href={"/projects/" + x.slug}>
-            <small>{x.categories[0]}</small>
-            <div>
-              <h3>{x.title}</h3>
-              <p>{x.summary}</p>
-              <small>{x.technologies.join(" · ")}</small>
-            </div>
-            <ArrowUpRight />
-          </a>
+          <ProjectPanel p={x} key={x.slug} />
         ))}
     </>
   );

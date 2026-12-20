@@ -16,5 +16,9 @@
   "github": "https://github.com/Sidak08/AIQueCards",
   "status": "Hackathon prototype",
   "role": "Developer",
-  "live": "https://ai-que-cards.vercel.app/"
+  "live": "https://ai-que-cards.vercel.app/",
+  "scene": {
+    "folder": "ai-que-cards",
+    "accent": "#ffd183"
+  }
 }

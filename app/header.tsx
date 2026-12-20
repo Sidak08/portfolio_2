@@ -1,13 +1,5 @@
 "use client";
-import {
-  Search,
-  Volume2,
-  VolumeX,
-  Pause,
-  Command,
-  Menu,
-  Play,
-} from "lucide-react";
+import { Volume2, VolumeX, Pause, Menu, Play } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { github, linkedin, resume, email } from "../content/profile";
 const sections = [
@@ -16,10 +8,12 @@ const sections = [
   "Experience",
   "Projects",
   "AI Lab",
+  "Résumé",
   "Contact",
 ];
-const url = (s: string) => "/#" + s.toLowerCase().replace("ai ", "");
-export default function Header() {
+const url = (s: string) =>
+  "/#" + s.toLowerCase().replace("ai ", "").replaceAll("é", "e");
+export default function Header({ children }: { children: React.ReactNode }) {
   const [mobile, open] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     audio = useRef<HTMLAudioElement>(null);
@@ -142,120 +136,122 @@ export default function Header() {
     document.body.classList.toggle("paused", paused);
   }, [paused]);
   return (
-    <header
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
-          open(false);
-      }}
-    >
-      <a onClick={() => open(false)} className="logo" href="/#home">
-        <b>&gt;_</b> sidak.dev
-      </a>
-      <nav className={mobile ? "show" : ""}>
-        {sections.map((s) => (
-          <a
-            key={s}
-            aria-current={active === s ? "location" : undefined}
-            href={url(s)}
-            onClick={() => open(false)}
-          >
-            {s}
-          </a>
-        ))}
-      </nav>
-      <div className="tools">
-        <audio
-          src="/rain.mp3"
-          loop
-          preload="none"
-          ref={audio}
-          onPlay={() => play(true)}
-          onPause={() => play(false)}
-        />
-        <button
-          title={playing ? "Mute rain" : "Listen to rain"}
-          aria-label="Rain sound"
-          aria-pressed={playing}
-          onClick={sound}
-        >
-          {playing ? <Volume2 /> : <VolumeX />}
-        </button>
-        {playing && (
-          <input
-            className="volume"
-            aria-label="Rain volume"
-            type="range"
-            min="0"
-            max="1"
-            step=".01"
-            value={volume}
-            onChange={(e) => {
-              audio.current!.volume = Number(e.target.value);
-              localStorage.volume = e.target.value;
-              adjust(Number(e.target.value));
-            }}
-          />
-        )}
-        <button
-          aria-label={paused ? "Enable animations" : "Pause animations"}
-          onClick={toggle}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-        <button onClick={show} className="cmd" aria-label="Commands">
-          <Command />
-          <Search /> K
-        </button>
-        <button
-          className="mobile"
-          aria-expanded={mobile}
-          aria-label="Menu"
-          onClick={() => open(!mobile)}
-        >
-          <Menu />
-        </button>
-      </div>
-      <dialog
-        ref={dialog}
-        aria-label="Commands"
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
-        }}
-        onKeyDown={(e) => {
-          const els = Array.from(
-            e.currentTarget.querySelectorAll<HTMLElement>("input,button"),
-          );
-          const i = els.indexOf(document.activeElement as HTMLElement);
-          if (["ArrowUp", "ArrowDown"].includes(e.key)) {
-            e.preventDefault();
-            els[
-              (i + (e.key === "ArrowDown" ? 1 : -1) + els.length) % els.length
-            ].focus();
-          }
-          if (i === 0 && e.key === "Enter") els[1]?.click();
+    <>
+      <header
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+            open(false);
         }}
       >
-        <input
-          autoFocus
-          aria-label="Find command"
-          placeholder="Find a command…"
-          value={query}
-          onChange={(e) => type(e.target.value)}
-        />
-        {results.map(([s, run]) => (
+        <a onClick={() => open(false)} className="logo" href="/#home">
+          <b>&gt;_</b> sidak.dev
+        </a>
+        <nav className={mobile ? "show" : ""}>
+          {sections.map((s) => (
+            <a
+              key={s}
+              aria-current={active === s ? "location" : undefined}
+              href={url(s)}
+              onClick={() => open(false)}
+            >
+              {s}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <audio
+            src="/rain.mp3"
+            loop
+            preload="none"
+            ref={audio}
+            onPlay={() => play(true)}
+            onPause={() => play(false)}
+          />
           <button
-            key={s}
-            onClick={() => {
-              dialog.current?.close();
-              run();
-            }}
+            title={playing ? "Mute rain" : "Listen to rain"}
+            aria-label="Rain sound"
+            aria-pressed={playing}
+            onClick={sound}
           >
-            {s}
+            {playing ? <Volume2 /> : <VolumeX />}
           </button>
-        ))}
-        <button onClick={() => dialog.current?.close()}>Close · Esc</button>
-      </dialog>
-      {notice && <output>{notice}</output>}
-    </header>
+          {playing && (
+            <input
+              className="volume"
+              aria-label="Rain volume"
+              type="range"
+              min="0"
+              max="1"
+              step=".01"
+              value={volume}
+              onChange={(e) => {
+                audio.current!.volume = Number(e.target.value);
+                localStorage.volume = e.target.value;
+                adjust(Number(e.target.value));
+              }}
+            />
+          )}
+          <button
+            className="mobile"
+            aria-expanded={mobile}
+            aria-label="Menu"
+            onClick={() => open(!mobile)}
+          >
+            <Menu />
+          </button>
+        </div>
+        <dialog
+          ref={dialog}
+          aria-label="Commands"
+          onClick={(e) => {
+            if (e.target === dialog.current) dialog.current.close();
+          }}
+          onKeyDown={(e) => {
+            const els = Array.from(
+              e.currentTarget.querySelectorAll<HTMLElement>("input,button"),
+            );
+            const i = els.indexOf(document.activeElement as HTMLElement);
+            if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+              e.preventDefault();
+              els[
+                (i + (e.key === "ArrowDown" ? 1 : -1) + els.length) % els.length
+              ].focus();
+            }
+            if (i === 0 && e.key === "Enter") els[1]?.click();
+          }}
+        >
+          <input
+            autoFocus
+            aria-label="Find command"
+            placeholder="Find a command…"
+            value={query}
+            onChange={(e) => type(e.target.value)}
+          />
+          {results.map(([s, run]) => (
+            <button
+              key={s}
+              onClick={() => {
+                dialog.current?.close();
+                run();
+              }}
+            >
+              {s}
+            </button>
+          ))}
+          <button onClick={() => dialog.current?.close()}>Close · Esc</button>
+        </dialog>
+        {notice && <output>{notice}</output>}
+      </header>
+      {children}
+      <div className="preferences">
+        <button onClick={toggle}>
+          {paused ? <Play /> : <Pause />}
+          {paused ? "Enable animations" : "Pause animations"}
+        </button>
+        <button onClick={show}>
+          Commands <kbd>⌘ / Ctrl K</kbd>
+        </button>
+      </div>
+    </>
   );
 }
