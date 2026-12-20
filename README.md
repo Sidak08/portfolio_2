@@ -53,6 +53,6 @@ Change the street weather between drizzle, downpour and clear. Sound is independ
 
 ### Technical skills
 
-The About section opens with two looping skill tracks at /#skills. Page scroll adds movement in opposite directions. Drag horizontally, use the previous and next buttons, or use the arrow keys while a control has focus. Keyboard entry and manual stepping pause automatic motion. View all switches to a static categorized list. The global motion preference takes precedence.
+The About section opens with two looping skill tracks at /#skills. Both rows move continuously in opposite directions at 36 pixels per second. Scrolling down speeds them up and scrolling up slows them down. They ease back to cruising speed when scrolling stops. Drag horizontally, use the previous and next buttons, or use the arrow keys while a control has focus. Use the pause control to hold the current position. Hover, keyboard focus and manual stepping leave autoplay enabled. View all switches to a static categorized list. The global motion preference takes precedence.
 
 Edit the arrays in content/profile.ts for both the website and print résumé. Add a matching entry to the typed icon map in app/skills-carousel.tsx. Use an existing Lucide glyph for concepts or a licensed, transparent SVG under public/skills for a technology mark. Record any new icon source in ASSETS.md and public/credits.txt.

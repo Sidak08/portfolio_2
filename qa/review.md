@@ -19,3 +19,9 @@ Impeccable independent heuristic review moved from 30/36 to 34/36. The source de
 ## Skills carousel follow-up
 
 Reviewed the default and grouped views and scroll response at 320, 390, 768, 1440 and 1920 CSS pixels. The skills/ folder contains the captures. Keyboard focus and manual stepping stop automatic movement. A live media query handles system motion changes when there is no explicit override. The full view spells out MCP. All 30 external SVGs have transparent corners. Generic concepts use Lucide. Chromium touch emulation confirmed horizontal dragging and vertical page scrolling over the carousel. The follow-up suite passed 34 checks with two expected skips.
+
+## Continuous motion and section colors
+
+The latest comparison sheets are in qa/palette, named by viewport width. Each sheet shows Home, About, Skills, Experience, Projects, AI Lab, Contact and the grouped skill list. The outer six destinations share their heading or primary action color with their active links. Skills has its own violet accent within About.
+
+The independent critique scored 30/32 applicable heuristic points. The detector noted violet as a common choice. It stays because it belongs to the pixel street palette and provides strong contrast on the dark surface. The centered directories and left-aligned reading sections retain the established layout. Review covered mobile and desktop, hover, arrow stepping, forward and backward scroll, reduced motion, pause and resume. The new speed check measures movement across the repeated track seam. Production Playwright results were 37 passes and the two expected non-Chromium axe skips.

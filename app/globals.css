@@ -4,12 +4,49 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
+  /* The street signs also identify their destinations in the menu. */
   --mint: #57ffe1;
+  --coral: #ff9983;
+  --violet: #c2a0ff;
+  --sky: #74cfff;
+  --pink: #ff80bd;
+  --lime: #bcf67a;
+  --gold: #ffce70;
+  --accent: var(--mint);
+  --work-night: #091326;
   --pad: max(6vw, (100vw - 1400px)/2);
   --pixel: "Jersey 10", monospace;
   --mono: "IBM Plex Mono", monospace;
   color-scheme: dark;
 }
+#about,
+nav a[href="/#about"] {
+  --accent: var(--coral);
+}
+#skills {
+  --accent: var(--violet);
+}
+#experience,
+nav a[href="/#experience"] {
+  --accent: var(--sky);
+}
+#projects,
+.caseStudy,
+nav a[href="/#projects"],
+.spot {
+  --accent: var(--pink);
+}
+#lab,
+nav a[href="/#lab"],
+.signal {
+  --accent: var(--lime);
+}
+#contact,
+nav a[href="/#contact"],
+.antenna {
+  --accent: var(--gold);
+}
+
 body {
   margin: 0;
   background: #090b19;
@@ -40,7 +77,7 @@ button:hover,
 span,
 .logo b,
 [aria-current] {
-  color: var(--mint);
+  color: var(--accent);
 }
 :focus-visible {
   outline: 3px solid #ffba70;
@@ -99,7 +136,7 @@ nav [aria-current]:after {
   position: absolute;
   bottom: 0;
   height: 3px;
-  background: var(--mint);
+  background: currentColor;
   left: 0;
   right: 0;
 }
@@ -459,10 +496,44 @@ footer {
   max-width: 58ch;
   margin: 12px 0 20px;
 }
+/* Limit the strongest color to signage and interactive content. */
 .block a:not(.row),
-summary {
-  color: var(--mint);
+.block button:hover,
+.block a.row:hover,
+#lab summary::marker,
+#contact button span,
+#about article small,
+.caseStudy > small {
+  color: var(--accent);
 }
+.block:not(.detail) > h2,
+.caseStudy h1 {
+  color: var(--accent);
+  text-shadow: 0 0.045em color-mix(in srgb, var(--accent) 26%, #060817);
+}
+.block {
+  caret-color: var(--accent);
+}
+#about {
+  background: #150f1d;
+}
+#experience {
+  background: var(--work-night);
+  border-top: none;
+}
+#lab {
+  background: #0a161b;
+}
+#projects,
+.caseStudy {
+  background: #180e20;
+}
+#experience .row,
+#projects .row,
+#lab details {
+  border-color: color-mix(in srgb, var(--accent) 23%, transparent);
+}
+
 .block a:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -520,7 +591,7 @@ summary {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#090b19, transparent 50%, #090b19);
+  background: linear-gradient(#150f1d, transparent 50%, var(--work-night));
 }
 .row {
   display: grid;
@@ -533,13 +604,10 @@ summary {
   margin-top: 0;
 }
 .row svg {
-  color: var(--mint);
+  color: var(--accent);
 }
 a.row:hover {
   text-decoration: none;
-}
-#projects {
-  background: #100e22;
 }
 .filters,
 .links {
@@ -552,9 +620,10 @@ a.row:hover {
   border: 1px solid #43465d;
   padding: 8px 12px;
 }
-.filters [aria-pressed="true"] {
-  color: #081425;
-  background: var(--mint);
+.filters [aria-pressed="true"],
+.block .filters [aria-pressed="true"]:hover {
+  color: #170d1e;
+  background: var(--accent);
 }
 #projects > small[aria-live] {
   display: block;
@@ -563,16 +632,13 @@ a.row:hover {
 .links {
   gap: 22px;
 }
-#lab details {
-  border-color: #31716f;
-}
 #lab article {
   margin-top: 50px;
 }
 #contact {
   background:
-    linear-gradient(90deg, #090b19 5%, #090b19de 48%, #100f2833),
-    url(/art/far-buildings.png) right center/auto 110%;
+    linear-gradient(90deg, #171322 5%, #171322e8 48%, #1d102733),
+    url(/art/far-buildings.png) right center/auto 110% #161225;
   image-rendering: pixelated;
 }
 #contact > a {
@@ -654,7 +720,7 @@ footer a {
   }
   #contact {
     background-image:
-      linear-gradient(#090b19cf, #090b19dc), url(/art/far-buildings.png);
+      linear-gradient(#171322cf, #171322dc), url(/art/far-buildings.png);
   }
 }
 @media print {
@@ -800,7 +866,7 @@ body:not(.paused) .row:is(:hover, :focus-visible) svg {
   text-transform: none;
 }
 .row > small {
-  color: #ffc1ba;
+  color: color-mix(in srgb, var(--accent) 70%, white);
 }
 .filters button,
 .tools button,
@@ -817,7 +883,7 @@ body:not(.paused) .row:is(:hover, :focus-visible) svg {
   border-color: currentColor;
 }
 .reset {
-  color: var(--mint);
+  color: var(--accent);
   text-decoration: underline;
 }
 summary {
@@ -830,7 +896,7 @@ summary:hover {
   color: #fff;
 }
 details[open] summary {
-  color: #ffc1ba;
+  color: var(--accent);
 }
 nav.show {
   max-height: calc(100svh - 64px);
@@ -900,7 +966,7 @@ nav.show ~ .tools .volume {
     sans-serif;
   color: #fff;
   background: #080b1bf2;
-  border: 1px solid #f8aeb5;
+  border: 1px solid var(--accent);
   box-shadow: 0 8px 18px #0a061aaa;
   z-index: 1;
 }
@@ -913,7 +979,7 @@ nav.show ~ .tools .volume {
 .spot svg,
 .antenna svg,
 .signal svg {
-  color: #ffbc90;
+  color: var(--accent);
   width: 19px;
   height: 19px;
 }
@@ -924,10 +990,6 @@ nav.show ~ .tools .volume {
 .signal {
   bottom: 51%;
   left: 61%;
-  border-color: var(--mint);
-}
-.signal svg {
-  color: var(--mint);
 }
 .antenna {
   bottom: 72%;
@@ -937,12 +999,12 @@ nav.show ~ .tools .volume {
   display: none;
 }
 :is(.weather, .spot, .antenna, .signal):is(:hover, :focus-visible) {
-  background: #182838;
-  color: var(--mint);
-  border-color: var(--mint);
+  background: color-mix(in srgb, var(--accent) 10%, #080b1b);
+  color: var(--accent);
+  border-color: var(--accent);
   box-shadow:
     0 6px 22px #06122199,
-    0 0 14px #4affe344;
+    0 0 14px color-mix(in srgb, var(--accent) 25%, transparent);
   transform: translateY(-4px);
 }
 #home:has(.spot:is(:hover, :focus-visible)) i:nth-child(3) {
@@ -1020,7 +1082,7 @@ h3 {
   padding: 8px 10px;
 }
 .filters .more {
-  color: var(--mint);
+  color: var(--accent);
 }
 .cmd .lucide-search {
   display: none;
@@ -1211,7 +1273,7 @@ dialog,
     sans-serif;
 }
 .row strong {
-  color: var(--peach);
+  color: var(--accent);
   font-size: 17px;
 }
 .row div small {
@@ -1228,7 +1290,7 @@ dialog,
 }
 #projects .row:is(:hover, :focus-visible) {
   border-radius: var(--corner);
-  background: #1b1931;
+  background: #2b152c;
   border-color: transparent;
 }
 .archiveBar,
@@ -1314,8 +1376,8 @@ dialog,
   width: 44px;
 }
 .bill button:hover {
-  background: #213647;
-  border-color: var(--mint);
+  background: #301b36;
+  border-color: var(--accent);
 }
 .bill small {
   font:

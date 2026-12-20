@@ -61,12 +61,49 @@ test("motion follows scroll, pauses and respects changing system preferences", a
   await expect.poll(() => position(page)).not.toBe(start);
   const container = page.locator("#skill-view");
   await container.hover();
-  await page.waitForTimeout(400);
-  const x = await position(page);
-  await page.evaluate(() => window.scrollBy({ top: 110, behavior: "instant" }));
-  await expect
-    .poll(async () => Math.abs((await position(page)) - x))
-    .toBeGreaterThan(20);
+  // Keep the pointer over the tracks and a manual control focused throughout.
+  const next = page.getByRole("button", { name: "Next skills" });
+  await next.press("ArrowRight");
+  await expect(page.getByLabel("Pause skills carousel")).toBeVisible();
+  const speeds = await page.evaluate(async () => {
+    const rows = [
+      ...document.querySelectorAll<HTMLElement>("#skills [data-track]"),
+    ];
+    const sample = () =>
+      rows.map((row) => new DOMMatrix(getComputedStyle(row).transform).m41);
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    async function measure(delta: number) {
+      window.scrollBy({ top: delta, behavior: "instant" });
+      await wait(140);
+      const before = sample(),
+        start = performance.now();
+      await wait(240);
+      const seconds = (performance.now() - start) / 1000;
+      // Crossing into the identical copy resets the transform by one list width.
+      return sample().map((x, i) => {
+        const cycle = rows[i]
+          .querySelector("ul")!
+          .getBoundingClientRect().width;
+        const deltaX = x - before[i];
+        return (deltaX - Math.round(deltaX / cycle) * cycle) / seconds;
+      });
+    }
+    await wait(1100);
+    const idle = await measure(0);
+    const fast = await measure(110);
+    const slow = await measure(-110);
+    await wait(1150);
+    return [idle, fast, slow, await measure(0)];
+  });
+  for (const [upper, lower] of speeds) {
+    expect(upper).toBeLessThan(0);
+    expect(lower).toBeGreaterThan(0);
+    expect(Math.abs(lower + upper)).toBeLessThan(1);
+  }
+  const [idle, fast, slow, settled] = speeds.map((pair) => pair[1]);
+  expect(fast).toBeGreaterThan(idle * 1.2);
+  expect(slow).toBeLessThan(idle * 0.9);
+  expect(settled).toBeGreaterThan(slow);
   await page.mouse.move(1, 1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("body")).toHaveClass("paused");
@@ -82,4 +119,44 @@ test("motion follows scroll, pauses and respects changing system preferences", a
   const stopped = await position(page);
   await page.waitForTimeout(180);
   expect(await position(page)).toBe(stopped);
+});
+
+test("section colors distinguish destinations and match the active menu", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveClass("paused");
+  const colors = new Set<string>();
+  for (const id of [
+    "home",
+    "about",
+    "skills",
+    "experience",
+    "projects",
+    "lab",
+    "contact",
+  ]) {
+    await page
+      .locator("#" + id)
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    const title = page.locator(
+      id === "home"
+        ? ".primary"
+        : id === "skills"
+          ? "#skills-heading"
+          : "#" + id + " > h2",
+    );
+    const color = await title.evaluate((el) =>
+      el.classList.contains("primary")
+        ? getComputedStyle(el).backgroundColor
+        : getComputedStyle(el).color,
+    );
+    colors.add(color);
+    if (id !== "skills") {
+      const link = page.locator('nav a[href="/#' + id + '"]');
+      await expect(link).toHaveAttribute("aria-current", "location");
+      await expect(link).toHaveCSS("color", color);
+    }
+  }
+  expect(colors.size).toBe(7);
 });

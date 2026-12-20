@@ -121,12 +121,15 @@ function useTracks(expanded: boolean, paused: boolean) {
     );
     const widths = [0, 0],
       offsets = positions.current;
+    // Scroll only changes speed. A positive lower bound keeps the rows
+    // travelling in their original directions even on a fast upward flick.
+    const cruise = 36; // CSS pixels per second
+    let speed = cruise,
+      target = cruise;
     let frame = 0,
       last = 0,
       visible = false,
-      hover = false,
-      scrollTop = window.scrollY,
-      impulse = 0;
+      scrollTop = window.scrollY;
     let drag: { x: number; id: number } | null = null;
     const globalPause = () => document.body.classList.contains("paused");
     const automatic = () =>
@@ -149,28 +152,26 @@ function useTracks(expanded: boolean, paused: boolean) {
       if (!automatic()) return;
       const dt = last ? Math.min(48, now - last) : 0;
       last = now;
-      const follow = impulse * (1 - Math.exp(-dt / 105));
-      impulse -= follow;
-      move((hover ? 0 : dt * 0.024) + follow, true);
-      if (!hover || Math.abs(impulse) > 0.1)
-        frame = requestAnimationFrame(draw);
+      const delta = window.scrollY - scrollTop;
+      scrollTop = window.scrollY;
+      if (delta) adjustSpeed(delta);
+      speed += (target - speed) * (1 - Math.exp(-dt / 85));
+      target += (cruise - target) * (1 - Math.exp(-dt / 360));
+      move((speed * dt) / 1000, true);
+      frame = requestAnimationFrame(draw);
+    }
+    function adjustSpeed(delta: number) {
+      // A reversal starts on the other side of cruise immediately.
+      const baseline =
+        delta > 0 ? Math.max(cruise, target) : Math.min(cruise, target);
+      target = Math.max(10, Math.min(132, baseline + delta * 0.65));
     }
     function sync() {
       if (frame) cancelAnimationFrame(frame);
       last = frame = 0;
+      speed = target = cruise;
       scrollTop = window.scrollY;
       if (automatic()) frame = requestAnimationFrame(draw);
-      else impulse = 0;
-    }
-    function scroll() {
-      const delta = window.scrollY - scrollTop;
-      scrollTop = window.scrollY;
-      if (!automatic()) return;
-      impulse = Math.max(-150, Math.min(150, impulse + delta * 0.5));
-      if (!frame) {
-        last = 0;
-        frame = requestAnimationFrame(draw);
-      }
     }
     function measure() {
       tracks.forEach((track, i) => {
@@ -181,7 +182,6 @@ function useTracks(expanded: boolean, paused: boolean) {
       paint();
     }
     step.current = (direction) => {
-      impulse = 0;
       move((direction * widths[0]) / lanes[0].length);
     };
     function start(e: PointerEvent) {
@@ -200,20 +200,10 @@ function useTracks(expanded: boolean, paused: boolean) {
       sync();
     }
     function wheel(e: WheelEvent) {
-      if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        impulse = 0;
-        move(e.deltaX * (e.deltaMode === 1 ? 16 : 1));
-      }
-    }
-    function enter(e: PointerEvent) {
-      if (e.pointerType === "mouse") {
-        hover = true;
-        sync();
-      }
-    }
-    function leave() {
-      hover = false;
-      sync();
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const delta = e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+      if (automatic()) adjustSpeed(delta);
+      else if (!drag) move(delta);
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -230,13 +220,10 @@ function useTracks(expanded: boolean, paused: boolean) {
     measure();
     const controller = new AbortController();
     const options = { passive: true, signal: controller.signal };
-    root.addEventListener("pointerenter", enter, options);
-    root.addEventListener("pointerleave", leave, options);
     root.addEventListener("pointerdown", start, options);
     root.addEventListener("pointermove", slide, options);
     root.addEventListener("lostpointercapture", end, options);
     root.addEventListener("wheel", wheel, options);
-    window.addEventListener("scroll", scroll, options);
     document.addEventListener("visibilitychange", sync, options);
     return () => {
       controller.abort();
@@ -252,27 +239,16 @@ export default function SkillsCarousel() {
   const [expanded, expand] = useState(false);
   const [paused, pause] = useState(false);
   const { viewport, step } = useTracks(expanded, paused);
-  function advance(direction: number) {
-    step.current(direction);
-    pause(true);
-  }
   return (
     <section
       id="skills"
       className={styles.skills}
       aria-labelledby="skills-heading"
-      onFocus={(event) => {
-        if (
-          !event.currentTarget.contains(event.relatedTarget) &&
-          event.target.matches(":focus-visible")
-        )
-          pause(true);
-      }}
       onKeyDown={(event) => {
         if (expanded || !["ArrowLeft", "ArrowRight"].includes(event.key))
           return;
         event.preventDefault();
-        advance(event.key === "ArrowRight" ? 1 : -1);
+        step.current(event.key === "ArrowRight" ? 1 : -1);
       }}
     >
       <div className={styles.heading}>
@@ -289,7 +265,10 @@ export default function SkillsCarousel() {
           </button>
           {!expanded && (
             <>
-              <button onClick={() => advance(-1)} aria-label="Previous skills">
+              <button
+                onClick={() => step.current(-1)}
+                aria-label="Previous skills"
+              >
                 <ChevronLeft />
               </button>
               <button
@@ -301,7 +280,7 @@ export default function SkillsCarousel() {
               >
                 {paused ? <Play /> : <Pause />}
               </button>
-              <button onClick={() => advance(1)} aria-label="Next skills">
+              <button onClick={() => step.current(1)} aria-label="Next skills">
                 <ChevronRight />
               </button>
             </>
