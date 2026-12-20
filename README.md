@@ -2,6 +2,12 @@
 
 A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. The header controls optional rain audio. Motion settings and the command palette (⌘K or Ctrl+K) are in the footer. Volume and motion preferences are local. Audio starts muted on each page load.
 
+## Terminal intro
+
+A three-second intro plays once per tab on a direct visit to the homepage. The displayed SSH command and log are local text animations. They never execute a command, authenticate a visitor or make a network connection. The street loads underneath and is immediately accessible with JavaScript disabled. Direct section links, history navigation, a saved pause preference and reduced motion bypass the intro.
+
+Choose Skip intro, press Escape or scroll to dismiss it. Replay intro is in the footer on the homepage when motion is enabled. The text and first-visit check live in app/boot.tsx and timing lives in app/boot.module.css. Keep the safety timeout longer than the reveal when changing timing.
+
 ## Run locally
 
 Use Node 24 and npm. No credentials, database or environment variables are needed.

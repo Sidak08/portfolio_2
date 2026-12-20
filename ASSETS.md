@@ -4,7 +4,7 @@
 Luis Zuno (@ansimuz), https://opengameart.org/content/cyberpunk-street-environment
 CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 The artist posted the layered artwork on March 3, 2017. The archive includes the artist's credit and express permission to copy, modify and distribute commercially. The original release predates modern text-to-image tools. No separate no-AI declaration found.
-The PNG layers in public/art are scaled, tinted, cropped and animated in the street, district, résumé preview and closing skyline. share.png is the supplied composite. app/icon.png is a nearest-neighbor crop of its foreground sign. Retain attribution, source, licence and change notices on redistribution. No implied endorsement or added restrictions.
+The PNG layers in public/art are scaled, tinted, cropped and animated in the street, monochrome terminal intro, district, résumé preview and closing skyline. share.png is the supplied composite. app/icon.png is a nearest-neighbor crop of its foreground sign. Retain attribution, source, licence and change notices on redistribution. No implied endorsement or added restrictions.
 
 ## Rain (Loopable)
 Ylmir, https://opengameart.org/content/rain-loopable

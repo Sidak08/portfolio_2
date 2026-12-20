@@ -1,4 +1,5 @@
 "use client";
+import { ReplayIntro } from "./boot";
 import { Volume2, VolumeX, Pause, Menu, Play } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { github, linkedin, resume, email } from "../content/profile";
@@ -248,6 +249,7 @@ export default function Header({ children }: { children: React.ReactNode }) {
           {paused ? <Play /> : <Pause />}
           {paused ? "Enable animations" : "Pause animations"}
         </button>
+        {!paused && <ReplayIntro />}
         <button onClick={show}>
           Commands <kbd>⌘ / Ctrl K</kbd>
         </button>

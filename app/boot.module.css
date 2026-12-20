@@ -1,0 +1,281 @@
+.boot {
+  --accent: #71ff9c;
+  --ink: #b9ffcc;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  color: var(--accent);
+  font: 16px var(--mono);
+  isolation: isolate;
+}
+.boot::backdrop {
+  background: transparent;
+}
+.boot[open] {
+  --wipe: 0.46s 2.54s cubic-bezier(0.6, 0.03, 0.26, 1) forwards;
+  animation: openCity var(--wipe);
+}
+.boot::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 28px;
+  border-top: 2px solid var(--accent);
+  background: linear-gradient(#65ff973d, transparent);
+  opacity: 0;
+  animation: beam var(--wipe);
+}
+@keyframes beam {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+/* The outer edge scans down while the city stays registered with the hero. */
+.display {
+  position: absolute;
+  inset: 0;
+  background: #010904;
+  isolation: isolate;
+  animation: holdStreet var(--wipe);
+}
+.city {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  filter: grayscale(1) contrast(1.16);
+  opacity: 0.85;
+  animation: signal 1s 1.05s both;
+}
+.city > div {
+  min-height: var(--street-height);
+  height: 100svh;
+}
+.city > div::after {
+  content: none;
+}
+.display::before,
+.display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.display::before {
+  background: #31ff74;
+  mix-blend-mode: multiply;
+}
+.display::after {
+  background:
+    repeating-linear-gradient(transparent 0 2px, #0005 2px 3px),
+    linear-gradient(90deg, #010904f5 4%, #010904df 31%, #01090445 75%),
+    linear-gradient(#010904b0, transparent 40%, #01090488);
+}
+.console {
+  height: 100%;
+  padding-inline: var(--pad);
+  display: grid;
+  align-content: center;
+  animation: power 0.26s ease-out;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  right: var(--pad);
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #6dff993b;
+}
+.bar div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 32px var(--pixel);
+  color: var(--ink);
+}
+.bar b {
+  font: 36px var(--pixel);
+  color: var(--accent);
+}
+.bar button {
+  padding: 0 4px 0 12px;
+  min-height: 44px;
+  gap: 12px;
+  color: var(--ink);
+  font: 14px var(--mono);
+}
+.bar kbd {
+  border: 1px solid #74fc9f80;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font: 13px var(--mono);
+}
+.bar button:is(:hover, :focus) {
+  color: white;
+  background: #163323;
+}
+.bar button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.session {
+  text-shadow: 0 0 16px #20ff6540;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  font: clamp(22px, 2.4vw, 40px)/1.25 var(--mono);
+  white-space: pre;
+}
+.prompt strong {
+  display: block;
+  overflow: hidden;
+  color: #e1ffea;
+  font: inherit;
+  animation: type 0.82s 0.18s backwards;
+}
+.prompt:after {
+  content: "";
+  display: block;
+  height: 1em;
+  width: 0.55em;
+  margin-left: 0.12em;
+  background: var(--accent);
+  box-shadow: 0 0 12px #55ff7780;
+  animation: enter 0.09s 1.09s forwards;
+}
+.lines {
+  margin-block: clamp(20px, 4vh, 44px);
+  font: clamp(16px, 1.25vw, 22px)/1.8 var(--mono);
+  color: var(--ink);
+}
+.lines div {
+  animation: print 0.08s steps(2) backwards;
+}
+.lines b {
+  color: var(--accent);
+  font-weight: 400;
+  margin-right: 0.65em;
+}
+.access {
+  font: clamp(78px, 8vw, 158px)/0.92 var(--pixel);
+  text-shadow:
+    0 0 22px #36ff7c45,
+    0 4px #105427;
+  animation: print 0.12s 1.85s steps(3) backwards;
+}
+@keyframes power {
+  from {
+    opacity: 0;
+    clip-path: inset(49.9% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes signal {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+@keyframes enter {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes print {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes holdStreet {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes openCity {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 700px) {
+  .bar {
+    height: 64px;
+  }
+  .bar div,
+  .bar b {
+    font-size: 26px;
+    gap: 5px;
+  }
+  .bar kbd {
+    display: none;
+  }
+  .bar button {
+    padding: 0 6px;
+  }
+  .display::after {
+    background:
+      repeating-linear-gradient(transparent 0 2px, #0005 2px 3px),
+      linear-gradient(#010904 5%, #010904c9 56%, transparent);
+  }
+  .console {
+    align-content: start;
+    padding-top: max(108px, 19svh);
+  }
+  .prompt {
+    font-size: clamp(16px, 5.5vw, 28px);
+  }
+  .lines {
+    font-size: clamp(13px, 3.85vw, 18px);
+  }
+  .access {
+    font-size: 13vw;
+  }
+}
+@media (max-height: 570px) {
+  .bar {
+    height: 52px;
+  }
+  .console {
+    padding-top: 52px;
+    align-content: center;
+  }
+  .lines {
+    margin: 10px 0;
+    font-size: clamp(12px, min(3.7vh, 4vw), 16px);
+    line-height: 1.42;
+  }
+  .prompt {
+    font-size: min(6vh, 5.4vw);
+  }
+  .access {
+    font-size: min(13vh, 13vw);
+  }
+}
