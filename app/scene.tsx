@@ -1,6 +1,11 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
+import { CloudRain, CloudMoon, CloudDrizzle } from "lucide-react";
+const weather = ["Drizzle", "Downpour", "Clear"];
+const icons = [CloudDrizzle, CloudRain, CloudMoon];
 export default function Scene() {
+  const [mode, change] = useState(0);
+  const Icon = icons[mode];
   const ref = useRef<HTMLDivElement>(null);
   const [fact, reveal] = useState(false),
     [time, set] = useState("");
@@ -15,7 +20,7 @@ export default function Scene() {
       b = 0,
       id = 0,
       last = 0;
-    const rain = Array.from({ length: 200 }, () => [
+    const rain = Array.from({ length: 460 }, () => [
       Math.random(),
       Math.random(),
       Math.random(),
@@ -61,11 +66,24 @@ export default function Scene() {
         canvas.height = h;
       }
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#b5dbff40";
-      for (const [u, v, z] of rain.slice(0, w / 7)) {
+      if (mode === 2) return;
+      ctx.fillStyle = mode === 1 ? "#c3ebff70" : "#b5dbff50";
+      ctx.strokeStyle = "#aadfff75";
+      ctx.beginPath();
+      for (const [u, v, z] of rain.slice(0, w / (mode === 1 ? 3 : 8))) {
         const py = (v * h + t * (0.28 + z * 0.5)) % h;
-        ctx.fillRect((u * w - py * 0.12 + w) % w, py, 1, 5 + z * 10);
+        const px = (u * w - py * 0.12 + w) % w;
+        const length = (mode === 1 ? 12 : 6) + z * 12;
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - length * 0.12, py + length);
+        const ground = h * (0.82 + z * 0.15);
+        if (py > ground && py < ground + 42) {
+          const r = (py - ground) / 4;
+          ctx.moveTo(px + r, ground);
+          ctx.ellipse(px, ground, r, r * 0.25, 0, 0, Math.PI * 2);
+        }
       }
+      ctx.stroke();
     }
     function visibility() {
       if (!document.hidden && !id) draw(performance.now());
@@ -98,7 +116,7 @@ export default function Scene() {
       cancelAnimationFrame(id);
       window.removeEventListener("pointermove", move);
     };
-  }, []);
+  }, [mode]);
   return (
     <>
       <div ref={ref} className="scene" aria-hidden>
@@ -107,6 +125,15 @@ export default function Scene() {
         <i />
         <canvas />
       </div>
+      <button
+        className="weather"
+        title="Change street weather"
+        aria-label={"Rain · " + weather[mode] + ", change street weather"}
+        onClick={() => change((mode + 1) % 3)}
+      >
+        <Icon />
+        <span aria-live="polite">Rain · {weather[mode]}</span>
+      </button>
       <button
         className="clock"
         aria-pressed={fact}

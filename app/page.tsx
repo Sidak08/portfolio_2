@@ -2,7 +2,15 @@ import Sections from "./sections";
 import { resume } from "../content/profile";
 export const metadata = { alternates: { canonical: "/" } };
 import Scene from "./scene";
-import { ArrowRight, FileText, Mail, ChevronsDown, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  FileText,
+  Mail,
+  ChevronsDown,
+  Utensils,
+  Cpu,
+  Radio,
+} from "lucide-react";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 export default function Home() {
   return (
@@ -32,9 +40,7 @@ export default function Home() {
       <section id="home">
         <Scene />
         <div className="intro">
-          <h1>
-            Sidak Singh
-          </h1>
+          <h1>Sidak Singh</h1>
           <h2>Full-Stack Software Engineer</h2>
           <p>
             I build web applications, evaluate AI systems,
@@ -54,7 +60,16 @@ export default function Home() {
           className="spot"
           aria-label="Heart of India"
         >
-          <Plus />
+          <Utensils />
+          Heart of India
+        </a>
+        <a className="signal" href="#lab">
+          <Cpu />
+          AI Lab
+        </a>
+        <a className="antenna" href="#contact">
+          <Radio />
+          Contact
         </a>
         <div className="social">
           {[faGithub, faLinkedin].map((f, i) => (
@@ -81,7 +96,7 @@ export default function Home() {
           </a>
         </div>
         <a href="#about" className="scroll">
-          Explore <ChevronsDown />
+          About me <ChevronsDown />
         </a>
       </section>
       <Sections />

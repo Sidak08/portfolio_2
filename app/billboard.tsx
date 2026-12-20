@@ -30,7 +30,9 @@ export default function Billboard({ items }: { items: Project[] }) {
           >
             <ChevronLeft />
           </button>
-          <small>FEATURED / 0{index + 1}</small>
+          <small>
+            Featured {index + 1} of {items.length}
+          </small>
           <button
             aria-label="Next featured project"
             onClick={() => set((index + 1) % items.length)}
@@ -38,9 +40,10 @@ export default function Billboard({ items }: { items: Project[] }) {
             <ChevronRight />
           </button>
         </div>
-        <a aria-live="polite" href={"/projects/" + p.slug}>
+        <a key={p.slug} aria-live="polite" href={"/projects/" + p.slug}>
           {p.title} ↗
         </a>
+        <p>{p.summary}</p>
       </div>
     </div>
   );

@@ -86,12 +86,13 @@ nav {
   font-size: 15px;
 }
 nav a {
+  padding-block: 13px;
   position: relative;
 }
 nav [aria-current]:after {
   content: "";
   position: absolute;
-  bottom: -12px;
+  bottom: 0;
   height: 3px;
   background: var(--mint);
   left: 0;
@@ -450,7 +451,7 @@ footer {
 }
 .block p {
   font-size: 18px;
-  max-width: 72ch;
+  max-width: 56ch;
   margin: 12px 0 20px;
 }
 .block a:not(.row),
@@ -790,31 +791,444 @@ footer a {
   min-height: 40px;
   min-width: 32px;
 }
-::selection{color:#08091b;background:var(--mint)}
-html{scrollbar-color:#706a95 #101023;caret-color:var(--mint)}
-body:not(.paused) :is(.primary,.row) svg{transition:transform .28s cubic-bezier(.2,1,.3,1)}
-body:not(.paused) .primary:is(:hover,:focus-visible) svg{transform:translateX(4px)}
-body:not(.paused) .row:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}
-.actions .primary{box-shadow:0 6px 20px #00192155}
-.actions a:active{translate:0 1px}
-.clock{position:absolute;bottom:28px;right:var(--pad);font-variant-numeric:tabular-nums;min-height:44px;text-transform:none;letter-spacing:0}
-.social{bottom:30px}
-.scroll{font:14px "Geist Variable",sans-serif;text-transform:none;letter-spacing:0}
-.block h2{margin-top:0}.detail h2{margin-top:32px}
-.block>small,.row>small{letter-spacing:0;text-transform:none}
-.row>small{color:#ffc1ba}
-.filters button,.tools button,.social a{min-height:44px}
-.filters button{font:15px "Geist Variable",sans-serif;border-color:transparent}
-.filters button:hover{border-color:currentColor}
-.reset{color:var(--mint);text-decoration:underline}
-summary{font:600 18px "Geist Variable",sans-serif;line-height:1.5}
-summary:hover{color:#fff}
-details[open] summary{color:#ffc1ba}
-nav.show{max-height:calc(100svh - 64px);overflow:auto;gap:4px}
-nav.show a{padding:12px}
-nav.show [aria-current]:after{display:none}
-nav.show~.tools .volume{visibility:hidden}
-.volume{width:160px;height:44px}
-@media(max-width:700px){.scroll{display:none}.clock{bottom:22px;font-size:11px;gap:6px;padding:0}.social{bottom:22px;gap:8px}.social:after{display:none}}
-.paused *{transition:none!important;animation:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+::selection {
+  color: #08091b;
+  background: var(--mint);
+}
+html {
+  scrollbar-color: #706a95 #101023;
+  caret-color: var(--mint);
+}
+body:not(.paused) :is(.primary, .row) svg {
+  transition: transform 0.28s cubic-bezier(0.2, 1, 0.3, 1);
+}
+body:not(.paused) .primary:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
+}
+body:not(.paused) .row:is(:hover, :focus-visible) svg {
+  transform: translate(3px, -3px);
+}
+.actions .primary {
+  box-shadow: 0 6px 20px #00192155;
+}
+.actions a:active {
+  translate: 0 1px;
+}
+.clock {
+  position: absolute;
+  bottom: 28px;
+  right: var(--pad);
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.social {
+  bottom: 30px;
+}
+.scroll {
+  font:
+    14px "Geist Variable",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.block h2 {
+  margin-top: 0;
+}
+.detail h2 {
+  margin-top: 32px;
+}
+.block > small,
+.row > small {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.row > small {
+  color: #ffc1ba;
+}
+.filters button,
+.tools button,
+.social a {
+  min-height: 44px;
+}
+.filters button {
+  font:
+    15px "Geist Variable",
+    sans-serif;
+  border-color: transparent;
+}
+.filters button:hover {
+  border-color: currentColor;
+}
+.reset {
+  color: var(--mint);
+  text-decoration: underline;
+}
+summary {
+  font:
+    600 18px "Geist Variable",
+    sans-serif;
+  line-height: 1.5;
+}
+summary:hover {
+  color: #fff;
+}
+details[open] summary {
+  color: #ffc1ba;
+}
+nav.show {
+  max-height: calc(100svh - 64px);
+  overflow: auto;
+  gap: 4px;
+}
+nav.show a {
+  padding: 12px;
+}
+nav.show [aria-current]:after {
+  display: none;
+}
+nav.show ~ .tools .volume {
+  visibility: hidden;
+}
+.volume {
+  width: 160px;
+  height: 44px;
+}
+@media (max-width: 700px) {
+  .scroll {
+    display: none;
+  }
+  .clock {
+    bottom: 22px;
+    font-size: 11px;
+    gap: 6px;
+    padding: 0;
+  }
+  .social {
+    bottom: 22px;
+    gap: 8px;
+  }
+  .social:after {
+    display: none;
+  }
+}
+.paused * {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+#home h1 {
+  font-size: clamp(88px, 10.3vw, 184px);
+  line-height: 0.94;
+  margin: 0 0 14px;
+}
+#home h2 {
+  color: #ffbc90;
+}
+.weather,
+.spot,
+.antenna,
+.signal {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font:
+    500 15px "Geist Variable",
+    sans-serif;
+  color: #fff;
+  background: #080b1bf2;
+  border: 1px solid #f8aeb5;
+  box-shadow: 0 8px 18px #0a061aaa;
+  z-index: 1;
+}
+.weather {
+  left: var(--pad);
+  bottom: 100px;
+  border-color: #7e99c4;
+}
+.weather svg,
+.spot svg,
+.antenna svg,
+.signal svg {
+  color: #ffbc90;
+  width: 19px;
+  height: 19px;
+}
+.spot {
+  bottom: 30%;
+  left: 78%;
+}
+.signal {
+  bottom: 51%;
+  left: 61%;
+  border-color: var(--mint);
+}
+.signal svg {
+  color: var(--mint);
+}
+.antenna {
+  bottom: 72%;
+  right: 8%;
+}
+.spot:is(:hover, :focus):after {
+  display: none;
+}
+:is(.weather, .spot, .antenna, .signal):is(:hover, :focus-visible) {
+  background: #182838;
+  color: var(--mint);
+  border-color: var(--mint);
+  box-shadow:
+    0 6px 22px #06122199,
+    0 0 14px #4affe344;
+  transform: translateY(-4px);
+}
+#home:has(.spot:is(:hover, :focus-visible)) i:nth-child(3) {
+  filter: hue-rotate(-23deg) brightness(1.4);
+}
+#home:has(.signal:is(:hover, :focus-visible)) i:nth-child(2) {
+  filter: hue-rotate(-55deg) brightness(1.6);
+}
+#home:has(.antenna:is(:hover, :focus-visible)) i:first-child {
+  filter: hue-rotate(0deg) brightness(2);
+}
+.scene canvas {
+  z-index: 1;
+  opacity: 0.72;
+}
+.scene i {
+  transition: filter 0.35s ease-out;
+}
+@keyframes tune {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.bill a {
+  animation: tune 0.32s cubic-bezier(0.17, 0.84, 0.44, 1);
+}
+.bill p {
+  max-width: 40ch;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 0;
+}
+.bill:after {
+  background: linear-gradient(90deg, #0b0a1efc, #0b0a1eda 48%, #0b0a1e22);
+}
+.bill {
+  min-height: 360px;
+}
+@media (max-width: 960px) {
+  .spot {
+    left: auto;
+    right: 5%;
+  }
+  .signal {
+    left: 68%;
+  }
+  .bill:after {
+    background: #060922cd;
+  }
+}
+@media (max-width: 700px) {
+  #home h1 {
+    font-size: 19vw;
+    margin-bottom: 6px;
+  }
+  .spot,
+  .signal,
+  .weather,
+  .antenna {
+    font-size: 13px;
+    padding: 8px;
+    gap: 6px;
+  }
+  .spot {
+    bottom: 19%;
+  }
+  .antenna {
+    bottom: 41%;
+    right: 7%;
+  }
+  .signal {
+    bottom: 31%;
+    left: 12%;
+  }
+  .weather {
+    bottom: 13%;
+  }
+  .scene canvas {
+    opacity: 0.45;
+  }
+}
+
+p {
+  text-wrap: pretty;
+}
+h2,
+h3 {
+  text-wrap: balance;
+}
+#projects > small {
+  overflow-wrap: anywhere;
+}
+.filters {
+  gap: 4px;
+  margin: 12px 0;
+}
+.filters button {
+  padding: 8px 10px;
+}
+.filters .more {
+  color: var(--mint);
+}
+.cmd .lucide-search {
+  display: none;
+}
+@media (max-width: 700px) {
+  .cmd .lucide-command {
+    display: none;
+  }
+  .cmd .lucide-search {
+    display: block;
+  }
+  .filters button {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .row {
+    padding-block: 22px;
+    gap: 8px;
+  }
+  .block h2 {
+    margin-bottom: 22px;
+  }
+  .tools button {
+    min-width: 44px;
+  }
+  .logo {
+    gap: 5px;
+  }
+  .tools {
+    gap: 0;
+  }
+  .social a {
+    min-width: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .logo {
+    font-size: 23px;
+  }
+  .tools button {
+    min-width: 40px;
+  }
+  .filters {
+    gap: 0;
+  }
+  .filters button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .social {
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.paused) .row:is(:hover, :focus-visible) {
+    background: #211d3880;
+    box-shadow: 0 8px 24px #03041350;
+  }
+  body:not(.paused) details[open] p {
+    animation: disclose 0.25s ease-out;
+  }
+  @keyframes disclose {
+    from {
+      opacity: 0.4;
+      transform: translateY(-4px);
+    }
+  }
+}
+.paused a.row:hover,
+.paused .actions a:hover {
+  transform: none;
+  translate: none;
+}
+.signal,
+.antenna {
+  background: #0c0d1de8;
+  border: none;
+  box-shadow: none;
+  color: #f6e7ff;
+  font-size: 14px;
+  padding: 9px;
+}
+.weather {
+  background: #0a0e22bd;
+  box-shadow: none;
+  border: 0;
+  bottom: 30px;
+  left: calc(var(--pad) + 180px);
+}
+.social:after {
+  display: none;
+}
+@media (max-width: 960px) {
+  .weather {
+    left: var(--pad);
+    bottom: 82px;
+  }
+}
+@media (max-width: 700px) {
+  .signal,
+  .antenna {
+    font-size: 12px;
+    padding: 4px 8px;
+    gap: 5px;
+  }
+  .weather {
+    bottom: 11%;
+    height: 44px;
+  }
+  .spot {
+    bottom: 20%;
+  }
+  .antenna {
+    bottom: 37%;
+  }
+  .signal {
+    bottom: 29%;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  #home h1 {
+    font-size: 11vw;
+  }
+  .intro p {
+    max-width: 46vw;
+  }
+  #home h2 {
+    font-size: 3.6vw;
+  }
+}
+@media (min-width: 961px) and (max-width: 1160px) {
+  .weather {
+    bottom: 88px;
+  }
+}
+@media (max-height: 740px) and (min-width: 701px) {
+  .intro p {
+    margin: 14px 0 22px;
+  }
+}

@@ -1,5 +1,13 @@
 "use client";
-import { Volume2, VolumeX, Pause, Command, Menu, Play } from "lucide-react";
+import {
+  Search,
+  Volume2,
+  VolumeX,
+  Pause,
+  Command,
+  Menu,
+  Play,
+} from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { github, linkedin, resume, email } from "../content/profile";
 const sections = [
@@ -12,6 +20,7 @@ const sections = [
 ];
 const url = (s: string) => "/#" + s.toLowerCase().replace("ai ", "");
 export default function Header() {
+  const [mobile, open] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     audio = useRef<HTMLAudioElement>(null);
   const [query, type] = useState(""),
@@ -41,7 +50,10 @@ export default function Header() {
         if (dialog.current?.open) dialog.current.close();
         else show();
       }
-      if (e.key === "Escape") open(false);
+      if (e.key === "Escape" && document.querySelector("nav.show")) {
+        open(false);
+        document.querySelector<HTMLButtonElement>(".mobile")?.focus();
+      }
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -52,6 +64,9 @@ export default function Header() {
       return () => clearTimeout(id);
     }
   }, [notice]);
+  useEffect(() => {
+    if (mobile) document.querySelector<HTMLAnchorElement>("nav a")?.focus();
+  }, [mobile]);
   const commands: [string, () => void][] = [
     ...sections.map((s): [string, () => void] => [
       "Go to " + s,
@@ -88,7 +103,6 @@ export default function Header() {
     s.toLowerCase().includes(query.toLowerCase()),
   );
   const [active, set] = useState("Home"),
-    [mobile, open] = useState(false),
     [paused, pause] = useState(false);
   useEffect(() => {
     pause(
@@ -121,8 +135,13 @@ export default function Header() {
     document.body.classList.toggle("paused", paused);
   }, [paused]);
   return (
-    <header onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))open(false)}}>
-      <a onClick={()=>open(false)} className="logo" href="/#home">
+    <header
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          open(false);
+      }}
+    >
+      <a onClick={() => open(false)} className="logo" href="/#home">
         <b>&gt;_</b> sidak.dev
       </a>
       <nav className={mobile ? "show" : ""}>
@@ -146,7 +165,12 @@ export default function Header() {
           onPlay={() => play(true)}
           onPause={() => play(false)}
         />
-        <button title={playing?"Mute rain":"Listen to rain"} aria-label="Rain sound" aria-pressed={playing} onClick={sound}>
+        <button
+          title={playing ? "Mute rain" : "Listen to rain"}
+          aria-label="Rain sound"
+          aria-pressed={playing}
+          onClick={sound}
+        >
           {playing ? <Volume2 /> : <VolumeX />}
         </button>
         {playing && (
@@ -172,7 +196,8 @@ export default function Header() {
           {paused ? <Play /> : <Pause />}
         </button>
         <button onClick={show} className="cmd" aria-label="Commands">
-          <Command /> K
+          <Command />
+          <Search /> K
         </button>
         <button
           className="mobile"

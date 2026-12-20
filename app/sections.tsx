@@ -1,4 +1,3 @@
-import Billboard from "./billboard";
 import {
   jobs,
   skills,
@@ -56,7 +55,6 @@ export function Gallery() {
   return (
     <section className="block" id="projects">
       <h2>Projects</h2>
-      <Billboard items={projects.filter((p) => p.featured).slice(0, 5)} />
       <Archive items={projects} />
     </section>
   );

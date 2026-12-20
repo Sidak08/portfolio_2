@@ -1,4 +1,5 @@
 "use client";
+import Billboard from "./billboard";
 import { useState } from "react";
 import { Copy, ArrowUpRight } from "lucide-react";
 import type { Project } from "../content/data";
@@ -32,8 +33,17 @@ export function Archive({ items }: { items: Project[] }) {
   const [term, search] = useState(""),
     [filter, select] = useState("All");
   const { filters, results } = searchProjects(items, term, filter);
+  const [more, expand] = useState(false);
+  const active = !!term || filter !== "All";
+  const quick = ["All", "Featured", "Mobile"];
+  const visible = filters.filter(
+    (f) => more || quick.includes(f) || filter === f,
+  );
   return (
     <>
+      {!active && (
+        <Billboard items={items.filter((p) => p.featured).slice(0, 5)} />
+      )}
       <input
         id="search"
         type="search"
@@ -43,14 +53,41 @@ export function Archive({ items }: { items: Project[] }) {
         onChange={(e) => search(e.target.value)}
       />
       <div className="filters">
-        {filters.map((f) => (
+        {visible.map((f) => (
           <button key={f} aria-pressed={filter === f} onClick={() => select(f)}>
             {f}
           </button>
         ))}
+        {filters.some((f) => !quick.includes(f)) && (
+          <button
+            className="more"
+            aria-expanded={more}
+            onClick={() => expand(!more)}
+          >
+            {more ? "Fewer filters" : "More filters"}
+          </button>
+        )}
       </div>
-      <small aria-live="polite">{results.length} projects</small>
-      {results.length===0 && <button className="reset" onClick={()=>{search("");select("All")}}>Clear search and filters</button>}
+      <small aria-live="polite">
+        {results.length
+          ? results.length + (results.length === 1 ? " project" : " projects")
+          : "No projects match " +
+            (term ? "“" + term + "”" : "") +
+            (filter !== "All" ? " in " + filter : "") +
+            "."}
+      </small>
+      {active && (
+        <button
+          className="reset"
+          onClick={() => {
+            search("");
+            select("All");
+            document.getElementById("search")?.focus();
+          }}
+        >
+          Clear search and filters
+        </button>
+      )}
       {results.map((x) => (
         <a className="row" key={x.slug} href={"/projects/" + x.slug}>
           <small>{x.featured ? "Featured" : x.categories[0]}</small>

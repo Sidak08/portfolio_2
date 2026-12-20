@@ -105,3 +105,27 @@ test("motion preference and discovery", async ({ page: p }) => {
   await p.getByLabel("Next featured project").click();
   await expect(p.locator(".bill a")).toContainText(projects[1].title);
 });
+test("keyboard menu, search recovery and muted audio", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+  const menu = page.getByRole("button", { name: "Menu" });
+  await menu.focus();
+  await menu.press("Enter");
+  await expect(page.locator("nav a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await page.locator("#search").fill("nevermatchthistext");
+  await page.getByText("Clear search and filters").click();
+  await expect(page.locator("#projects .row")).toHaveCount(projects.length);
+});
+test("street controls", async ({ page }) => {
+  await page.goto("/");
+  const weather = page.locator(".weather");
+  await weather.click();
+  await expect(weather).toContainText("Downpour");
+  await weather.press("Enter");
+  await expect(weather).toContainText("Clear");
+  await page.locator(".signal").click();
+  await expect(page).toHaveURL(/#lab$/);
+});

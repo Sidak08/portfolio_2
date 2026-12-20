@@ -12,9 +12,9 @@ Use Node 24 and npm. No credentials, database or environment variables are neede
 Open http://localhost:3000. Run a production build with the following commands.
 
     npm run build
-    npm start -- -p 3201
+    npm start -- -p 3202
 
-Open http://localhost:3201. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
+Open http://localhost:3202. Stop any older production server before rebuilding. The automated tests reuse port 3100 or launch the production build there.
 
     npx playwright install chromium firefox webkit
     npm test
@@ -46,3 +46,7 @@ After owner authorization, import the repository into Vercel using the Next.js p
 The public Spritefolio listing informed the environmental navigation. Rauno Freiberg, Emil Kowalski, Takuya Matsuyama, Bruno Simon and Brittany Chiang informed the interaction and reading hierarchy. Reference access was through public pages and listings, without an exhaustive hands-on interaction review. The asset search covered the six suggested itch.io listings, OpenGameArt, CraftPix, Lospec, GameDev Market, public repositories and The Spriters Resource for reference. The 2017 street archive supplied independently licensed source layers. Other packs lacked a matching visual style, clear provenance or suitable freely available layers.
 
 The portfolio uses one nighttime street and skyline. About and AI Lab are reading and technical sections. The arcade uses a featured project selector. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
+
+## Interactive branch
+
+Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. Use the lit storefront, AI Lab and Contact signs to navigate. See qa/review.md for the critique and audit.
