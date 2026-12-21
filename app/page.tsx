@@ -3,6 +3,7 @@ import { resume } from "../content/profile";
 export const metadata = { alternates: { canonical: "/" } };
 import Scene from "./scene";
 import Boot from "./boot";
+import { projects } from "../content/data";
 import { ArrowRight, FileText, Mail, ChevronsDown } from "lucide-react";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 export default function Home() {
@@ -32,7 +33,7 @@ export default function Home() {
       />
       <section id="home">
         <Scene />
-        <Boot />
+        <Boot directories={projects.map((p) => p.slug).sort()} />
         <div className="intro">
           <h1>Sidak Singh</h1>
           <h2>Full-Stack Software Engineer</h2>

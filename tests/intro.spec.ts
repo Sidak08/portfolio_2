@@ -1,3 +1,4 @@
+import { projects } from "../content/data";
 import { test, expect } from "@playwright/test";
 
 test.use({ reducedMotion: "no-preference" });
@@ -14,8 +15,19 @@ test("first visit types the command, prints the log, then opens the street once"
   const intro = page.locator("#terminal-intro");
   await expect(intro).toBeVisible();
   await expect(intro.getByRole("button", { name: /Skip intro/ })).toBeVisible();
-  await expect(intro.locator("strong")).toHaveText("ssh sidak.dev");
-  await expect(intro.getByText("Access granted")).toHaveCSS("opacity", "1");
+  await expect(intro.locator("code")).toHaveText([
+    "ssh sidak.dev",
+    "ls -1 projects",
+    "npm start",
+  ]);
+  await expect(intro.locator("code").first()).toHaveCSS(
+    "font-family",
+    /IBM Plex Mono/,
+  );
+  await expect(
+    intro.getByText(projects[0].slug, { exact: true }),
+  ).toBeVisible();
+  await expect(intro.getByText("> next start")).toBeVisible();
   await expect(intro).toBeHidden();
   await expect(page.locator(".primary")).toBeInViewport();
   await page.reload();
@@ -23,30 +35,34 @@ test("first visit types the command, prints the log, then opens the street once"
   expect(errors).toEqual([]);
 });
 
-test("skip, replay, keyboard return, wheel and motion change", async ({
-  page,
-}) => {
+test("skip, keyboard return, wheel and motion change", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const intro = page.locator("#terminal-intro");
   await intro.getByRole("button", { name: /Skip intro/ }).click();
   await expect(intro).toBeHidden();
-  const replay = page.getByRole("button", { name: "Replay intro" });
-  await replay.click();
+  await expect(page.getByRole("button", { name: "Replay intro" })).toHaveCount(
+    0,
+  );
+  async function freshVisit() {
+    await page.evaluate(() => sessionStorage.removeItem("sidak:intro"));
+    await page.reload();
+  }
+  await freshVisit();
   await expect(intro).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".skip")).toBeFocused();
   await expect(page.locator("h1")).toBeInViewport();
-  await replay.click();
+  await freshVisit();
   await expect(intro).toBeVisible();
   await page.mouse.wheel(0, 650);
   await expect(intro).toBeHidden({ timeout: 1500 });
   await expect(page.locator("h1")).toBeInViewport();
-  await replay.click();
+  await freshVisit();
   await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(intro).toBeHidden({ timeout: 1500 });
-  await expect(replay).toBeHidden();
+
   await page.getByLabel("Menu").click();
   await page.locator("nav").getByText("About").click();
   await expect(page).toHaveURL(/#about$/);

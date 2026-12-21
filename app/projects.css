@@ -46,7 +46,7 @@
     border-color 0.25s,
     background-color 0.32s;
 }
-.panel.row + .panel.row {
+#experience .panel.row + .panel.row {
   margin-top: 20px;
 }
 .stack,
@@ -216,7 +216,32 @@
     0 0 0 1px var(--light),
     0 8px 15px #09081966;
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+[data-midpoint] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.paused) .project[data-centered]:not([inert]) {
+    --x: 0.7;
+    --y: -0.55;
+  }
+  body:not(.paused) .project[data-centered]:not([inert]) h3 a {
+    color: var(--light);
+  }
+  body:not(.paused) .project[data-centered]:not([inert]) .sign i {
+    background: white;
+  }
+  body:not(.paused)
+    :is(.project.row[data-centered], .bill:has(.slide[data-centered])) {
+    box-shadow:
+      0 0 0 1px var(--light),
+      0 8px 15px #09081966;
+  }
+
   body:not(.paused) .project :is(.vista img, .sign) {
     transform: translate3d(
       calc(var(--x) * var(--speed)),
@@ -224,10 +249,16 @@
       0
     );
   }
-  body:not(.paused) .project:hover .sign i {
+  body:not(.paused)
+    .project:is(:hover, :focus-within, [data-centered]):not([inert])
+    .sign
+    i {
     transform: scale(1.12) rotate(-4deg);
   }
-  body:not(.paused) .project:hover h3 svg {
+  body:not(.paused)
+    .project:is(:hover, :focus-within, [data-centered]):not([inert])
+    h3
+    svg {
     transform: translate(4px, -4px);
   }
 }
@@ -606,5 +637,139 @@ nav a[href="/#resume"] {
   .document .paper:not(.row) {
     font-size: clamp(12px, 3.5vw, 15px);
     padding: 8%;
+  }
+}
+
+/* All bands keep the visual order of the links. On small screens the
+   archive reuses the stacked scenery from the project pages. */
+.archiveBar button {
+  min-width: 44px;
+}
+.solo .archiveGrid {
+  /* Keep the search field in place even when the last result disappears. */
+  min-height: max(0px, calc(100svh - 380px));
+  align-content: start;
+}
+.archiveGrid {
+  display: grid;
+  gap: clamp(18px, 1.5vw, 20px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.archiveGrid .project {
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.archiveGrid .description small {
+  font: 13px/1.45 var(--mono);
+  color: var(--light);
+  margin: 0 0 8px;
+}
+.archiveGrid h3 {
+  font-size: clamp(22px, 1.7vw, 26px);
+  letter-spacing: -0.025em;
+}
+.archiveGrid .project p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 9px 0 16px;
+}
+.archiveGrid .stack {
+  margin-top: auto;
+  gap: 7px 13px;
+  font-size: 13px;
+}
+.archiveGrid .projectActions {
+  margin-top: 9px;
+}
+.archiveGrid .projectActions a:not(.row) {
+  font-size: 14px;
+}
+@media (min-width: 701px) {
+  .archiveGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .archiveGrid .project {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(18px, 2vw, 24px);
+    --art-height: 145px;
+  }
+  .archiveGrid :is(.landscape, .panorama) {
+    grid-column: span 7;
+  }
+  .archiveGrid :is(.compact, .portrait) {
+    grid-column: span 5;
+  }
+  .archiveGrid .portrait {
+    grid-row: span 2;
+    --art-height: clamp(175px, 21vw, 230px);
+  }
+  .archiveGrid .panorama {
+    --art-height: 178px;
+  }
+  .archiveGrid .full {
+    grid-column: 1/-1;
+  }
+  .archiveGrid .description {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: auto;
+  }
+  .archiveGrid .sign i {
+    width: 76px;
+  }
+  .archiveGrid .project:not(.landscape, .full):has(.vista) {
+    padding-top: var(--art-height);
+  }
+  .archiveGrid .portrait .description {
+    flex: 0 0 auto;
+  }
+  .archiveGrid .project:not(.landscape, .full) .vista img {
+    inset: -6% -8% auto auto;
+    width: 116%;
+    height: 96%;
+    object-position: 50% 30%;
+  }
+  .archiveGrid .project:not(.landscape, .full) .vista:after {
+    background: linear-gradient(
+      transparent,
+      #100f2250 calc(var(--art-height) - 72px),
+      #100f22 calc(var(--art-height) + 38px)
+    );
+  }
+  .archiveGrid .project.portrait .vista:after {
+    background: linear-gradient(transparent 22%, #100f22 62%);
+  }
+  .archiveGrid .project:not(.landscape, .full) .sign {
+    width: 100%;
+    height: var(--art-height);
+  }
+  .archiveGrid .project.portrait .sign {
+    height: 44%;
+  }
+  .archiveGrid .portrait .sign i {
+    width: clamp(92px, 10vw, 112px);
+  }
+  .archiveGrid .portrait h3 {
+    font-size: clamp(29px, 2.5vw, 38px);
+  }
+  .archiveGrid :is(.landscape, .full) .description > :is(small, h3, p) {
+    max-width: 72%;
+  }
+  .archiveGrid :is(.landscape, .full) .sign {
+    width: 24%;
+    height: 68%;
+  }
+  .archiveGrid :is(.landscape, .full) .sign i {
+    width: clamp(58px, 7vw, 76px);
+  }
+  .archiveGrid :is(.landscape, .full) .vista:after {
+    background:
+      linear-gradient(90deg, #100f22 25%, #100f22de 55%, transparent 93%),
+      linear-gradient(transparent 39%, #100f22eb 83%);
   }
 }

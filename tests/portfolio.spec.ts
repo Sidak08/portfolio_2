@@ -150,7 +150,7 @@ test("centered sections and stationary controls", async ({ page }) => {
       "#projects > h2",
       ".bill",
       "#experience .row",
-      "#projects .row",
+      "#projects .archiveGrid",
     ]) {
       const box = await page.locator(selector).first().boundingBox();
       expect(Math.abs(box!.x + box!.width / 2 - width / 2)).toBeLessThan(1);

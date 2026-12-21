@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight, ExternalLink, Play, Package } from "lucide-react";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import type { Project } from "../content/data";
+import type { Shape } from "./archive-layout";
 import { Stack } from "./technology";
 
 export function Panel({
@@ -115,20 +116,23 @@ export function ProjectPanel({
   p,
   selected,
   detail = false,
+  shape,
 }: {
   p: Project;
   selected?: boolean;
   detail?: boolean;
+  shape?: Shape;
 }) {
   const featured = selected !== undefined;
   return (
     <Panel
       scene={p.scene}
       className={
-        "project " + (featured ? "slide" : detail ? "masthead" : "row")
+        "project " + (featured ? "slide" : detail ? "masthead" : "row " + shape)
       }
       inert={featured ? !selected : undefined}
     >
+      {!detail && <i data-midpoint aria-hidden />}
       <div className="description">
         {!featured && (
           <small>

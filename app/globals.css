@@ -154,8 +154,7 @@ button svg,
 }
 #home {
   height: 100svh;
-  --street-height: 650px;
-  min-height: var(--street-height);
+  min-height: 650px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -334,7 +333,7 @@ p {
     justify-content: start;
     padding-top: max(112px, 16svh);
     --unit: max(0.7svh, 5px);
-    --street-height: 720px;
+    min-height: 720px;
   }
   .scene i:nth-child(3) {
     background-position: 56% bottom;
@@ -1200,12 +1199,6 @@ dialog {
     font-size: 14px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .replay {
-    display: none;
-  }
-}
-
 html:has(#terminal-intro[open]) {
   overflow: hidden;
 }

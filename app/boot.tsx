@@ -1,17 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import { RotateCcw } from "lucide-react";
 import styles from "./boot.module.css";
-
-const command = "ssh sidak.dev";
-const messages = [
-  "Resolving sidak.dev",
-  "Toronto relay online",
-  "Mounting /projects",
-  "Starting AI Lab",
-  "City feed online",
-];
 
 // Run before hydration so a returning visitor never sees the terminal flash.
 // The dialog starts closed. Blocked scripts or storage leave the page usable.
@@ -31,25 +20,35 @@ const start = `
 })();
 `;
 
-export function ReplayIntro() {
-  const path = usePathname();
-  if (path !== "/") return null;
+function Prompt({
+  host,
+  command,
+  delay,
+  duration,
+}: {
+  host: string;
+  command: string;
+  delay: number;
+  duration: number;
+}) {
   return (
-    <button
-      className="replay"
-      onClick={() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        document
-          .querySelector<HTMLDialogElement>("#terminal-intro")
-          ?.showModal();
-      }}
-    >
-      <RotateCcw />
-      Replay intro
-    </button>
+    <div className={styles.prompt} style={{ animationDelay: delay + "ms" }}>
+      <b>guest@{host}</b>:<em>~</em>$&nbsp;
+      <code
+        style={{
+          width: command.length + "ch",
+          animationDuration: duration + "ms",
+          animationDelay: delay + "ms",
+          animationTimingFunction: "steps(" + command.length + ")",
+        }}
+      >
+        {command}
+      </code>
+      <i style={{ animationDelay: delay + duration + 90 + "ms" }} />
+    </div>
   );
 }
-export default function Boot() {
+export default function Boot({ directories }: { directories: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const keyboardSkip = useRef(false);
   useEffect(() => {
@@ -58,6 +57,8 @@ export default function Boot() {
     const controller = new AbortController();
     const options = { signal: controller.signal };
     motion.addEventListener("change", close, options);
+    // Preferences can change between the first paint and hydration.
+    if (motion.matches) close();
     window.addEventListener("hashchange", close, options);
     window.addEventListener("pagehide", close, options);
     return () => controller.abort();
@@ -97,50 +98,44 @@ export default function Boot() {
         aria-label="Sidak Singh portfolio intro"
         suppressHydrationWarning
       >
-        <div className={styles.display}>
-          <div className={styles.city} aria-hidden>
-            <div className="scene">
-              <i />
-              <i />
-              <i />
-            </div>
+        <form method="dialog" className={styles.skip}>
+          <button aria-label="Skip intro">
+            Skip<small> intro</small> <kbd>[esc]</kbd>
+          </button>
+        </form>
+        <div className={styles.session} aria-hidden>
+          <Prompt
+            host="local"
+            command="ssh sidak.dev"
+            delay={100}
+            duration={640}
+          />
+          <Prompt
+            host="sidak"
+            command="ls -1 projects"
+            delay={930}
+            duration={480}
+          />
+          <div className={styles.files}>
+            {directories.map((name, index) => (
+              <div
+                key={name}
+                style={{
+                  animationDelay:
+                    1540 + (index * 390) / directories.length + "ms",
+                }}
+              >
+                {name}
+              </div>
+            ))}
           </div>
-          <div className={styles.console}>
-            <div className={styles.bar}>
-              <div aria-hidden>
-                <b>&gt;_</b> sidak.dev
-              </div>
-              <form method="dialog">
-                <button>
-                  Skip intro <kbd>Esc</kbd>
-                </button>
-              </form>
-            </div>
-            <div className={styles.session} aria-hidden>
-              <div className={styles.prompt}>
-                visitor:~$&nbsp;
-                <strong
-                  style={{
-                    width: command.length + "ch",
-                    animationTimingFunction: "steps(" + command.length + ")",
-                  }}
-                >
-                  {command}
-                </strong>
-              </div>
-              <div className={styles.lines}>
-                {messages.map((message, i) => (
-                  <div
-                    key={message}
-                    style={{ animationDelay: 1080 + i * 160 + "ms" }}
-                  >
-                    <b>[ OK ]</b> {message}
-                  </div>
-                ))}
-              </div>
-              <div className={styles.access}>Access granted</div>
-            </div>
-          </div>
+          <Prompt
+            host="sidak"
+            command="npm start"
+            delay={2020}
+            duration={360}
+          />
+          <div className={styles.output}>&gt; next start</div>
         </div>
       </dialog>
       <script dangerouslySetInnerHTML={{ __html: start }} />

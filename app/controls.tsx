@@ -1,4 +1,7 @@
 "use client";
+import { useProjectCenter } from "./use-project-center";
+import { archiveShapes } from "./archive-layout";
+import { searchProjects } from "../content/search";
 import Billboard from "./billboard";
 import { useState } from "react";
 import { ProjectPanel } from "./panels";
@@ -34,6 +37,8 @@ export function Archive({ items }: { items: Project[] }) {
   const [term, search] = useState(""),
     [filter, select] = useState("All");
   const { filters, results } = searchProjects(items, term, filter);
+  const shapes = archiveShapes(results.length);
+  const root = useProjectCenter(results.map((p) => p.slug).join("/"));
   const [more, expand] = useState(false);
   const active = !!term || filter !== "All";
   const quick = ["All", "Featured", "Mobile"];
@@ -41,7 +46,7 @@ export function Archive({ items }: { items: Project[] }) {
     (f) => more || quick.includes(f) || filter === f,
   );
   return (
-    <>
+    <div ref={root}>
       <Billboard items={items.filter((p) => p.featured).slice(0, 5)} />
       <h3 className="archiveHeading">Project archive</h3>
       <div className="archiveBar">
@@ -96,13 +101,13 @@ export function Archive({ items }: { items: Project[] }) {
           </button>
         )}
       </div>
-      {[...results]
-        .sort((a, b) => a.title.localeCompare(b.title, "en"))
-        .map((x) => (
-          <ProjectPanel p={x} key={x.slug} />
-        ))}
-    </>
+      <div className="archiveGrid">
+        {[...results]
+          .sort((a, b) => a.title.localeCompare(b.title, "en"))
+          .map((x, i) => (
+            <ProjectPanel p={x} shape={shapes[i]} key={x.slug} />
+          ))}
+      </div>
+    </div>
   );
 }
-
-import { searchProjects } from "../content/search";

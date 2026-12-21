@@ -4,9 +4,9 @@ A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG lay
 
 ## Terminal intro
 
-A three-second intro plays once per tab on a direct visit to the homepage. The displayed SSH command and log are local text animations. They never execute a command, authenticate a visitor or make a network connection. The street loads underneath and is immediately accessible with JavaScript disabled. Direct section links, history navigation, a saved pause preference and reduced motion bypass the intro.
+A three-second intro plays once per tab on a direct visit to the homepage. The monospace session animates an SSH command, lists the project slugs from the current build and types npm start. They never execute a command, authenticate a visitor or make a network connection. The street loads underneath and is immediately accessible with JavaScript disabled. Direct section links, history navigation, a saved pause preference and reduced motion bypass the intro.
 
-Choose Skip intro, press Escape or scroll to dismiss it. Replay intro is in the footer on the homepage when motion is enabled. The text and first-visit check live in app/boot.tsx and timing lives in app/boot.module.css. Keep the safety timeout longer than the reveal when changing timing.
+Choose Skip intro, press Escape or scroll to dismiss it. Use a fresh browser tab to see the intro again. The text and first-visit check live in app/boot.tsx and timing lives in app/boot.module.css. Keep the safety timeout longer than the reveal when changing timing.
 
 ## Run locally
 
@@ -57,7 +57,9 @@ The portfolio uses one nighttime street and eight illustrated project skylines. 
 
 ## Interactive branch
 
-Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below. See qa/review.md for the critique and audit.
+Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below.
+
+The archive uses app/archive-layout.ts to pack the filtered projects into twelve-column bands of two or three items. A single match spans the full row. The layout changes to one column below 701px. Each tile uses a midpoint marker watched by a shared IntersectionObserver in app/use-project-center.ts. Crossing the center band of the viewport activates the same icon, lighting and parallax treatments as hovering. Paused and reduced motion modes suppress the automated effect. See qa/review.md for the critique and audit.
 
 ### Technical skills
 
