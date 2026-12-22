@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 
 test.use({ reducedMotion: "no-preference" });
 
-test("first visit types the command, prints the log, then opens the street once", async ({
+test("first visit types the command, prints the log and opens the street", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -30,9 +30,28 @@ test("first visit types the command, prints the log, then opens the street once"
   await expect(intro.getByText("> next start")).toBeVisible();
   await expect(intro).toBeHidden();
   await expect(page.locator(".primary")).toBeInViewport();
-  await page.reload();
-  await expect(intro).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+test("refresh replays the intro while links and history bypass it", async ({
+  page,
+}) => {
+  const intro = page.locator("#terminal-intro");
+  await page.goto("/");
+  await intro.getByRole("button").click();
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await intro.getByRole("button").click();
+  await page.goto("/#home");
+  await expect(intro).toBeHidden();
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await intro.getByRole("button").click();
+  await page.goto("/projects");
+  await page.goBack();
+  await expect(intro).toBeHidden();
+  await page.goto("/?return");
+  await expect(intro).toBeHidden();
 });
 
 test("skip, keyboard return, wheel and motion change", async ({ page }) => {
@@ -44,21 +63,17 @@ test("skip, keyboard return, wheel and motion change", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Replay intro" })).toHaveCount(
     0,
   );
-  async function freshVisit() {
-    await page.evaluate(() => sessionStorage.removeItem("sidak:intro"));
-    await page.reload();
-  }
-  await freshVisit();
+  await page.reload();
   await expect(intro).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".skip")).toBeFocused();
   await expect(page.locator("h1")).toBeInViewport();
-  await freshVisit();
+  await page.reload();
   await expect(intro).toBeVisible();
   await page.mouse.wheel(0, 650);
   await expect(intro).toBeHidden({ timeout: 1500 });
   await expect(page.locator("h1")).toBeInViewport();
-  await freshVisit();
+  await page.reload();
   await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(intro).toBeHidden({ timeout: 1500 });
@@ -73,8 +88,12 @@ test("bypasses deep links and disabled motion", async ({ page }) => {
   await page.goto("/#projects");
   await expect(intro).toBeHidden();
   await expect(page.locator("#projects h2")).toBeInViewport();
+  await page.reload();
+  await expect(intro).toBeHidden();
   await page.evaluate(() => (localStorage.motion = "off"));
   await page.goto("/?return");
+  await expect(intro).toBeHidden();
+  await page.reload();
   await expect(intro).toBeHidden();
   await page.evaluate(() => localStorage.removeItem("motion"));
   await page.emulateMedia({ reducedMotion: "reduce" });

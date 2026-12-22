@@ -4,9 +4,9 @@ A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG lay
 
 ## Terminal intro
 
-A three-second intro plays once per tab on a direct visit to the homepage. The monospace session animates an SSH command, lists the project slugs from the current build and types npm start. They never execute a command, authenticate a visitor or make a network connection. The street loads underneath and is immediately accessible with JavaScript disabled. Direct section links, history navigation, a saved pause preference and reduced motion bypass the intro.
+A three-second intro plays on the first direct homepage visit in a tab and on both normal and hard refreshes of `/` or `/#home`. The monospace session animates an SSH command, lists the project slugs from the current build and types npm start. They never execute a command, authenticate a visitor or make a network connection. The street loads underneath and is immediately accessible with JavaScript disabled. Direct section links, history navigation, a saved pause preference and reduced motion bypass the intro.
 
-Choose Skip intro, press Escape or scroll to dismiss it. Use a fresh browser tab to see the intro again. The text and first-visit check live in app/boot.tsx and timing lives in app/boot.module.css. Keep the safety timeout longer than the reveal when changing timing.
+Choose Skip intro, press Escape or scroll to dismiss it. Refresh the homepage to replay the intro. The text and first-visit check live in app/boot.tsx and timing lives in app/boot.module.css. Keep the safety timeout longer than the reveal when changing timing.
 
 ## Run locally
 

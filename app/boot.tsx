@@ -2,15 +2,18 @@
 import { useEffect, useRef } from "react";
 import styles from "./boot.module.css";
 
-// Run before hydration so a returning visitor never sees the terminal flash.
+// Run before hydration. Normal and cache-bypassing refreshes both report "reload".
 // The dialog starts closed. Blocked scripts or storage leave the page usable.
 const start = `
 (() => {
   try {
-    if (location.hash || scrollY || sessionStorage.getItem("sidak:intro") ||
+    const navigation = performance.getEntriesByType("navigation")[0]?.type;
+    const reload = navigation === "reload";
+    if (navigation === "back_forward" ||
+        (location.hash && !(reload && location.hash === "#home")) ||
+        (!reload && (scrollY || sessionStorage.getItem("sidak:intro"))) ||
         localStorage.getItem("motion") === "off" ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const screen = document.getElementById("terminal-intro");
     sessionStorage.setItem("sidak:intro","seen");
     screen.showModal();
