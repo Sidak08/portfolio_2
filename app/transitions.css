@@ -10,7 +10,7 @@ main:has(> #home) {
   --reach: clamp(120px, 14vw, 228px);
 }
 #home ~ .block::before,
-#home ~ :is(#experience, #projects)::after {
+#home ~ #experience::after {
   position: absolute;
   inset: calc(-1 * var(--reach)) 0 0;
   pointer-events: none;
@@ -21,7 +21,7 @@ main:has(> #home) {
   z-index: -2;
   background: linear-gradient(transparent, var(--night) var(--reach));
 }
-#home ~ :is(#experience, #projects)::after {
+#home ~ #experience::after {
   z-index: -1;
   bottom: auto;
   height: calc(var(--reach) * 2);
@@ -101,20 +101,13 @@ main:has(> #home) {
   text-shadow: 0 3px 8px var(--work-night);
 }
 
-/* Bring the archive's own rooftop planes up behind the last job. */
+/* Keep the entrance to Featured projects flat and the résumé fade below it. */
 #experience + #projects {
-  --night: #180e20;
+  border-top: 1px solid #efe2ff35;
 }
-#experience + #projects::after {
-  background:
-    url("/art/projects/boom-box/front.webp") center 40% / max(100%, 680px) auto,
-    url("/art/projects/boom-box/middle.webp") center 25% / max(100%, 680px) auto;
-  mask-image: linear-gradient(
-    transparent 18%,
-    #000b 54%,
-    #0008 73%,
-    transparent
-  );
+#experience + #projects::before {
+  top: 0;
+  background: #180e20;
 }
 
 #projects:has(+ #resume) {
@@ -163,11 +156,11 @@ main:has(> #home) {
   }
 }
 
-/* Native scroll timelines keep these short skyline strips independent from
+/* The native scroll timeline keeps the Experience skyline independent from
    the section content. Unsupported browsers show the centered crop. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    body:not(.paused) #home ~ :is(#experience, #projects)::after {
+    body:not(.paused) #home ~ #experience::after {
       animation: city-depth linear both;
       animation-timeline: view();
     }

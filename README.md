@@ -59,7 +59,7 @@ The portfolio uses one nighttime street and eight illustrated project skylines. 
 
 ## Section transitions
 
-The homepage shares background layers across adjacent sections. In app/transitions.css, adjust --reach to change how far the next scene extends behind the previous content. The foreground reflection follows the same transform as the storefronts. Keep the clipping distance in sync with the observer margin in app/scene.tsx. The skyline strips move with native scroll timelines where supported. Pausing motion or enabling reduced motion keeps the artwork static. If replacing the UNI-Sign or Boom-Box.ai layers, also review their crops behind Skills and Projects.
+The homepage shares background layers across adjacent sections. In app/transitions.css, adjust --reach to change how far the next scene extends behind the previous content. The foreground reflection follows the same transform as the storefronts. Keep the clipping distance in sync with the observer margin in app/scene.tsx. The Experience skyline moves with native scroll timelines where supported. Pausing motion or enabling reduced motion keeps the artwork static. If replacing the UNI-Sign layers, also review the crop behind Skills. A straight divider separates Experience from Featured projects.
 
 ## Interactive branch
 
