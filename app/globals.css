@@ -451,6 +451,7 @@ input::placeholder {
   color: var(--accent);
 }
 .block:not(.detail) > h2,
+.resumeIntro h2,
 .caseStudy h1 {
   color: var(--accent);
   text-shadow: 0 0.045em color-mix(in srgb, var(--accent) 26%, #060817);

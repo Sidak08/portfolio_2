@@ -445,16 +445,19 @@ nav a[href="/#resume"] {
 }
 #resume {
   display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 0 40px;
-  align-items: center;
+  grid-template-columns: minmax(250px, 1fr) minmax(0, min(66vw, 980px));
+  gap: min(4vw, 72px);
+  padding-inline: max(5vw, (100% - 1380px) / 2);
+  align-items: start;
+}
+.resumeIntro {
+  position: sticky;
+  top: max(92px, calc(50svh - 68px));
 }
 #resume h2 {
-  align-self: end;
-  margin: 0 0 24px;
+  margin: 0 0 18px;
 }
 .resumeLinks {
-  align-self: start;
   display: flex;
   align-items: center;
   gap: 4px 24px;
@@ -471,10 +474,9 @@ nav a[href="/#resume"] {
   font-weight: 550;
 }
 .document {
-  grid-area: 1/2/3/3;
   position: relative;
   isolation: isolate;
-  width: min(100%, 466px);
+  width: 100%;
   justify-self: center;
   image-rendering: auto;
 }
@@ -484,13 +486,12 @@ nav a[href="/#resume"] {
   inset: 0;
   z-index: -1;
   background: #d3cbeb;
-  transform: rotate(5deg);
+  transform: rotate(2deg);
   box-shadow: 0 10px 24px #09061b70;
 }
 .document .paper {
   display: block;
   box-shadow: 0 20px 48px #09061baa;
-  transform: rotate(-3deg);
   transition: transform 0.42s;
 }
 .document img {
@@ -502,7 +503,7 @@ nav a[href="/#resume"] {
 }
 .document .paper:hover,
 .document .paper:focus-visible {
-  transform: rotate(0) translateY(-5px);
+  transform: translateY(-5px);
 }
 @media (max-width: 900px) {
   .description {
@@ -591,20 +592,33 @@ nav a[href="/#resume"] {
     margin-top: 14px;
     font-size: 13px;
   }
+}
+
+@media (max-width: 1199px) {
   #resume {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-inline: 9vw;
-  }
-  #resume h2,
-  .resumeLinks {
-    align-self: center;
+    grid-template-columns: minmax(0, 980px);
     justify-content: center;
+    padding-inline: 3.5vw;
+    gap: 30px;
+  }
+  .resumeIntro {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 2.5vw;
+  }
+  #resume h2 {
     margin: 0;
   }
-  .document {
-    margin: 18px 0;
+}
+@media (max-width: 600px) {
+  .resumeIntro {
+    flex-direction: column;
+  }
+  .resumeLinks {
+    justify-content: center;
   }
 }
 

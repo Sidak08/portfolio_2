@@ -163,20 +163,25 @@ export default function Sections() {
 }
 
 function ResumeSection() {
+  const preview = resume.replace(/\.pdf$/i, "");
   return (
     <section className="block" id="resume">
-      <h2>Résumé</h2>
-      <div className="resumeLinks">
-        <a className="openResume" href={resume}>
-          <FileText aria-hidden />
-          Open PDF <ArrowUpRight aria-hidden />
-        </a>
-        <a href="/resume">Text version</a>
+      <div className="resumeIntro">
+        <h2>Résumé</h2>
+        <div className="resumeLinks">
+          <a className="openResume" href={resume}>
+            <FileText aria-hidden />
+            Open PDF <ArrowUpRight aria-hidden />
+          </a>
+          <a href="/resume">Text version</a>
+        </div>
       </div>
       <div className="document">
         <a className="paper" href={resume}>
           <img
-            src={resume.replace(/\.pdf$/i, ".png")}
+            src={preview + ".png"}
+            srcSet={`${preview}.png 1224w, ${preview}-large.png 1960w`}
+            sizes="auto, (max-width: 1199px) min(93vw, 980px), min(66vw, 980px)"
             alt="Open Sidak Singh’s résumé as a PDF"
             loading="lazy"
             width="1224"

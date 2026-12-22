@@ -145,7 +145,7 @@ test("section colors distinguish destinations and match the active menu", async 
         ? ".primary"
         : id === "skills"
           ? "#skills-heading"
-          : "#" + id + " > h2",
+          : "#" + id + " h2",
     );
     const color = await title.evaluate((el) =>
       el.classList.contains("primary")

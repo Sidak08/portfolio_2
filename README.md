@@ -37,7 +37,7 @@ A positive featured number sets display order. The first five appear on the bill
 
 ## Maintain the profile
 
-Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. The résumé path lives in content/profile.ts. Keep the private original at the ignored /resume.pdf in the repo root. Only use a phone-free, reviewed copy in public/documents/resume.pdf. Regenerate the first-page preview with `pdftoppm -f 1 -l 1 -scale-to 1584 -singlefile -png public/documents/resume.pdf public/documents/resume`. The HTML version at /resume remains printable.
+Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. The résumé path lives in content/profile.ts. Keep the private original at the ignored /resume.pdf in the repo root. Only use a phone-free, reviewed copy in public/documents/resume.pdf. Regenerate the first-page preview with `pdftoppm -f 1 -l 1 -scale-to 1584 -singlefile -png public/documents/resume.pdf public/documents/resume`. For high-density displays also run `pdftoppm -f 1 -l 1 -scale-to-x 1960 -scale-to-y -1 -singlefile -png public/documents/resume.pdf public/documents/resume-large`. The HTML version at /resume remains printable.
 
 ## Replace scenery
 

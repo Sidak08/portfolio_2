@@ -277,7 +277,15 @@ test("archive spacing, complete icon sets, swipe and resume preview", async ({
   const paper = page.locator("#resume .paper");
   await paper.scrollIntoViewIfNeeded();
   await expect(paper).toHaveAttribute("href", resume);
-  await expect(paper.locator("img")).toHaveJSProperty("naturalWidth", 1224);
+  const preview = paper.locator("img");
+  await expect
+    .poll(() =>
+      preview.evaluate(
+        (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  await preview.evaluate((img: HTMLImageElement) => img.decode());
   const file = await page.request.get(resume);
   expect(file.headers()["content-type"]).toContain("application/pdf");
   expect((await file.body()).subarray(0, 5).toString()).toEqual("%PDF-");
@@ -294,4 +302,25 @@ test("archive spacing, complete icon sets, swipe and resume preview", async ({
   await expect(
     page.getByRole("button", { name: "Artwork and asset credits" }),
   ).toBeVisible();
+});
+
+test("résumé stays upright and readable across layouts", async ({ page }) => {
+  await page.goto("/#resume");
+  await page.evaluate(() => document.fonts.ready);
+  const paper = page.locator("#resume .paper");
+  for (const width of [320, 390, 768, 1024, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await paper.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const box = (await paper.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(
+      Math.min(width * (width < 1200 ? 0.92 : 0.65), 980),
+    );
+    expect(box.x).toBeGreaterThan(0);
+    expect(box.x + box.width).toBeLessThan(width);
+    expect(box.height / box.width).toBeCloseTo(11 / 8.5, 2);
+    if (width >= 1200)
+      await expect(page.locator(".openResume")).toBeInViewport();
+  }
 });
