@@ -239,8 +239,21 @@ h1 {
   text-shadow: 0 6px #35234f;
 }
 #home h2 {
-  font: clamp(30px, 3.1vw, 54px)/1 var(--pixel);
-  color: var(--sunset);
+  font: clamp(23px, 2.32vw, 39px)/1.08 var(--pixel);
+  color: #ffbc90;
+  text-shadow: 0 2px 4px #090b19;
+}
+#home h2 span {
+  color: inherit;
+  display: block;
+}
+@media (min-width: 961px) {
+  #home h2 span {
+    display: inline;
+  }
+  #home h2 span::before {
+    content: "· ";
+  }
 }
 p {
   line-height: 1.65;
@@ -818,9 +831,6 @@ nav.show ~ .tools .volume {
   font-size: clamp(88px, 10.3vw, 184px);
   line-height: 0.94;
   margin: 0 0 14px;
-}
-#home h2 {
-  color: #ffbc90;
 }
 .weather {
   position: absolute;

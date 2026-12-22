@@ -37,7 +37,10 @@ export default function Home() {
         <Boot directories={projects.map((p) => p.slug).sort()} />
         <div className="intro">
           <h1>Sidak Singh</h1>
-          <h2>Full-Stack Software Engineer</h2>
+          <h2>
+            Full-Stack Software Engineer{" "}
+            <span>University of Toronto CS</span>
+          </h2>
           <p>
             I build web applications, evaluate AI systems,
             <br className="wide" /> and teach robotics.
