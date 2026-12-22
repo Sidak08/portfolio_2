@@ -8,6 +8,7 @@
     "Operations": "Private tracking lets guests check an order without creating an account. Web push alerts staff to incoming orders through the operator dashboard.",
     "Protection and testing": "I added rate limiting and a Content Security Policy. Test coverage includes 38 automated tests and 73 cross-browser Playwright scenarios."
   },
+  "sandbox": "heart-of-india",
   "showcase": {
     "label": "Heart of India",
     "copy": "A slow connection shouldn’t send two orders to the kitchen. I built a pickup checkout that treats repeat requests as one order.",

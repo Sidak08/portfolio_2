@@ -35,10 +35,6 @@ nav a[href="/#experience"] {
 nav a[href="/#projects"] {
   --accent: var(--pink);
 }
-#lab,
-nav a[href="/#lab"] {
-  --accent: var(--lime);
-}
 #contact,
 nav a[href="/#contact"] {
   --accent: var(--gold);
@@ -425,11 +421,11 @@ dialog {
 dialog::backdrop {
   background: #020414cc;
 }
-dialog button {
+header dialog button {
   width: 100%;
   padding: 12px;
 }
-dialog button:is(:hover, :focus) {
+header dialog button:is(:hover, :focus) {
   background: #202540;
 }
 input:not([type="range"]) {
@@ -461,7 +457,6 @@ input::placeholder {
 /* Limit the strongest color to signage and interactive content. */
 .block a:not(.row),
 .block button:hover,
-#lab summary::marker,
 #contact button span,
 #about article small,
 .caseStudy > small {
@@ -480,8 +475,7 @@ input::placeholder {
 .caseStudy {
   background: #180e20;
 }
-#experience .row,
-#lab details {
+#experience .row {
   border-color: color-mix(in srgb, var(--accent) 23%, transparent);
 }
 
@@ -495,7 +489,6 @@ input::placeholder {
   gap: 7vw;
 }
 small,
-summary,
 .filters {
   font: 14px/1.65 var(--mono);
   color: #b7bed6;
@@ -518,13 +511,9 @@ strong {
   color: #eceefe;
   font-weight: 550;
 }
-details,
 .row {
   border-top: 1px solid #34364d;
   padding: 22px 0;
-}
-summary {
-  cursor: pointer;
 }
 .row {
   display: grid;
@@ -558,9 +547,6 @@ summary {
 }
 .links {
   gap: 22px;
-}
-#lab article {
-  margin-top: 50px;
 }
 #contact > a {
   font: clamp(17px, 3vw, 34px) var(--mono);
@@ -773,18 +759,6 @@ body:not(.paused) .primary:is(:hover, :focus-visible) svg {
   color: var(--accent);
   text-decoration: underline;
 }
-summary {
-  font:
-    600 18px "Geist Variable",
-    sans-serif;
-  line-height: 1.5;
-}
-summary:hover {
-  color: #fff;
-}
-details[open] summary {
-  color: var(--accent);
-}
 nav.show {
   max-height: calc(100svh - 64px);
   overflow: auto;
@@ -950,17 +924,6 @@ h3 {
   }
   .social {
     gap: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.paused) details[open] p {
-    animation: disclose 0.25s ease-out;
-  }
-  @keyframes disclose {
-    from {
-      opacity: 0.4;
-      transform: translateY(-4px);
-    }
   }
 }
 .paused .actions a:hover {

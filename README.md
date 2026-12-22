@@ -23,6 +23,8 @@ Open http://localhost:3000. Run a production build with the following commands.
 Open http://localhost:3202. Stop any older production server before rebuilding. The automated tests reuse port 3202 or launch the production build there.
 
     npx playwright install chromium firefox webkit
+    npm run lint
+    npm run typecheck
     npm test
 
 Tests cover the production routes, browser history, keyboard commands, mobile menu, filtering, missing artwork, motion controls, clipboard in Chromium, a 60-entry search fixture and a Chromium axe audit. Screenshots go to qa/. The local Lighthouse summary in qa/lighthouse.json is one simulated mobile run against localhost. Field INP and device-specific frame rates remain unmeasured.
@@ -31,19 +33,19 @@ Tests cover the production routes, browser history, keyboard commands, mobile me
 
 Copy examples/project.json to content/projects/my-project.json. Replace the example content and remove optional keys you cannot verify. The filename is the unique lowercase, hyphenated URL slug. Supply title, summary and nonempty arrays for technologies and categories. Use existing category spellings where possible. Search also checks tags and section text.
 
-Optional fields include role, status, tags, github, live, demo, scene, npm, sections, featured and screenshots. Use HTTPS for external links. A demo can also point to the interactive layer walkthrough at /#lab. Use a canonical npm package URL for the install command. The sections object maps each heading to its paragraph, in reading order. Each screenshot has src and alt fields. Place permitted images under public/projects/my-project/ and reference them as /projects/my-project/filename.webp. Record their rights in ASSETS.md.
+Optional fields include role, status, tags, github, live, demo, scene, npm, sections, featured and screenshots. Use HTTPS for external links. Use demo for an external video. Use sandbox to enable a local application as described below. Use a canonical npm package URL for the install command. The sections object maps each heading to its paragraph, in reading order. Each screenshot has src and alt fields. Place permitted images under public/projects/my-project/ and reference them as /projects/my-project/filename.webp. Record their rights in ASSETS.md.
 
 A positive featured number sets display order. The first five appear in the full-width showcase. The résumé lists all featured projects. Omit featured for ordinary entries. Related links use shared categories. Rebuild to validate the content and refresh the archive, generated routes and sitemap. Restart the dev server if a new file does not appear.
 
 ## Maintain the profile
 
-Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. The résumé path lives in content/profile.ts. Keep the private original at the ignored /resume.pdf in the repo root. Only use a phone-free, reviewed copy in public/documents/resume.pdf. Regenerate the first-page preview with `pdftoppm -f 1 -l 1 -scale-to 1584 -singlefile -png public/documents/resume.pdf public/documents/resume`. For high-density displays also run `pdftoppm -f 1 -l 1 -scale-to-x 1960 -scale-to-y -1 -singlefile -png public/documents/resume.pdf public/documents/resume-large`. The HTML version at /resume remains printable.
+Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and education live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. The résumé path lives in content/profile.ts. Keep the private original at the ignored /resume.pdf in the repo root. Only use a phone-free, reviewed copy in public/documents/resume.pdf. Regenerate the first-page preview with `pdftoppm -f 1 -l 1 -scale-to 1584 -singlefile -png public/documents/resume.pdf public/documents/resume`. For high-density displays also run `pdftoppm -f 1 -l 1 -scale-to-x 1960 -scale-to-y -1 -singlefile -png public/documents/resume.pdf public/documents/resume-large`. The HTML version at /resume remains printable.
 
 ## Replace scenery
 
 Keep originals and licence evidence. Update ASSETS.md and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, overlapping scenery in app/transitions.css and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
 
-Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview under AI Lab uses the same resume setting as the navigation links and displays the matching PNG so the browser’s PDF viewer never intercepts scrolling.
+Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview after Projects uses the same resume setting as the navigation links and displays the matching PNG so the browser’s PDF viewer never intercepts scrolling.
 
 ## Deployment
 
@@ -53,11 +55,11 @@ After owner authorization, import the repository into Vercel using the Next.js p
 
 The public Spritefolio listing informed the environmental navigation. Rauno Freiberg, Emil Kowalski, Takuya Matsuyama, Bruno Simon and Brittany Chiang informed the interaction and reading hierarchy. Reference access was through public pages and listings, without an exhaustive hands-on interaction review. The asset search covered the six suggested itch.io listings, OpenGameArt, CraftPix, Lospec, GameDev Market, public repositories and The Spriters Resource for reference. The 2017 street archive supplied independently licensed source layers. Other packs lacked a matching visual style, clear provenance or suitable freely available layers.
 
-The portfolio uses one nighttime street and eight illustrated project skylines. About and AI Lab are reading and technical sections. Featured projects use interactive previews above the searchable archive. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
+The portfolio uses one nighttime street and eight illustrated project skylines. Featured projects use interactive previews above the searchable archive. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
 
 ## Section transitions
 
-The homepage shares background layers across adjacent sections. In app/transitions.css, adjust --reach to change how far the next scene extends behind the previous content. The foreground reflection follows the same transform as the storefronts. Keep the clipping distance in sync with the observer margin in app/scene.tsx. The skyline strips move with native scroll timelines where supported. Pausing motion or enabling reduced motion keeps the artwork static. If replacing the UNI-Sign, Boom-Box.ai or Scrapyard Brampton layers, also review their crops behind Skills, Projects and AI Lab.
+The homepage shares background layers across adjacent sections. In app/transitions.css, adjust --reach to change how far the next scene extends behind the previous content. The foreground reflection follows the same transform as the storefronts. Keep the clipping distance in sync with the observer margin in app/scene.tsx. The skyline strips move with native scroll timelines where supported. Pausing motion or enabling reduced motion keeps the artwork static. If replacing the UNI-Sign or Boom-Box.ai layers, also review their crops behind Skills and Projects.
 
 ## Interactive branch
 
@@ -72,3 +74,26 @@ The archive uses app/archive-layout.ts to pack the filtered projects into twelve
 The About section opens with two looping skill tracks at /#skills. Both rows move continuously in opposite directions at 36 pixels per second. Scrolling down speeds them up and scrolling up slows them down. They ease back to cruising speed when scrolling stops. Drag horizontally, use the previous and next buttons, or use the arrow keys while a control has focus. Use the pause control to hold the current position. Hover, keyboard focus and manual stepping leave autoplay enabled. View all switches to a static categorized list. The global motion preference takes precedence.
 
 Edit the arrays in content/profile.ts for both the website and print résumé. Add a matching entry to the icon map in app/technology.tsx. Use an existing Lucide glyph for concepts or a licensed, transparent SVG under public/skills for a technology mark. Record any new icon source in ASSETS.md and public/credits.txt.
+
+## Interactive project windows
+
+Visit /#demo/reservations, /#demo/emnist or /#demo/heart-of-india. The same fragments work on /projects and individual project pages. The `sandbox` field in a project JSON file enables Try demo in the showcase, archive and project detail. Register new keys in content/data.ts and map each key to a lazy import in app/demos/window.tsx. Each window is a native dialog. Closing or resetting discards its local state. No service credentials are required.
+
+- Neon Bistro uses fictional bookings in the Toronto calendar day. A 90-minute reservation blocks overlapping intervals on the same table. The example editor uses a 10-unit grid and keeps booked tables and capacity valid across layout edits. The production project has configurable floor elements, a MongoDB dashboard and link-based booking. The sandbox has its own in-memory engine.
+- Heart of India reads app/demos/restaurant/menu.json. This snapshot contains the catalogue fields from the original menu. To update, copy items and each category’s id and name from the source and review the required groups before release. Each current group is single-select. The operator can change availability, preparation state and payment flags. The demo uses default non-inclusive HST rounded per order line. Only simulated data belongs here.
+- The embedded drawing pad in the showcase is an input preview. Open Try demo for real local inference. The classifier downloads the model, test examples and WebAssembly on demand. next.config.mjs copies the runtime from the installed onnxruntime-web version into ignored public/ort. Serve those files from the same origin. The uncompressed WASM is about 14 MiB, so enable HTTP compression and cache it when hosting. No handwriting is sent to a server.
+
+### Reproduce or replace the classifier
+
+The checked-in ONNX file is ready to run. It was trained for this portfolio using Sidak08/convolutional_multilayer_perceptron at 1ddb90b. No matching saved ConvMLP was present. The local training wrapper imports that repository's model, uses its AdamW settings, cross entropy, batch size 128, 10 epochs and seed 42, with tensor batches and Apple MPS acceleration where available. The training run selected epoch 9, and the original evaluation command checked that checkpoint. Because the source selects on the test split, its score should not be reported as an independent performance estimate. The example inputs are selected for demonstration, including an ambiguous seven. They are not an evaluation set.
+
+For reproduction, use Python 3.11, an unmodified checkout of the original repository and the torchvision EMNIST dataset under DATA/EMNIST/raw. The evaluation command imports torchvision with download=True, so use an existing complete local dataset or a writable dataset directory.
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    pip install torch==2.16.0 torchvision==0.29.2 numpy==2.4.6 onnx==1.24.0 onnxruntime==1.32.0
+    sh scripts/emnist.sh /path/to/convolutional_multilayer_perceptron /path/to/DATA
+
+Supply a third argument with a compatible original best_model.pt to skip training. It must contain model_state_dict, model_config and epoch for the default 62-class model. Keep checkpoints outside public. The wrapper evaluates, exports and compares all 12 exported tensors against PyTorch on 64 test images. Rebuild and run `npm test -- demos.spec.ts` after replacing the assets. Review the example fixtures if a replacement model classifies a sample differently.
+
+The native input is 1 × 1 × 28 × 28 float32, light strokes on black, in [0, 1]. The browser centers hand-drawn strokes by their bounding box, fits the longer side to 24 pixels, and transposes the grayscale array into EMNIST's orientation. Dataset samples bypass cropping and scaling. The preview transposes back to upright. Digits mode computes a conditional softmax over logits 0–9. All characters uses all 62 in digit, uppercase and lowercase order. The layer view exposes both convolution blocks, normalization, activation, pooling, flattening, the hidden layer and raw logits. Each spatial map has its own intensity scale.

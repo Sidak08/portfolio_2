@@ -20,8 +20,7 @@ test("tour", async ({ page: p, browserName }) => {
   await p.locator("#search").fill("CUDA");
   await p.locator("#projects .row").click();
   await expect(p).toHaveURL(/emnist/);
-  await p.goto("/#lab");
-  await p.locator("#lab summary").first().click();
+  await p.goto("/#resume");
   await expect(p.locator("#resume .openResume")).toHaveAttribute(
     "href",
     resume,
@@ -145,8 +144,8 @@ test("street controls", async ({ page }) => {
       "#home .spot, #home .signal, #home .antenna, header .cmd, header button[aria-label*='animations']",
     ),
   ).toHaveCount(0);
-  await page.locator('nav a[href="/#lab"]').click();
-  await expect(page).toHaveURL(/#lab$/);
+  await page.locator('nav a[href="/#resume"]').click();
+  await expect(page).toHaveURL(/#resume$/);
 });
 test("centered sections and stationary controls", async ({ page }) => {
   await page.goto("/");
@@ -199,7 +198,7 @@ test("featured rotation, manual controls and independent parallax layers", async
   await expect(selected.locator("h3")).toHaveText(projects[2].title);
   for (const [label, href] of [
     ["GitHub", projects[2].github],
-    ["Demo", projects[2].demo],
+    ["Video demo", projects[2].demo],
     ["Try it", projects[2].live],
   ] as const) {
     await expect(selected.getByText(label)).toHaveAttribute("href", href!);

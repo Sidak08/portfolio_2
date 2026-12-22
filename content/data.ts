@@ -24,7 +24,8 @@ const schema = z.strictObject({
   status: str.optional(),
   github: link,
   live: link,
-  demo: z.union([link, z.literal("/#lab")]),
+  demo: link,
+  sandbox: z.enum(["emnist", "heart-of-india", "reservations"]).optional(),
   scene: z
     .object({
       folder: str.regex(/^[a-z0-9-]+$/),

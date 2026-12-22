@@ -102,49 +102,6 @@ export default function Sections() {
         <Work />
       </ExperienceSection>
       <Gallery />
-      <section className="block" id="lab">
-        <h2>AI Lab</h2>
-        <div className="columns">
-          <div>
-            <h3>From handwriting to 62 scores</h3>
-            <p>
-              Explore the default EMNIST classifier layer by layer. These
-              dimensions follow a 28 × 28 grayscale input through the network.
-            </p>
-            <a href="/projects/emnist">Read the project ↗</a>
-          </div>
-          <div>
-            {[
-              [
-                "01   Feature extraction",
-                "A 3 × 3 convolution learns 32 feature maps. Batch normalization, ReLU and max pooling leave 32 × 14 × 14 values.",
-              ],
-              [
-                "02   Spatial reduction",
-                "A second block produces 64 × 7 × 7 features. Adaptive average pooling reduces each map to one value.",
-              ],
-              [
-                "03   Classification",
-                "A hidden layer of 128 units feeds 62 output scores for letters and digits. Cross-entropy loss compares those scores with training labels.",
-              ],
-            ].map(([name, text]) => (
-              <details key={name}>
-                <summary>{name}</summary>
-                <p>{text}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-        <article>
-          <h3>Evaluating coding agents</h3>
-          <p>
-            I work with reproducible tests, agent harnesses and MCP to study how
-            coding agents handle multi-service systems. I’m also interested in
-            local inference and computer vision, including gesture controls in{" "}
-            <a href="/projects/ai-que-cards">AI Que Cards ↗</a>.
-          </p>
-        </article>
-      </section>
       <ResumeSection />
       <section id="contact" className="block">
         <h2>Get in touch</h2>

@@ -12,16 +12,13 @@ test("scenery spans section boundaries without intercepting navigation", async (
         "skills",
         "experience",
         "projects",
-        "lab",
         "resume",
         "contact",
       ].map((id) => {
         const el = document.getElementById(id)!;
         const art = getComputedStyle(
           el,
-          ["experience", "projects", "lab"].includes(id)
-            ? "::after"
-            : "::before",
+          ["experience", "projects"].includes(id) ? "::after" : "::before",
         );
         const top = parseFloat(art.top);
         return {
@@ -52,11 +49,6 @@ test("scenery spans section boundaries without intercepting navigation", async (
   }
   await page.locator("#home .scroll").click();
   await expect(page.locator("#about h2")).toBeInViewport();
-  await page.locator("#lab details").first().locator("summary").click();
-  await expect(page.locator("#lab details").first()).toHaveAttribute(
-    "open",
-    "",
-  );
   await page.locator("#contact .links a[href='#home']").click();
   await expect(page.locator("#home h1")).toBeInViewport();
 });

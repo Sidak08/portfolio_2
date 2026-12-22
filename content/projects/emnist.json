@@ -8,6 +8,7 @@
     "Training": "The installable Python module loads the dataset automatically and trains with AdamW and cross-entropy loss. Configurable checkpoints and architecture tests support reproducible runs on CPU and CUDA."
   },
   "github": "https://github.com/Sidak08/convolutional_multilayer_perceptron",
+  "sandbox": "emnist",
   "showcase": {
     "label": "EMNIST",
     "copy": "How do you tell a handwritten O from a zero? I built a neural network to recognize 62 letters and digits from 28 × 28 pixel inputs.",
@@ -15,7 +16,6 @@
   },
   "featured": 1,
   "role": "Developer",
-  "demo": "/#lab",
   "scene": {
     "folder": "emnist",
     "accent": "#aa92ff"

@@ -133,7 +133,6 @@ test("section colors distinguish destinations and match the active menu", async 
     "skills",
     "experience",
     "projects",
-    "lab",
     "resume",
     "contact",
   ]) {
@@ -159,5 +158,5 @@ test("section colors distinguish destinations and match the active menu", async 
       await expect(link).toHaveCSS("color", color);
     }
   }
-  expect(colors.size).toBe(8);
+  expect(colors.size).toBe(7);
 });

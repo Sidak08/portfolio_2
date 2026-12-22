@@ -1,0 +1,254 @@
+.demoWindow[data-demo="reservations"] {
+  --accent: #82d6ff;
+  --surface: #162439;
+  --line: #30415e;
+  --bg: #0c1426;
+}
+.bistroGrid,
+.bookGuest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(312px, 32%);
+  gap: 28px;
+}
+.bistroGrid aside {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.bistroGrid aside > h4 {
+  margin: 0 0 12px;
+}
+.bistroGrid aside > h4:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(115px, 140px) auto;
+  gap: 12px;
+  align-items: end;
+}
+.schedule > div {
+  text-align: right;
+}
+.schedule small {
+  display: block;
+}
+.schedule strong {
+  color: var(--accent);
+  font-size: 22px;
+}
+.scrubber,
+.planKey {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px auto;
+}
+.scrubber small {
+  white-space: nowrap;
+}
+.floor {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+.furniture {
+  cursor: pointer;
+  outline: none;
+}
+.editing .furniture {
+  cursor: grab;
+  touch-action: none;
+}
+.editing .furniture:active {
+  cursor: grabbing;
+}
+.furniture .selectedTable {
+  stroke: transparent;
+  transition: stroke 0.18s;
+}
+.furniture:is(:hover, [aria-pressed="true"], :focus-visible) .selectedTable {
+  stroke: currentColor;
+}
+.furniture:is([aria-pressed="true"], :focus-visible) .selectedTable {
+  stroke: white;
+  stroke-dasharray: 7 3;
+}
+.planKey {
+  justify-content: center;
+  gap: 22px;
+}
+.planKey small:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #83e7be;
+  margin-right: 8px;
+}
+.planKey small:nth-child(2):before {
+  background: #c3a4ff;
+}
+.planKey small:last-child:before {
+  background: #74ddf7;
+}
+.bistro form,
+.reservationInfo,
+.confirmation,
+.editorPanel {
+  display: grid;
+  gap: 12px;
+}
+.bistro .bookPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bistro .demoFlex button {
+  padding-inline: 10px;
+}
+.bookingList {
+  overflow: auto;
+  max-height: 230px;
+  scrollbar-width: thin;
+}
+.demoWindow .bookingList button {
+  width: 100%;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.bookingList b {
+  flex: 1;
+  text-align: left;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.editorTools {
+  margin: 0 0 16px;
+}
+.editorPanel h4 {
+  margin-top: 16px;
+}
+.bistro .hint {
+  margin-top: 16px;
+}
+.bistro [role="alert"] {
+  margin-top: 10px;
+}
+.bookGuest {
+  grid-template-columns: minmax(330px, 38%) minmax(0, 1fr);
+  align-items: center;
+  min-height: 450px;
+}
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.times button {
+  font-size: 14px;
+  padding-inline: 4px;
+}
+.confirmation {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 960px) {
+  .bistroGrid,
+  .bookGuest {
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  .bistroGrid aside {
+    border: 0;
+    padding: 0;
+  }
+  .bistroGrid,
+  .bookGuest {
+    max-width: 640px;
+    margin: auto;
+  }
+  .bookingList {
+    max-height: none;
+  }
+  .bistro .planKey {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 540px) {
+  .bistro .demoTop {
+    gap: 10px;
+  }
+  .bistro .demoTabs {
+    width: 100%;
+  }
+  .bistro .demoTabs button {
+    flex: auto;
+    padding-inline: 4px;
+  }
+  .schedule {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .schedule > div {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .schedule strong {
+    font-size: 17px;
+  }
+  .scrubber {
+    margin: 0 0 4px;
+  }
+  .bistro .planKey {
+    gap: 12px;
+  }
+  .bistro .planKey small {
+    font-size: 12px;
+  }
+  .bistro .editorTools {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .bistro .editorTools button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .bistro .editorPanel {
+    gap: 8px;
+  }
+  .bistro .hint {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .bistroGrid {
+    gap: 10px;
+  }
+  .bistroGrid aside > h4 {
+    margin-bottom: 8px;
+  }
+  .bistro form {
+    gap: 8px;
+  }
+  .bistro input[type="date"] {
+    padding-inline: 6px;
+  }
+}
+.bistro aside [role="alert"] {
+  margin: 0 0 10px;
+}
+@media (min-width: 961px) {
+  .floor {
+    max-height: 46dvh;
+  }
+}
+.bistro .editorPanel [role="group"] button {
+  width: 44px;
+  min-height: 44px;
+}

@@ -538,3 +538,61 @@ The eight Night scenes are used in public/art/projects for EMNIST, Heart of Indi
 ## Pixelarticons
 Gerrit Halfmann (@halfmage), https://github.com/halfmage/pixelarticons
 Version 1.8.1 from https://www.npmjs.com/package/pixelarticons/v/1.8.1 describes these as handmade icons. The artist's copyright dates to 2019. The eight project signs use edit, coffee, calendar-check, device-phone, card-stack, headphone, code and message-text in the same order as the scenes above. The original SVGs are renamed sign.svg, tinted as masks, scaled and animated. MIT permits commercial use, distribution and changes with the notice retained in public/art/projects/LICENSE.txt.
+
+## Project demos
+
+Neon Bistro is a local, fictional example inspired by Sidak Singh's reservation editor. The interactive SVG uses new geometry, no third-party furniture assets. Source references https://github.com/Sidak08/RsvpSysNext and https://github.com/Sidak08/ReservationSys. The window signs reuse the Pixelarticons masks credited above.
+
+Heart of India menu data from Sidak Singh's project https://github.com/Sidak08/heart-of-india/blob/main/heart-of-india-menu.json (file ef9d7fd3113a7f69d1e2c66a42b92a57bc5f7a8a). Local catalogue snapshot for this portfolio demonstration, limited to menu items and category identifiers and names. No photography, logo, customer records or production settings included. The restaurant retains its brand. Recheck terms for any other use.
+
+EMNIST ByClass. Gregory Cohen, Saeed Afshar, Jonathan Tapson and André van Schaik, “EMNIST: Extending MNIST to handwritten letters,” 2017. Dataset https://www.nist.gov/itl/products-and-services/emnist-dataset and NIST data terms https://www.nist.gov/open/license. The seven examples in public/models/examples.json are human handwriting from the test split, transposed for display and encoded as grayscale bytes. Modifications and trained weights are the portfolio's work. No NIST endorsement is implied.
+
+Model architecture by Sidak Singh, https://github.com/Sidak08/convolutional_multilayer_perceptron, MIT. The public/models/emnist.onnx weights were newly trained for this demo with the original architecture. Additional outputs expose layer activations. Preserve the following license notice.
+
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+ONNX Runtime Web. https://github.com/microsoft/onnxruntime. The unmodified WebAssembly runtime is copied from the installed npm package for in-browser inference. Preserve the license notice.
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

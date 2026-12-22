@@ -1,0 +1,225 @@
+.demoWindow[data-demo="emnist"] {
+  --accent: #c2a7ff;
+  --line: #393351;
+  --surface: #211d36;
+}
+.classifier {
+  max-width: 980px;
+}
+.reader {
+  display: grid;
+  grid-template-columns: min(42%, 360px) minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+}
+.inkpad {
+  position: relative;
+  background: #090815;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.inkpad:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #a57dee29 1px, transparent 1px),
+    linear-gradient(#a57dee29 1px, transparent 1px);
+  background-size: calc(100% / 28) calc(100% / 28);
+}
+.inkpad canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.penTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.penTools label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-right: 6px;
+}
+.prediction {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 125px;
+  color: var(--accent);
+}
+.prediction b {
+  font: clamp(108px, 10vw, 150px)/0.85 var(--pixel);
+  min-width: 0.5em;
+  text-align: center;
+}
+.prediction strong {
+  font-size: 36px;
+  display: block;
+  letter-spacing: -0.035em;
+}
+.processed {
+  margin-left: auto;
+  text-align: center;
+}
+.processed canvas {
+  display: block;
+  width: 84px;
+  margin-bottom: 4px;
+}
+.readout canvas,
+.network canvas {
+  image-rendering: pixelated;
+}
+.probabilities {
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+}
+.probabilities > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 26px 1fr 65px;
+  gap: 8px;
+  min-height: 38px;
+}
+.probabilities small {
+  text-align: right;
+}
+.probabilities b {
+  font: 22px var(--mono);
+}
+.probabilities i,
+.probabilities em {
+  background: var(--surface);
+  height: 10px;
+  display: block;
+  border-radius: 2px;
+}
+.probabilities em {
+  background: #9373cd;
+  transform-origin: left;
+  transition: transform 0.2s ease-out;
+}
+.probabilities > div:first-child em {
+  background: var(--accent);
+}
+.examples {
+  margin-top: 20px;
+}
+.demoWindow .examples button {
+  font: 18px var(--mono);
+  min-width: 42px;
+}
+.network .demoFlex {
+  gap: 6px;
+}
+.network .demoFlex button {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.layers {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+}
+.mapStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 4px;
+  max-height: 215px;
+  overflow: auto;
+  padding: 4px;
+}
+.demoWindow .mapStrip button {
+  padding: 3px;
+  font-size: 12px;
+}
+.mapStrip canvas {
+  width: 36px;
+}
+@media (max-width: 800px) {
+  .reader {
+    gap: 4%;
+  }
+  .penTools button {
+    padding: 8px;
+  }
+  .prediction {
+    gap: 10px;
+  }
+  .prediction strong {
+    font-size: 28px;
+  }
+  .processed canvas {
+    width: 56px;
+  }
+  .penTools button svg {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .reader,
+  .layers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .reader > div:first-child {
+    max-width: min(100%, 38dvh);
+    min-width: min(100%, 250px);
+    justify-self: center;
+    width: 100%;
+  }
+  .prediction {
+    min-height: 72px;
+  }
+  .prediction b {
+    font-size: 86px;
+  }
+  .probabilities {
+    margin: 8px 0;
+  }
+  .probabilities > div {
+    min-height: 26px;
+  }
+  .probabilities b {
+    font-size: 17px;
+  }
+  .examples {
+    gap: 6px;
+  }
+  .examples small {
+    width: 100%;
+  }
+  .classifier .demoTop {
+    gap: 8px;
+  }
+  .classifier .demoTabs button {
+    min-height: 38px;
+  }
+  .penTools label {
+    display: grid;
+    gap: 0;
+  }
+  .penTools {
+    margin-top: 4px;
+  }
+}
+.classifier .drawHint {
+  margin-bottom: 8px;
+}
+@media (max-width: 640px) {
+  .classifier .drawHint {
+    font-size: 12px;
+  }
+  .reader > div:first-child {
+    max-width: min(100%, 34dvh);
+  }
+}

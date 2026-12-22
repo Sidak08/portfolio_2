@@ -69,15 +69,27 @@ export function Panel({
   );
 }
 export function ProjectActions({ p }: { p: Project }) {
-  if (!p.github && !p.live && !p.npm && !p.demo) return null;
-  const demoLabel =
-    p.demo === "/#lab"
-      ? "Layer demo"
-      : p.demo?.startsWith("https://youtu.be/")
-        ? "Video demo"
-        : "Demo";
+  if (!p.sandbox && !p.github && !p.live && !p.npm && !p.demo) return null;
   return (
     <div className="projectActions">
+      {p.sandbox && (
+        <a
+          className="launchDemo"
+          href={"#demo/" + p.sandbox}
+          aria-haspopup="dialog"
+          aria-label={"Try demo for " + p.title}
+          onClick={(e) => {
+            if (e.button || e.metaKey || e.shiftKey || e.ctrlKey || e.altKey)
+              return;
+            e.preventDefault();
+            e.currentTarget.focus({ preventScroll: true });
+            history.pushState({ sandbox: true }, "", e.currentTarget.hash);
+            window.dispatchEvent(new Event("open-demo"));
+          }}
+        >
+          <Play aria-hidden fill="currentColor" /> Try demo
+        </a>
+      )}
       {p.github && (
         <a href={p.github} aria-label={"GitHub for " + p.title}>
           <svg
@@ -92,9 +104,9 @@ export function ProjectActions({ p }: { p: Project }) {
         </a>
       )}
       {p.demo && (
-        <a href={p.demo} aria-label={demoLabel + " for " + p.title}>
+        <a href={p.demo} aria-label={"Video demo for " + p.title}>
           <Play aria-hidden />
-          {demoLabel}
+          Video demo
         </a>
       )}
       {p.live && (

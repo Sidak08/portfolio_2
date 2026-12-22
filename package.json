@@ -7,7 +7,9 @@
     "test": "playwright test",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "oxlint --format=default app content tests",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "dependencies": {
@@ -17,6 +19,7 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -27,6 +30,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2"
   }

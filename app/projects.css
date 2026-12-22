@@ -643,3 +643,19 @@ nav a[href="/#resume"] {
       linear-gradient(transparent 39%, #100f22eb 83%);
   }
 }
+.projectActions a.launchDemo:not(.row) {
+  background: var(--light);
+  color: #0e101e;
+  padding: 0 13px;
+  min-height: 38px;
+  border-radius: 6px;
+  font-weight: 650;
+}
+.projectActions a.launchDemo:hover {
+  background: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.projectActions:has(.launchDemo) {
+  row-gap: 5px;
+}

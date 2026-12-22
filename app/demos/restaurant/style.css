@@ -1,0 +1,349 @@
+.demoWindow[data-demo="heart-of-india"] {
+  --bg: #1b1118;
+  --line: #51323a;
+  --surface: #302029;
+  --accent: #ffbc76;
+  --muted: #d8beb6;
+}
+.kitchen .demoTop {
+  margin-bottom: 14px;
+}
+.kitchen h3 {
+  font:
+    600 36px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: #ffcb8e;
+}
+.orderNote {
+  background: #362122;
+  color: #ffd4a6;
+  padding: 9px 12px;
+  font-size: 14px;
+  border-left: 3px solid var(--accent);
+}
+.subMenu {
+  margin: 12px 0 18px;
+}
+.store,
+.tracker,
+.checkoutFlow {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(171px, 19%) minmax(0, 1fr) minmax(285px, 29%);
+  align-items: start;
+}
+.menuNav,
+.store > .receipt {
+  position: sticky;
+  top: 14px;
+}
+.menuNav > div {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+}
+.menuNav button {
+  justify-content: start;
+  text-align: left;
+  padding: 8px;
+  border-color: transparent;
+  background: transparent;
+  color: #e7d6d5;
+}
+.kitchen input:not([type="range"]) {
+  background: #140e14;
+  border-color: #75525a;
+}
+.kitchen input::placeholder {
+  color: #d2b8b2;
+}
+.dish {
+  padding: 15px 0;
+  display: grid;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dishName,
+.line > div,
+.totals > div,
+.stock > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dishName {
+  font-size: 17px;
+}
+.dishName strong {
+  color: var(--accent);
+}
+.dishName i {
+  flex: 1;
+  border-bottom: 2px dotted #725047;
+}
+.dish .demoFlex,
+.qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dish .demoFlex > button {
+  color: var(--accent);
+  background: var(--wash);
+}
+.qty {
+  gap: 8px;
+  font-size: 14px;
+}
+.qty b {
+  min-width: 18px;
+  text-align: center;
+}
+.kitchen .qty button,
+.kitchen .line button {
+  padding: 6px;
+  width: 36px;
+  min-height: 36px;
+}
+.kitchen .qty svg {
+  width: 15px;
+}
+.receipt {
+  background: #ffedcf;
+  color: #361e15;
+  padding: 20px;
+  position: relative;
+  border-radius: 4px 4px 0 0;
+}
+.receipt:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, #ffedcf 50%, transparent 51%) left/14px 8px repeat-x,
+    linear-gradient(225deg, #ffedcf 50%, transparent 51%) left/14px 8px repeat-x;
+}
+.store > .receipt {
+  max-height: calc(90dvh - 110px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.receipt h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 13px;
+  border-bottom: 1px dashed #926945;
+}
+.receipt small {
+  color: #6a4325;
+}
+.receipt p,
+.kitchen .noOrders p,
+.checkoutFlow p {
+  margin: 18px 0;
+}
+.line,
+.totals {
+  padding: 12px 0;
+  border-bottom: 1px dashed #ab8662;
+}
+.line > div:last-child:not(:first-child) {
+  margin-top: 6px;
+  align-items: center;
+}
+.receipt button:not(.primaryDemo) {
+  background: transparent;
+  border-color: #ba9671;
+  color: #34180e;
+}
+.receipt button:not(.primaryDemo):enabled:hover {
+  background: #f2d5ac;
+  color: #33150b;
+}
+.totals {
+  font: 14px/1.7 var(--mono);
+}
+.totals > div:last-child {
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 6px;
+}
+.receipt button.primaryDemo {
+  width: 100%;
+  margin-top: 12px;
+  background: #6d2715;
+  color: white;
+}
+.receipt button.primaryDemo:enabled:hover {
+  background: #47170b;
+  color: white;
+}
+.soloBag,
+.stock {
+  max-width: 620px;
+  margin: auto;
+}
+.soloBag > button {
+  margin-top: 20px;
+}
+.stock > div {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  align-items: center;
+}
+.kitchen .orderRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.orderProgress {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.orderProgress ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.orderProgress li {
+  border-left: 3px solid var(--line);
+  padding: 8px 14px;
+  color: var(--muted);
+}
+.orderProgress li.reached {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.orderProgress li[aria-current] {
+  font-weight: 700;
+}
+.kitchen .mobileBag {
+  display: none;
+}
+.checkoutFlow {
+  grid-template-columns: 1fr 1fr;
+  max-width: 810px;
+  margin: auto;
+  gap: 40px;
+}
+.checkoutFlow form > button {
+  width: 100%;
+  margin-top: 14px;
+}
+.noOrders {
+  grid-column: 1/-1;
+}
+@media (max-width: 980px) {
+  .store {
+    grid-template-columns: 1fr minmax(265px, 37%);
+    gap: 16px;
+  }
+  .menuNav,
+  .tracker > div:first-child {
+    grid-column: 1/-1;
+    position: static;
+  }
+  .menuNav > div {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .menuNav button {
+    font-size: 14px;
+  }
+  .tracker {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .store,
+  .tracker,
+  .checkoutFlow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .store > .receipt {
+    display: none;
+  }
+  .kitchen .mobileBag {
+    display: flex;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 1;
+    box-shadow: 0 6px 18px #0c080b99;
+  }
+  .orderNote {
+    font-size: 13px;
+  }
+  .kitchen .qty button,
+  .kitchen .line button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .subMenu {
+    margin: 8px 0;
+  }
+}
+.receipt p {
+  color: #633b25;
+}
+.menuNav button {
+  flex: none;
+}
+.store > .receipt {
+  padding-bottom: 26px;
+}
+.menuNav > select {
+  display: none;
+}
+@media (max-width: 700px) {
+  .menuNav > div {
+    display: none;
+  }
+  .menuNav > select {
+    display: block;
+    width: 100%;
+  }
+  .menuNav {
+    display: grid;
+    gap: 8px;
+  }
+  .kitchen .demoTop {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .kitchen .demoTop h3 {
+    font-size: clamp(22px, 6.6vw, 31px);
+  }
+  .kitchen .demoTop small {
+    font-size: 11px;
+  }
+  .kitchen .demoTop .demoTabs {
+    flex-wrap: nowrap;
+  }
+  .kitchen .demoTop .demoTabs button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .kitchen .demoTop > div:first-child {
+    min-width: 120px;
+  }
+  .demoBody:has(.mobileBag) {
+    margin-bottom: calc(54px + max(10px, env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 365px) {
+  .kitchen .demoTop {
+    flex-wrap: wrap;
+  }
+}

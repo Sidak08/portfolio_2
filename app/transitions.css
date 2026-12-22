@@ -10,7 +10,7 @@ main:has(> #home) {
   --reach: clamp(120px, 14vw, 228px);
 }
 #home ~ .block::before,
-#home ~ :is(#experience, #projects, #lab)::after {
+#home ~ :is(#experience, #projects)::after {
   position: absolute;
   inset: calc(-1 * var(--reach)) 0 0;
   pointer-events: none;
@@ -21,7 +21,7 @@ main:has(> #home) {
   z-index: -2;
   background: linear-gradient(transparent, var(--night) var(--reach));
 }
-#home ~ :is(#experience, #projects, #lab)::after {
+#home ~ :is(#experience, #projects)::after {
   z-index: -1;
   bottom: auto;
   height: calc(var(--reach) * 2);
@@ -117,25 +117,12 @@ main:has(> #home) {
   );
 }
 
-/* The last project row sits over the edge of the lab district. */
-#lab {
-  --night: #0a161b;
+#projects:has(+ #resume) {
+  padding-bottom: clamp(26px, 3vw, 48px);
 }
-#lab.block::after {
-  background:
-    url("/art/projects/scrapyard/front.webp") right 20% / max(100%, 675px) auto,
-    url("/art/projects/scrapyard/middle.webp") center 52% / max(100%, 675px)
-      auto;
-  mask-image:
-    linear-gradient(transparent 6%, #000e 48%, #000b 72%, transparent),
-    linear-gradient(90deg, #0001 2%, #000c 55%, black);
-  mask-composite: intersect;
+#projects + #resume {
+  padding-top: clamp(36px, 4vw, 64px);
 }
-#lab h2 {
-  text-shadow: 0 3px 8px var(--night);
-}
-
-/* The tower rises into the lab, with the paper in front of both skylines. */
 #resume.block::before {
   background:
     linear-gradient(100deg, #110e22 6%, #1f112ec9 43%, #18142e42),
@@ -180,7 +167,7 @@ main:has(> #home) {
    the section content. Unsupported browsers show the centered crop. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    body:not(.paused) #home ~ :is(#experience, #projects, #lab)::after {
+    body:not(.paused) #home ~ :is(#experience, #projects)::after {
       animation: city-depth linear both;
       animation-timeline: view();
     }

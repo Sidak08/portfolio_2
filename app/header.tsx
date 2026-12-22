@@ -7,12 +7,10 @@ const sections = [
   "About",
   "Experience",
   "Projects",
-  "AI Lab",
   "Résumé",
   "Contact",
 ];
-const url = (s: string) =>
-  "/#" + s.toLowerCase().replace("ai ", "").replaceAll("é", "e");
+const url = (s: string) => "/#" + s.toLowerCase().replaceAll("é", "e");
 export default function Header({ children }: { children: React.ReactNode }) {
   const [mobile, open] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -30,6 +28,7 @@ export default function Header({ children }: { children: React.ReactNode }) {
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (document.querySelector(".demoWindow[open]")) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (dialog.current?.open) dialog.current.close();

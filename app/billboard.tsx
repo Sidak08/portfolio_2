@@ -203,6 +203,7 @@ export default function Billboard({ items }: { items: Project[] }) {
         }}
         onFocus={(e) => {
           hold(true);
+          if (e.target.closest(".launchDemo")) play(false);
           if (e.target.closest(".showcaseDemo")) play(false);
         }}
         onBlur={() => hold(false)}

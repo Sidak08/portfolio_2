@@ -3,6 +3,8 @@ import "@fontsource-variable/geist/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
 import "./projects.css";
+import DemoHost from "./demos/window";
+import { projects } from "../content/data";
 import Header from "./header";
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +19,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header>
           <main id="main">{children}</main>
         </Header>
+        <DemoHost
+          projects={projects.flatMap((p) =>
+            p.sandbox
+              ? [{ id: p.sandbox, title: p.title, scene: p.scene }]
+              : [],
+          )}
+        />
       </body>
     </html>
   );

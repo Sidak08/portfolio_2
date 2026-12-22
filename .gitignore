@@ -6,3 +6,6 @@ test-results
 next-env.d.ts
 # Private source. Only the public, phone-free copy belongs in Git.
 /resume.pdf
+/artifacts/
+/public/ort/
+.venv/
