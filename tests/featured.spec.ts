@@ -1,0 +1,87 @@
+import { test, expect } from "@playwright/test";
+
+test("featured previews work locally and manual selection stops rotation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#projects");
+  const bill = page.locator(".bill");
+  const active = bill.locator(".slide:not([inert])");
+  await expect(bill.getByLabel("Pause featured projects")).toBeVisible();
+  const heart = bill.getByRole("button", { name: "Show Heart of India" });
+  await heart.focus();
+  await expect(bill.getByLabel("Play featured projects")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(heart).toHaveAttribute("aria-pressed", "true");
+  await expect(bill.getByRole("article")).toHaveCount(1);
+  await active.getByText("Test order").click();
+  await active.getByText("Retry order").click();
+  await active.getByText("Retry order").click();
+  await expect(active.locator(".ticket dd")).toHaveText(["3", "1"]);
+  await active.getByLabel("Reset checkout").click();
+  await expect(active.locator(".ticket dd")).toHaveText(["0", "0"]);
+  await bill.getByLabel("Show Reservations").click();
+  await active.getByLabel("Table 5, 6 seats").click();
+  await expect(active.locator(".showcaseDemo small")).toContainText(
+    "Table 5, 6 seats",
+  );
+  await bill.getByLabel("Show iOS Status Bar").click();
+  const tint = active.getByLabel("Use Violet");
+  await tint.hover();
+  await expect(tint).toHaveCSS("background-image", /radial-gradient/);
+  await tint.click();
+  await expect(active.locator(".statusPreview code")).toHaveText("#6844BA");
+  await expect(active.locator(".statusPreview div")).toHaveCSS(
+    "background-color",
+    "rgb(104, 68, 186)",
+  );
+  await bill.getByLabel("Show EMNIST").click();
+  const canvas = active.locator("canvas");
+  const hasInk = () =>
+    canvas.evaluate((el: HTMLCanvasElement) =>
+      el
+        .getContext("2d")!
+        .getImageData(0, 0, 28, 28)
+        .data.some((x) => x !== 0),
+    );
+  await active.getByText("Clear").click();
+  expect(await hasInk()).toBe(false);
+  await canvas.hover({ position: { x: 25, y: 32 } });
+  await page.mouse.down();
+  await canvas.hover({ position: { x: 150, y: 135 } });
+  await page.mouse.up();
+  expect(await hasInk()).toBe(true);
+  await active.getByLabel("Show sample O", { exact: true }).click();
+  expect(await hasInk()).toBe(true);
+  await page.mouse.move(0, 0);
+  await expect(bill.getByLabel("Play featured projects")).toBeVisible();
+  await expect(bill.locator(".progress")).toHaveCount(0);
+});
+test("narrow picker keeps project text and controls clear of previews", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects");
+  const bill = page.locator(".bill");
+  const select = bill.getByRole("combobox");
+  const active = bill.locator(".slide:not([inert])");
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const count = await select.locator("option").count();
+    for (let i = 0; i < count; i++) {
+      await select.selectOption(String(i));
+      await expect(active).toHaveCount(1);
+      const story = await active.locator(".featureStory").boundingBox();
+      const demo = await active.locator(".showcaseDemo").boundingBox();
+      if (!demo) continue;
+      expect(demo.y).toBeGreaterThan(story!.y + story!.height);
+      expect(
+        await active
+          .locator(".showcaseDemo")
+          .evaluate((el) => el.scrollWidth <= el.clientWidth),
+      ).toBe(true);
+      expect(demo.x).toBeGreaterThanOrEqual(0);
+      expect(demo.x + demo.width).toBeLessThanOrEqual(width);
+    }
+  }
+});

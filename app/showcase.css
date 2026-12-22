@@ -1,0 +1,477 @@
+/* The featured scene extends to the edge of the street. The archive stays
+   on the narrower reading measure shared by the rest of the portfolio. */
+.bill {
+  margin-inline: min(calc(-1 * var(--pad)), (var(--measure) - 100vw) / 2);
+  margin-bottom: clamp(40px, 5vw, 80px);
+  --inset: max(6vw, (100% - 1080px)/2);
+  position: relative;
+  isolation: isolate;
+}
+.solo {
+  overflow-x: clip;
+}
+#projects:has(.bill) > h2 {
+  font-size: clamp(44px, 6vw, 86px);
+  margin-bottom: 22px;
+}
+.featureControls,
+.featurePicker {
+  display: flex;
+  align-items: center;
+}
+.featureControls {
+  margin-inline: var(--inset);
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #efe2ff35;
+}
+.featurePicker {
+  gap: clamp(12px, 2.5vw, 40px);
+  min-width: 0;
+}
+.featurePicker button {
+  --ink: var(--pink);
+  position: relative;
+  padding: 14px 0;
+  min-height: 52px;
+  justify-content: center;
+  color: #bdb7cd;
+  font-weight: 550;
+  border-radius: 0;
+  min-width: 0;
+}
+.featurePicker span {
+  color: inherit;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.featurePicker i:not(.progress) {
+  background: currentColor;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  mask: center / contain no-repeat;
+}
+.featurePicker button[aria-pressed="true"],
+.featurePicker button:hover {
+  color: var(--ink);
+}
+.featurePicker button[aria-pressed="true"]::after,
+:is(.progress, .compactProgress) {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--ink);
+}
+.featurePicker button:has(.progress)::after {
+  opacity: 0.25;
+}
+:is(.progress, .compactProgress) {
+  transform-origin: left;
+  animation: timer linear;
+}
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.featureControls .tools {
+  gap: 2px;
+}
+.featureControls .tools button {
+  width: 44px;
+  height: 44px;
+}
+.featureControls button:hover {
+  background: #ffffff0b;
+}
+.slides {
+  display: grid;
+}
+.panel.slide {
+  grid-area: 1/1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(40px, 4vw, 64px) var(--inset);
+  transition: opacity 0.45s;
+  border-radius: 0;
+}
+.panel.slide[inert] {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.38s,
+    visibility 0s 0.38s;
+}
+.slide .vista {
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 18%, black 70%, transparent);
+}
+.slide .vista img {
+  width: 106%;
+  height: 112%;
+  inset: -6% -3% auto auto;
+  object-position: center 46%;
+}
+.slide .vista:after {
+  background: linear-gradient(
+    90deg,
+    #180e20e6 8%,
+    #180e20c9 38%,
+    transparent 75%
+  );
+}
+.slide:has(.showcaseDemo) .sign {
+  display: none;
+}
+.featureStory,
+.showcaseDemo {
+  transition:
+    transform 0.48s cubic-bezier(0.18, 0.7, 0.25, 1),
+    opacity 0.24s 0.12s;
+}
+.slide[inert] :is(.featureStory, .showcaseDemo) {
+  opacity: 0;
+  transition:
+    opacity 0.09s,
+    transform 0s 0.09s;
+  transform: translateY(14px);
+}
+.featureStory h3 {
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.featureStory h3 a:not(.row) {
+  color: #fff;
+}
+.featureStory h3 a:is(:hover, :focus-visible) {
+  color: var(--light);
+  text-decoration: none;
+}
+.featureStory h3 svg {
+  color: var(--light);
+  width: 0.72em;
+  height: 0.72em;
+  vertical-align: baseline;
+  transition: transform 0.25s;
+}
+.featureStory a:is(:hover, :focus-visible) svg {
+  transform: translate(3px, -3px);
+}
+.featureStory p {
+  font-size: clamp(16px, 1.32vw, 19px);
+  max-width: 46ch;
+  color: #f1ecf6;
+  line-height: 1.55;
+  margin: 20px 0 26px;
+}
+.featureStory .stack {
+  margin: 0;
+}
+.featureStory .projectActions {
+  column-gap: 26px;
+  margin-top: 19px;
+}
+.featureStory .projectActions a:not(.row) {
+  font-size: 16px;
+}
+.showcaseDemo {
+  width: min(100%, 316px);
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 19px 16px 16px;
+  gap: 14px;
+  background: #100f21;
+  color: var(--light);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--light) 68%, #201b2b);
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--light) 37%, #100e20),
+    0 18px 36px #09061788;
+  font: 14px/1.4 var(--mono);
+}
+.showcaseDemo h4 {
+  font: 30px/1 var(--pixel);
+  margin: 0;
+}
+.showcaseDemo small {
+  color: #c6c0d7;
+  font-size: 12px;
+  text-align: center;
+}
+.showcaseDemo button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  color: #faf8ff;
+  border-radius: 6px;
+}
+.showcaseDemo button:hover {
+  color: var(--light);
+  background-color: #373249;
+}
+.showcaseDemo :is(button:focus-visible, button:hover) {
+  outline: 2px solid var(--light);
+  outline-offset: 1px;
+}
+.demoButtons,
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.demoButtons button {
+  font-variant-numeric: slashed-zero;
+  border: 1px solid #ffffff2e;
+  background: #27273b;
+  padding: 8px 12px;
+}
+.pixelInput {
+  --grid: 8px;
+  position: relative;
+  background: #080711;
+  box-shadow: 0 0 0 1px #ffffff20;
+}
+.pixelInput canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  width: calc(28 * var(--grid));
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.pixelInput::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: var(--grid) var(--grid);
+  background-image:
+    linear-gradient(90deg, #937ce431 1px, transparent 1px),
+    linear-gradient(#937ce431 1px, transparent 1px);
+  pointer-events: none;
+}
+.ticket {
+  margin: 5px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  background: #ffefd7;
+  color: #352317;
+  width: 96%;
+  padding: 12px 16px;
+}
+.ticket dd {
+  margin: 0;
+  font: 42px/1.4 var(--pixel);
+}
+.ticket dt:first-child,
+.ticket dd:first-of-type {
+  border-bottom: 1px dashed #554029;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.floorPlan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 29px 20px;
+  margin: 18px 0;
+}
+.floorPlan button {
+  position: relative;
+  width: 52px;
+  height: 48px;
+  background: #26233b;
+  border: 1px solid #fff4;
+}
+.floorPlan button::before,
+.floorPlan button::after {
+  content: "";
+  position: absolute;
+  height: 5px;
+  width: 60%;
+  background: inherit;
+  top: -8px;
+}
+.floorPlan button::after {
+  top: auto;
+  bottom: -8px;
+}
+.floorPlan button[aria-pressed="true"] {
+  color: #101124;
+  background: var(--light);
+}
+.statusPreview {
+  width: 96%;
+  border-radius: 23px 23px 3px 3px;
+  overflow: hidden;
+  background: #eeeeff;
+  color: #100f22;
+  text-align: center;
+}
+.statusPreview div {
+  display: flex;
+  align-items: center;
+  padding: 11px 16px;
+  gap: 5px;
+  color: white;
+  font:
+    600 14px "Geist Variable",
+    sans-serif;
+  transition: background-color 0.22s;
+}
+.statusPreview svg {
+  width: 18px;
+  height: 18px;
+}
+.statusPreview svg:first-child {
+  margin-left: auto;
+}
+.statusPreview code {
+  display: block;
+  padding: 30px 0;
+  font-size: 23px;
+}
+.swatches {
+  gap: 2px;
+}
+.showcaseDemo .swatches button {
+  background: radial-gradient(
+    circle,
+    var(--tint) 48%,
+    #ffffff55 50%,
+    transparent 56%
+  );
+}
+.compactPicker {
+  display: none;
+}
+@media (max-width: 960px) {
+  .featurePicker {
+    font-size: 14px;
+    gap: 14px;
+  }
+  .featurePicker button {
+    min-width: 44px;
+    gap: 4px;
+  }
+  .featurePicker i:not(.progress) {
+    width: 18px;
+    height: 18px;
+  }
+  .panel.slide {
+    grid-template-columns: minmax(0, 1fr) 266px;
+    gap: 30px;
+  }
+  .pixelInput {
+    --grid: 7px;
+  }
+}
+@media (max-width: 700px) {
+  .featureControls {
+    gap: 10px;
+    margin-right: 3vw;
+  }
+  .featurePicker {
+    display: none;
+  }
+  .compactPicker {
+    display: flex;
+    position: relative;
+    align-items: center;
+    color: var(--ink, var(--pink));
+    min-width: 0;
+  }
+  .compactPicker select {
+    appearance: none;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0 23px 0 0;
+    min-height: 48px;
+    width: 100%;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .compactPicker option {
+    background: #180e20;
+    color: white;
+  }
+  .compactPicker svg {
+    position: absolute;
+    right: 0;
+    width: 18px;
+    pointer-events: none;
+  }
+  .compactPicker .compactProgress {
+    pointer-events: none;
+  }
+  .featureControls .tools {
+    gap: 0;
+  }
+  .featureControls .tools button {
+    width: 44px;
+    min-width: 40px;
+  }
+  .panel.slide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 24px;
+    align-content: start;
+  }
+  .slide .vista:after {
+    background: linear-gradient(#180e20ef 20%, #180e2090 42%, transparent 74%);
+  }
+  .featureStory h3 {
+    font-size: clamp(29px, 7.5vw, 40px);
+  }
+  .featureStory p {
+    margin: 12px 0 15px;
+  }
+  .featureStory .projectActions {
+    margin: 10px 0 0;
+    column-gap: clamp(9px, 4vw, 16px);
+  }
+  .featureStory .projectActions a:not(.row) {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .showcaseDemo {
+    gap: 10px;
+    padding: 14px 10px;
+    width: min(100%, 288px);
+  }
+  .pixelInput {
+    --grid: 6px;
+  }
+}
+
+@media (max-width: 359px) {
+  .compactPicker select {
+    font-size: 14px;
+  }
+  .featureStory .projectActions {
+    column-gap: 9px;
+  }
+  .featureStory .projectActions a:not(.row) {
+    font-size: 13px;
+  }
+}

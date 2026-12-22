@@ -189,8 +189,7 @@
 .project:is(:not(.row):hover, [data-pointed], :focus-within) .sign i {
   background: #fff;
 }
-.project.row:is([data-pointed], :focus-within),
-.bill:is(:hover, :focus-within) {
+.project.row:is([data-pointed], :focus-within) {
   box-shadow:
     0 0 0 1px var(--light),
     0 8px 15px #09081966;
@@ -216,7 +215,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.paused) .project[data-centered]:not([inert]) {
+  body:not(.paused) :is(.slide, .project)[data-centered]:not([inert]) {
     --x: 0.7;
     --y: -0.55;
   }
@@ -226,14 +225,13 @@
   body:not(.paused) .project[data-centered]:not([inert]) .sign i {
     background: white;
   }
-  body:not(.paused)
-    :is(.project.row[data-centered], .bill:has(.slide[data-centered])) {
+  body:not(.paused) .project.row[data-centered] {
     box-shadow:
       0 0 0 1px var(--light),
       0 8px 15px #09081966;
   }
 
-  body:not(.paused) .project :is(.vista img, .sign) {
+  body:not(.paused) :is(.slide, .project) :is(.vista img, .sign) {
     transform: translate3d(
       calc(var(--x) * var(--speed)),
       calc(var(--y) * var(--speed) * 0.7),
@@ -325,110 +323,14 @@
 .masthead {
   margin: 24px 0;
 }
-.masthead h1,
-.slide h3 {
-  font: clamp(44px, 5vw, 68px)/0.94 var(--pixel);
+.masthead h1 {
+  font: clamp(42px, 4vw, 56px)/0.94 var(--pixel);
   margin: 0 0 16px;
   color: white;
-}
-.slide h3 svg {
-  vertical-align: -0.14em;
-}
-.masthead h1 {
-  font-size: clamp(42px, 4vw, 56px);
-}
-/* All slides share the tallest slide's footprint, even while animating. */
-.bill {
-  position: relative;
-  isolation: isolate;
-  border-radius: var(--panel);
-  overflow: hidden;
-  background: #100f22;
-  margin: 0 0 48px;
-  transition: box-shadow 0.3s;
-  --light: var(--pink);
-}
-.progress {
-  height: 3px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  background: var(--accent);
-  transform-origin: left;
-  animation: timer linear;
-  pointer-events: none;
-}
-@keyframes timer {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 .archiveHeading {
   font: clamp(34px, 3vw, 44px)/1 var(--pixel);
   margin: 0 0 20px;
-}
-.bill .tools {
-  position: absolute;
-  z-index: 2;
-  left: clamp(24px, 3vw, 38px);
-  top: 28px;
-  gap: 10px;
-}
-.bill .tools small {
-  color: #e6e2ef;
-  text-align: center;
-  min-width: 132px;
-}
-.bill button {
-  justify-content: center;
-  width: 44px;
-  background: #101225bd;
-  border: 1px solid #d1d6ff55;
-}
-.bill button:hover {
-  border-color: var(--accent);
-}
-.slides {
-  display: grid;
-}
-.slide {
-  grid-area: 1/1;
-  min-width: 0;
-  padding-top: 100px;
-  transition: opacity 0.45s;
-  visibility: visible;
-}
-.slide[inert] {
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.4s,
-    visibility 0s 0.4s;
-  pointer-events: none;
-}
-.slide .description {
-  transition:
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
-    opacity 0.2s 0.08s;
-}
-/* Dissolve scenery, but clear the old words before revealing the next title. */
-.slide[inert] .description {
-  opacity: 0;
-  transition:
-    opacity 0.075s,
-    transform 0s 0.075s;
-  transform: translateY(12px);
-}
-.slide .sign i {
-  width: clamp(100px, 14vw, 168px);
-}
-.slide p {
-  margin-top: 12px;
 }
 .project.row {
   border: 0;
@@ -544,42 +446,18 @@ nav a[href="/#resume"] {
     height: 84%;
     align-items: center;
   }
-  .sign i,
-  .slide .sign i {
+  .sign i {
     width: 76px;
   }
   .project:has(.vista) {
     padding-top: 132px;
   }
-  .slide:has(.vista),
-  .slide {
-    padding-top: 204px;
-  }
-  .slide .vista {
-    height: 166px;
-  }
-  .slide h3,
   .masthead h1 {
     font-size: clamp(36px, 10vw, 46px);
   }
   .project h3 svg {
     width: 0.7em;
     height: 0.7em;
-  }
-  .bill {
-    margin-bottom: 32px;
-  }
-  .bill .tools {
-    left: 0;
-    width: 100%;
-    justify-content: center;
-    top: 138px;
-    gap: 4px;
-  }
-  .bill .tools small {
-    min-width: 0;
-    padding: 0 6px;
-    font-size: 13px;
   }
   .stack,
   .projectActions {

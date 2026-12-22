@@ -70,6 +70,12 @@ export function Panel({
 }
 export function ProjectActions({ p }: { p: Project }) {
   if (!p.github && !p.live && !p.npm && !p.demo) return null;
+  const demoLabel =
+    p.demo === "/#lab"
+      ? "Layer demo"
+      : p.demo?.startsWith("https://youtu.be/")
+        ? "Video demo"
+        : "Demo";
   return (
     <div className="projectActions">
       {p.github && (
@@ -86,22 +92,15 @@ export function ProjectActions({ p }: { p: Project }) {
         </a>
       )}
       {p.demo && (
-        <a
-          href={p.demo}
-          aria-label={
-            p.demo === "/#lab"
-              ? "Layer demo for " + p.title
-              : "Demo of " + p.title
-          }
-        >
+        <a href={p.demo} aria-label={demoLabel + " for " + p.title}>
           <Play aria-hidden />
-          {p.demo === "/#lab" ? "Layer demo" : "Demo"}
+          {demoLabel}
         </a>
       )}
       {p.live && (
-        <a href={p.live} aria-label={"Try it · " + p.title}>
+        <a href={p.live} aria-label={"Try it live · " + p.title}>
           <ExternalLink aria-hidden />
-          Try it
+          Try it live
         </a>
       )}
       {p.npm && (
@@ -115,33 +114,25 @@ export function ProjectActions({ p }: { p: Project }) {
 }
 export function ProjectPanel({
   p,
-  selected,
   detail = false,
   shape,
 }: {
   p: Project;
-  selected?: boolean;
   detail?: boolean;
   shape?: Shape;
 }) {
-  const featured = selected !== undefined;
   return (
     <Panel
       scene={p.scene}
-      className={
-        "project " + (featured ? "slide" : detail ? "masthead" : "row " + shape)
-      }
-      inert={featured ? !selected : undefined}
+      className={"project " + (detail ? "masthead" : "row " + shape)}
     >
       {!detail && <i data-midpoint aria-hidden />}
       <div className="description">
-        {!featured && (
-          <small>
-            {detail
-              ? [p.role, p.status, ...p.categories].filter(Boolean).join(" · ")
-              : p.categories[0]}
-          </small>
-        )}
+        <small>
+          {detail
+            ? [p.role, p.status, ...p.categories].filter(Boolean).join(" · ")
+            : p.categories[0]}
+        </small>
         {detail ? (
           <h1>{p.title}</h1>
         ) : (

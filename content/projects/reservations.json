@@ -9,6 +9,11 @@
     "Scope": "Approximately 8,900 lines across 96 files, covering frontend, backend and deployment workflows."
   },
   "github": "https://github.com/Sidak08/RsvpSysNext",
+  "showcase": {
+    "label": "Reservations",
+    "copy": "I built a venue editor and booking system that connects the floor plan, guest reservations and Stripe payments.",
+    "interaction": "seating"
+  },
   "featured": 3,
   "role": "Developer",
   "demo": "https://youtu.be/Cdt1e-P3qYs",

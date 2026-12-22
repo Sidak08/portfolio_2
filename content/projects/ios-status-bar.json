@@ -9,6 +9,11 @@
     "Reach": "More than 3,000 downloads."
   },
   "github": "https://github.com/Sidak08/Status-Bar",
+  "showcase": {
+    "label": "iOS Status Bar",
+    "copy": "I published a React Native package that lets developers change the iOS status bar background. It’s had over 3,000 downloads.",
+    "interaction": "status-bar"
+  },
   "featured": 4,
   "status": "Published",
   "role": "Maintainer",

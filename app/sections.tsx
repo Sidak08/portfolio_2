@@ -64,7 +64,9 @@ export function Skills() {
 export function Gallery() {
   return (
     <section className="block" id="projects">
-      <h2>Projects</h2>
+      <h2>
+        {projects.some((p) => p.featured) ? "Featured projects" : "Projects"}
+      </h2>
       <Archive items={projects} />
     </section>
   );

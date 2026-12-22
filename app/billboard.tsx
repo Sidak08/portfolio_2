@@ -1,8 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../content/data";
-import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
-import { ProjectPanel } from "./panels";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+} from "lucide-react";
+import { Panel, ProjectActions } from "./panels";
+import { Stack } from "./technology";
+import { ShowcaseDemo } from "./showcase-demos";
+import "./showcase.css";
 
 const interval = 6500;
 export default function Billboard({ items }: { items: Project[] }) {
@@ -51,7 +61,12 @@ export default function Billboard({ items }: { items: Project[] }) {
     return () => clearTimeout(id);
   }, [running, index, count]);
   if (!count) return null;
+  function pick(i: number) {
+    play(false);
+    set(i);
+  }
   function step(direction: number) {
+    play(false);
     set((i) => (i + direction + count) % count);
   }
   return (
@@ -62,7 +77,14 @@ export default function Billboard({ items }: { items: Project[] }) {
       aria-label="Featured projects"
       aria-roledescription="carousel"
       data-project={items[index].slug}
+      onTouchCancel={() => {
+        start.current = null;
+      }}
       onTouchStart={(e) => {
+        if ((e.target as Element).closest(".showcaseDemo,button,a,select")) {
+          start.current = null;
+          return;
+        }
         const t = e.touches[0];
         start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
       }}
@@ -76,41 +98,98 @@ export default function Billboard({ items }: { items: Project[] }) {
           step(dx < 0 ? 1 : -1);
       }}
     >
-      {running && (
+      <div className="hidden" aria-live={running ? "off" : "polite"}>
+        {index + 1} of {count}. {items[index].title}
+      </div>
+      <div
+        className="featureControls"
+        onFocus={(e) => {
+          if (!e.target.hasAttribute("data-playback")) play(false);
+        }}
+      >
         <div
-          key={index}
-          aria-hidden
-          className="progress"
-          style={{
-            animationDuration: interval + "ms",
-            background: items[index].scene?.accent,
-          }}
-        />
-      )}
-      <div className="tools">
-        {count > 1 && (
-          <button
-            aria-label="Previous featured project"
-            onClick={() => step(-1)}
+          className="featurePicker"
+          role="group"
+          aria-label="Pick a featured project"
+        >
+          {items.map((p, i) => (
+            <button
+              key={p.slug}
+              style={{ "--ink": p.scene?.accent } as React.CSSProperties}
+              aria-label={"Show " + (p.showcase?.label ?? p.title)}
+              aria-pressed={i === index}
+              title={p.title}
+              onClick={() => pick(i)}
+            >
+              {p.scene ? (
+                <i
+                  aria-hidden
+                  style={{
+                    maskImage:
+                      "url(/art/projects/" + p.scene.folder + "/sign.svg)",
+                  }}
+                />
+              ) : (
+                <b>{i + 1}</b>
+              )}
+              <span>{p.showcase?.label ?? p.title}</span>
+              {running && index === i && (
+                <i
+                  className="progress"
+                  aria-hidden
+                  style={{ animationDuration: interval + "ms" }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+        <div
+          className="compactPicker"
+          style={{ "--ink": items[index].scene?.accent } as React.CSSProperties}
+        >
+          <select
+            aria-label="Featured project"
+            value={index}
+            onPointerDown={() => play(false)}
+            onChange={(e) => pick(Number(e.currentTarget.value))}
           >
-            <ChevronLeft />
-          </button>
-        )}
-        <small>
-          Featured {index + 1} of {count}
-        </small>
+            {items.map((p, i) => (
+              <option key={p.slug} value={i}>
+                {i + 1}. {p.showcase?.label ?? p.title}
+              </option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden />
+          {running && (
+            <i
+              key={index}
+              className="compactProgress"
+              aria-hidden
+              style={{ animationDuration: interval + "ms" }}
+            />
+          )}
+        </div>
         {count > 1 && (
-          <button aria-label="Next featured project" onClick={() => step(1)}>
-            <ChevronRight />
-          </button>
-        )}
-        {count > 1 && motion && (
-          <button
-            aria-label={(playing ? "Pause" : "Play") + " featured projects"}
-            onClick={() => play(!playing)}
-          >
-            {playing ? <Pause /> : <Play />}
-          </button>
+          <div className="tools">
+            <button
+              aria-label="Previous featured project"
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft />
+            </button>
+            {motion && (
+              <button
+                data-playback
+                aria-label={(playing ? "Pause" : "Play") + " featured projects"}
+                onClick={() => play(!playing)}
+              >
+                {playing ? <Pause /> : <Play />}
+              </button>
+            )}
+            <button aria-label="Next featured project" onClick={() => step(1)}>
+              <ChevronRight />
+            </button>
+          </div>
         )}
       </div>
       <div
@@ -119,13 +198,35 @@ export default function Billboard({ items }: { items: Project[] }) {
           if (e.pointerType === "mouse") hover(true);
         }}
         onPointerLeave={() => hover(false)}
-        aria-live={running ? "off" : "polite"}
-        aria-atomic
-        onFocus={() => hold(true)}
+        onPointerDown={(e) => {
+          if ((e.target as Element).closest(".showcaseDemo")) play(false);
+        }}
+        onFocus={(e) => {
+          hold(true);
+          if (e.target.closest(".showcaseDemo")) play(false);
+        }}
         onBlur={() => hold(false)}
       >
         {items.map((p, i) => (
-          <ProjectPanel key={p.slug} p={p} selected={index === i} />
+          <Panel
+            key={p.slug}
+            scene={p.scene}
+            inert={i !== index}
+            className="slide"
+          >
+            <i data-midpoint aria-hidden />
+            <div className="featureStory">
+              <h3>
+                <a href={"/projects/" + p.slug}>
+                  {p.title} <ArrowUpRight aria-hidden />
+                </a>
+              </h3>
+              <p>{p.showcase?.copy ?? p.summary}</p>
+              <Stack items={p.technologies} />
+              <ProjectActions p={p} />
+            </div>
+            <ShowcaseDemo p={p} />
+          </Panel>
         ))}
       </div>
     </div>

@@ -10,6 +10,15 @@ const schema = z.strictObject({
   technologies: list,
   categories: list,
   featured: z.number().positive().optional(),
+  showcase: z
+    .strictObject({
+      label: str,
+      copy: str,
+      interaction: z
+        .enum(["drawing", "checkout", "seating", "status-bar"])
+        .optional(),
+    })
+    .optional(),
   tags: list.optional(),
   role: str.optional(),
   status: str.optional(),
