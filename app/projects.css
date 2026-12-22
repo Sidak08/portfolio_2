@@ -3,9 +3,6 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
   }
-  header .tools {
-    justify-self: end;
-  }
   header .logo {
     justify-self: start;
   }

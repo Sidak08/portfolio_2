@@ -35,9 +35,6 @@ test("tour", async ({ page: p, browserName }) => {
     expect(await p.evaluate(() => navigator.clipboard.readText())).toBe(
       "SidakSingh318@gmail.com",
     );
-    await p.getByLabel("Rain sound").click();
-    await expect(p.getByLabel("Rain volume")).toBeVisible();
-    await p.getByLabel("Rain sound").click();
   }
 });
 test("screens", async ({ page: p, browserName }) => {
@@ -121,10 +118,11 @@ test("motion preference and discovery", async ({ page: p }) => {
     projects[1].title,
   );
 });
-test("keyboard menu, search recovery and muted audio", async ({ page }) => {
+test("keyboard menu, search recovery and silent weather", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+  await expect(page.locator("audio")).toHaveCount(0);
+  await expect(page.getByText("Toggle sound")).toHaveCount(0);
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.focus();
   await menu.press("Enter");

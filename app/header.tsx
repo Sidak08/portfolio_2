@@ -1,5 +1,5 @@
 "use client";
-import { Volume2, VolumeX, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { github, linkedin, resume, email } from "../content/profile";
 const sections = [
@@ -16,21 +16,12 @@ const url = (s: string) =>
 export default function Header({ children }: { children: React.ReactNode }) {
   const [mobile, open] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null),
-    audio = useRef<HTMLAudioElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [query, type] = useState(""),
-    [playing, play] = useState(false),
-    [volume, adjust] = useState(0.35),
     [notice, notify] = useState("");
   function toggle() {
     localStorage.motion = paused ? "on" : "off";
     pause(!paused);
-  }
-  function sound() {
-    const a = audio.current!;
-    a.volume = volume;
-    if (a.paused) a.play().catch(() => notify("Rain audio unavailable"));
-    else a.pause();
   }
   function show() {
     type("");
@@ -38,7 +29,6 @@ export default function Header({ children }: { children: React.ReactNode }) {
     dialog.current?.showModal();
   }
   useEffect(() => {
-    adjust(Number(localStorage.volume ?? 0.35));
     function key(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -93,7 +83,6 @@ export default function Header({ children }: { children: React.ReactNode }) {
       },
     ],
     ["Toggle animations", toggle],
-    ["Toggle sound", sound],
     ["Artwork and asset credits", () => location.assign("/credits.txt")],
   ];
   const results = commands.filter(([s]) =>
@@ -169,49 +158,15 @@ export default function Header({ children }: { children: React.ReactNode }) {
             Commands
           </button>
         </nav>
-        <div className="tools">
-          <audio
-            src="/rain.mp3"
-            loop
-            preload="none"
-            ref={audio}
-            onPlay={() => play(true)}
-            onPause={() => play(false)}
-          />
-          <button
-            title={playing ? "Mute rain" : "Listen to rain"}
-            aria-label="Rain sound"
-            aria-pressed={playing}
-            onClick={sound}
-          >
-            {playing ? <Volume2 /> : <VolumeX />}
-          </button>
-          {playing && (
-            <input
-              className="volume"
-              aria-label="Rain volume"
-              type="range"
-              min="0"
-              max="1"
-              step=".01"
-              value={volume}
-              onChange={(e) => {
-                audio.current!.volume = Number(e.target.value);
-                localStorage.volume = e.target.value;
-                adjust(Number(e.target.value));
-              }}
-            />
-          )}
-          <button
-            className="mobile"
-            ref={menuButton}
-            aria-expanded={mobile}
-            aria-label="Menu"
-            onClick={() => open(!mobile)}
-          >
-            <Menu />
-          </button>
-        </div>
+        <button
+          className="mobile"
+          ref={menuButton}
+          aria-expanded={mobile}
+          aria-label="Menu"
+          onClick={() => open(!mobile)}
+        >
+          <Menu />
+        </button>
         <dialog
           ref={dialog}
           aria-label="Commands"

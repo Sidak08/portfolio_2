@@ -1,6 +1,6 @@
 # Sidak Singh · sidak.dev
 
-A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. The header controls optional rain audio. Open the command palette with ⌘K, Ctrl+K or Commands in the mobile menu for motion settings and artwork credits. Volume and motion preferences are local. Audio starts muted on each page load.
+A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. Open the command palette with ⌘K, Ctrl+K or Commands in the mobile menu for motion settings and artwork credits. Motion preferences are stored locally.
 
 ## Terminal intro
 
@@ -25,7 +25,7 @@ Open http://localhost:3202. Stop any older production server before rebuilding. 
     npx playwright install chromium firefox webkit
     npm test
 
-Tests cover the production routes, browser history, keyboard commands, mobile menu, filtering, missing artwork, motion controls, audio and clipboard in Chromium, a 60-entry search fixture and a Chromium axe audit. Screenshots go to qa/. The local Lighthouse summary in qa/lighthouse.json is one simulated mobile run against localhost. Field INP and device-specific frame rates remain unmeasured.
+Tests cover the production routes, browser history, keyboard commands, mobile menu, filtering, missing artwork, motion controls, clipboard in Chromium, a 60-entry search fixture and a Chromium axe audit. Screenshots go to qa/. The local Lighthouse summary in qa/lighthouse.json is one simulated mobile run against localhost. Field INP and device-specific frame rates remain unmeasured.
 
 ## Add a project
 
@@ -61,7 +61,7 @@ The homepage shares background layers across adjacent sections. In app/transitio
 
 ## Interactive branch
 
-Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below.
+Change the street weather between drizzle, downpour and clear. Weather effects are visual only. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below.
 
 The archive uses app/archive-layout.ts to pack the filtered projects into twelve-column bands of two or three items. A single match spans the full row. The layout changes to one column below 701px. A shared IntersectionObserver in app/use-panel-center.ts activates project and experience hover effects at the viewport center. Paired tiles split the row into consecutive scroll zones, left then right. Moving the pointer over a row takes priority until scrolling resumes. Paused and reduced motion modes suppress the automated effect. See qa/review.md for the critique and audit.
 

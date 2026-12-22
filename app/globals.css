@@ -152,6 +152,11 @@ button svg,
 .mobile {
   display: none;
 }
+header > .mobile {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
 #home {
   height: 100svh;
   min-height: 650px;
@@ -402,7 +407,6 @@ html:has(.paused) {
   background-position: calc(50% + var(--unit) * 7) bottom;
   filter: hue-rotate(-23deg) saturate(1.16);
 }
-.volume,
 output {
   position: absolute;
   right: var(--pad);
@@ -793,13 +797,6 @@ nav.show button {
 nav.show [aria-current]:after {
   display: none;
 }
-nav.show ~ .tools .volume {
-  visibility: hidden;
-}
-.volume {
-  width: 160px;
-  height: 44px;
-}
 @media (max-width: 700px) {
   .scroll {
     display: none;
@@ -1028,8 +1025,7 @@ input:not([type="range"]),
 .print {
   border-radius: var(--corner);
 }
-.weather,
-.volume {
+.weather {
   border-radius: var(--sign);
 }
 dialog {
