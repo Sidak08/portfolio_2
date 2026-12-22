@@ -1,5 +1,5 @@
 "use client";
-import { Volume2, VolumeX, Pause, Menu, Play } from "lucide-react";
+import { Volume2, VolumeX, Menu } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { github, linkedin, resume, email } from "../content/profile";
 const sections = [
@@ -15,6 +15,7 @@ const url = (s: string) =>
   "/#" + s.toLowerCase().replace("ai ", "").replaceAll("é", "e");
 export default function Header({ children }: { children: React.ReactNode }) {
   const [mobile, open] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null),
     audio = useRef<HTMLAudioElement>(null);
   const [query, type] = useState(""),
@@ -46,7 +47,7 @@ export default function Header({ children }: { children: React.ReactNode }) {
       }
       if (e.key === "Escape" && document.querySelector("nav.show")) {
         open(false);
-        document.querySelector<HTMLButtonElement>(".mobile")?.focus();
+        menuButton.current?.focus();
       }
     }
     window.addEventListener("keydown", key);
@@ -93,6 +94,7 @@ export default function Header({ children }: { children: React.ReactNode }) {
     ],
     ["Toggle animations", toggle],
     ["Toggle sound", sound],
+    ["Artwork and asset credits", () => location.assign("/credits.txt")],
   ];
   const results = commands.filter(([s]) =>
     s.toLowerCase().includes(query.toLowerCase()),
@@ -157,6 +159,15 @@ export default function Header({ children }: { children: React.ReactNode }) {
               {s}
             </a>
           ))}
+          <button
+            className="mobile"
+            onClick={() => {
+              menuButton.current?.focus();
+              show();
+            }}
+          >
+            Commands
+          </button>
         </nav>
         <div className="tools">
           <audio
@@ -193,6 +204,7 @@ export default function Header({ children }: { children: React.ReactNode }) {
           )}
           <button
             className="mobile"
+            ref={menuButton}
             aria-expanded={mobile}
             aria-label="Menu"
             onClick={() => open(!mobile)}
@@ -243,15 +255,6 @@ export default function Header({ children }: { children: React.ReactNode }) {
         {notice && <output>{notice}</output>}
       </header>
       {children}
-      <div className="preferences">
-        <button onClick={toggle}>
-          {paused ? <Play /> : <Pause />}
-          {paused ? "Enable animations" : "Pause animations"}
-        </button>
-        <button onClick={show}>
-          Commands <kbd>⌘ / Ctrl K</kbd>
-        </button>
-      </div>
     </>
   );
 }

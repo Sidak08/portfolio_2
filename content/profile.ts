@@ -1,4 +1,4 @@
-export const resume: string = "/resume",
+export const resume: string = "/documents/resume.pdf",
   email = "SidakSingh318@gmail.com",
   github = "https://github.com/Sidak08",
   linkedin = "https://www.linkedin.com/in/sidak08";

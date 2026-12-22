@@ -123,3 +123,79 @@ test("centered tiles light up without pointer input and reset on exit", async ({
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
 });
+
+test("paired cards take turns, including after hovering or scrolling back", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/projects");
+  await page.evaluate(() => document.fonts.ready);
+  const pair = page.locator(".archiveGrid .half");
+  const left = pair.first();
+  const right = pair.last();
+  await expect(left.locator("h3")).toContainText("Heart of India");
+  await expect(right.locator("h3")).toContainText("iOS Status Bar");
+  const active = page.locator(
+    ".archiveGrid :is([data-centered], [data-pointed]) h3",
+  );
+  const centerAt = (fraction: number) =>
+    left.evaluate((el, fraction) => {
+      const rect = el.getBoundingClientRect();
+      window.scrollBy({
+        top: rect.top + fraction * rect.height - innerHeight / 2,
+        behavior: "instant",
+      });
+    }, fraction);
+  await centerAt(0.35);
+  await expect(active).toHaveText([/Heart of India/]);
+  await right.hover();
+  await expect(active).toHaveText([/iOS Status Bar/]);
+  await expect(left.locator(".sign i")).toHaveCSS("transform", "none");
+  await centerAt(0.5);
+  await expect(active).toHaveText([/Heart of India/]);
+  await expect(right.locator(".sign i")).toHaveCSS("transform", "none");
+  await centerAt(0.72);
+  await expect(active).toHaveText([/iOS Status Bar/]);
+  await centerAt(0.35);
+  await expect(active).toHaveText([/Heart of India/]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const card of [left, right]) {
+    await card.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await expect(card).toHaveAttribute("data-centered", "");
+    await expect(active).toHaveCount(1);
+  }
+});
+
+test("only the centered job lights up, with manual hover and reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#experience");
+  await page.evaluate(() => document.fonts.ready);
+  const jobs = page.locator("#experience .panel");
+  const active = page.locator(
+    "#experience :is([data-centered], [data-pointed])",
+  );
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const index of [0, 1, 2, 1]) {
+      const job = jobs.nth(index);
+      await job.evaluate((el) =>
+        el.scrollIntoView({ behavior: "instant", block: "center" }),
+      );
+      await expect(job).toHaveAttribute("data-centered", "");
+      await expect(active).toHaveCount(1);
+      await expect(job.locator("h3")).toHaveCSS("color", "rgb(181, 228, 255)");
+    }
+  }
+  await jobs.first().hover({ position: { x: 100, y: 230 } });
+  await expect(jobs.first()).toHaveAttribute("data-pointed", "");
+  await expect(active).toHaveCount(1);
+  await page.mouse.move(0, 0);
+  await expect(jobs.nth(1)).toHaveAttribute("data-centered", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(active).toHaveCount(0);
+});

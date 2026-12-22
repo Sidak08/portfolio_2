@@ -428,8 +428,7 @@ input:not([type="range"]) {
 input::placeholder {
   color: #aeb5cf;
 }
-.block,
-footer {
+.block {
   padding: 90px max(var(--pad), (100% - 1120px)/2);
   border-top: 1px solid #292c44;
 }
@@ -490,7 +489,6 @@ footer {
 }
 small,
 summary,
-footer,
 .filters {
   font: 14px/1.65 var(--mono);
   color: #b7bed6;
@@ -584,13 +582,6 @@ summary {
   font: clamp(17px, 3vw, 34px) var(--mono);
   overflow-wrap: anywhere;
 }
-footer {
-  padding-block: 32px;
-  font-size: 12px;
-}
-footer a {
-  text-decoration: underline;
-}
 .detail,
 .solo {
   padding-top: 128px;
@@ -651,7 +642,6 @@ footer a {
 }
 @media print {
   header,
-  footer,
   .print,
   .skip {
     display: none;
@@ -823,7 +813,8 @@ nav.show {
   overflow: auto;
   gap: 4px;
 }
-nav.show a {
+nav.show a,
+nav.show button {
   padding: 12px;
 }
 nav.show [aria-current]:after {

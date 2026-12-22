@@ -1,5 +1,5 @@
 "use client";
-import { useProjectCenter } from "./use-project-center";
+import { usePanelCenter } from "./use-panel-center";
 import { archiveShapes } from "./archive-layout";
 import { searchProjects } from "../content/search";
 import Billboard from "./billboard";
@@ -33,12 +33,22 @@ export function Print() {
     </button>
   );
 }
+export function ExperienceSection({ children }: { children: React.ReactNode }) {
+  const root = usePanelCenter<HTMLElement>();
+  return (
+    <section id="experience" className="block" ref={root}>
+      {children}
+    </section>
+  );
+}
 export function Archive({ items }: { items: Project[] }) {
   const [term, search] = useState(""),
     [filter, select] = useState("All");
   const { filters, results } = searchProjects(items, term, filter);
   const shapes = archiveShapes(results.length);
-  const root = useProjectCenter(results.map((p) => p.slug).join("/"));
+  const root = usePanelCenter<HTMLDivElement>(
+    results.map((p) => p.slug).join("/"),
+  );
   const [more, expand] = useState(false);
   const active = !!term || filter !== "All";
   const quick = ["All", "Featured", "Mobile"];

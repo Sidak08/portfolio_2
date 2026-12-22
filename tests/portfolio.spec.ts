@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { projects } from "../content/data";
+import { resume } from "../content/profile";
 test("tour", async ({ page: p, browserName }) => {
   await p.goto("/");
   await expect(p.locator("body")).toHaveClass("paused");
@@ -21,7 +22,11 @@ test("tour", async ({ page: p, browserName }) => {
   await expect(p).toHaveURL(/emnist/);
   await p.goto("/#lab");
   await p.locator("#lab summary").first().click();
-  await p.locator("#resume .openResume").click();
+  await expect(p.locator("#resume .openResume")).toHaveAttribute(
+    "href",
+    resume,
+  );
+  await p.locator('#resume a[href="/resume"]').click();
   await expect(p.locator(".print")).toBeVisible();
   if (browserName === "chromium") {
     await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -73,7 +78,10 @@ test("routes", async ({ request }) => {
 test("fallback", async ({ page: p }) => {
   await p.route("**/art/**", (r) => r.abort());
   await p.goto("/");
-  await p.getByRole("link", { name: "View Résumé" }).click();
+  await expect(p.getByRole("link", { name: "View Résumé" })).toHaveAttribute(
+    "href",
+    resume,
+  );
   await expect(p.locator("h1")).toHaveText("Sidak Singh");
 });
 test("audit", async ({ page: p, browserName }) => {
@@ -97,12 +105,14 @@ test("large archive with sparse entries", () => {
 });
 test("motion preference and discovery", async ({ page: p }) => {
   await p.goto("/");
-  await p.getByRole("button", { name: "Enable animations" }).click();
+  await p.keyboard.press("Control+k");
+  await p.getByRole("button", { name: "Toggle animations" }).click();
   await p
     .locator("#home")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(p.locator(".scene i").first()).toHaveCSS("transform", /matrix/);
-  await p.getByRole("button", { name: "Pause animations" }).click();
+  await p.keyboard.press("Control+k");
+  await p.getByRole("button", { name: "Toggle animations" }).click();
   await expect(p.locator(".scene i").first()).toHaveCSS("transform", "none");
   await p.locator(".clock").click();
   await expect(p.locator(".clock")).toContainText("Badminton");
@@ -264,6 +274,24 @@ test("archive spacing, complete icon sets, swipe and resume preview", async ({
     );
     if (p.scene) await expect(row.locator(".vista img")).toHaveCount(3);
   }
-  await page.locator("#resume .paper").click();
-  await expect(page.locator(".print")).toBeVisible();
+  const paper = page.locator("#resume .paper");
+  await paper.scrollIntoViewIfNeeded();
+  await expect(paper).toHaveAttribute("href", resume);
+  await expect(paper.locator("img")).toHaveJSProperty("naturalWidth", 1224);
+  const file = await page.request.get(resume);
+  expect(file.headers()["content-type"]).toContain("application/pdf");
+  expect((await file.body()).subarray(0, 5).toString()).toEqual("%PDF-");
+  await expect(page.locator("footer, .preferences")).toHaveCount(0);
+  await expect(page.locator("link[rel=license]")).toHaveAttribute(
+    "href",
+    "/credits.txt",
+  );
+  await page.getByLabel("Menu").click();
+  await page.getByRole("button", { name: "Commands" }).click();
+  await expect(
+    page.getByRole("button", { name: "Toggle animations" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Artwork and asset credits" }),
+  ).toBeVisible();
 });

@@ -26,6 +26,7 @@ export function Panel({
       onPointerMove={(e) => {
         if (
           e.pointerType === "touch" ||
+          e.currentTarget.matches(".row:not([data-pointed])") ||
           document.body.classList.contains("paused")
         )
           return;

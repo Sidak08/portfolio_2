@@ -13,7 +13,7 @@ import {
   linkedin,
 } from "../content/profile";
 import { projects } from "../content/data";
-import { Archive, Clipboard } from "./controls";
+import { Archive, Clipboard, ExperienceSection } from "./controls";
 export function Study() {
   return (
     <>
@@ -35,6 +35,7 @@ export function Work({ print = false }: { print?: boolean }) {
   const Row = print ? "article" : Panel;
   return jobs.map((j) => (
     <Row key={j.company} className="row">
+      {!print && <i data-midpoint aria-hidden />}
       <small>
         <span>{j.period}</span>
         <br />
@@ -103,10 +104,10 @@ export default function Sections() {
           src="/art/far-buildings.png"
         />
       </div>
-      <section id="experience" className="block">
+      <ExperienceSection>
         <h2>Experience</h2>
         <Work />
-      </section>
+      </ExperienceSection>
       <Gallery />
       <section className="block" id="lab">
         <h2>AI Lab</h2>
@@ -171,41 +172,26 @@ export default function Sections() {
 }
 
 function ResumeSection() {
-  const pdf = /\.pdf$/i.test(resume);
   return (
     <section className="block" id="resume">
       <h2>Résumé</h2>
-      <a className="openResume" href={resume}>
-        <FileText aria-hidden />
-        {pdf ? "Open PDF" : "Open résumé"} <ArrowUpRight aria-hidden />
-      </a>
+      <div className="resumeLinks">
+        <a className="openResume" href={resume}>
+          <FileText aria-hidden />
+          Open PDF <ArrowUpRight aria-hidden />
+        </a>
+        <a href="/resume">Text version</a>
+      </div>
       <div className="document">
-        {pdf ? (
-          <object
-            data={resume + "#view=FitH&toolbar=0"}
-            type="application/pdf"
-            aria-label="Résumé PDF"
-          >
-            <a href={resume}>Open PDF</a>
-          </object>
-        ) : (
-          <a className="paper" href={resume}>
-            <b>Sidak Singh</b>
-            <div>Full-Stack Software Engineer</div>
-            <div>{email} · sidak.dev</div>
-            <h3>Education</h3>
-            <b>{education[0][0]}</b>
-            <div>{education[0][1]}</div>
-            <h3>Experience</h3>
-            {jobs.map((j) => (
-              <div key={j.company}>
-                <b>{j.company}</b>{" "}
-                <span className="paperDate">· {j.period}</span>
-                <div>{j.role}</div>
-              </div>
-            ))}
-          </a>
-        )}
+        <a className="paper" href={resume}>
+          <img
+            src={resume.replace(/\.pdf$/i, ".png")}
+            alt="Open Sidak Singh’s résumé as a PDF"
+            loading="lazy"
+            width="1224"
+            height="1584"
+          />
+        </a>
       </div>
     </section>
   );

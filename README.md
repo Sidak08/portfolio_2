@@ -1,6 +1,6 @@
 # Sidak Singh · sidak.dev
 
-A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. The header controls optional rain audio. Motion settings and the command palette (⌘K or Ctrl+K) are in the footer. Volume and motion preferences are local. Audio starts muted on each page load.
+A static Next.js App Router portfolio. The hero uses Luis Zuno’s three PNG layers with independent pointer and scroll transforms, a Canvas 2D rain overlay and Toronto local time. Tap the clock for a personal detail. The header controls optional rain audio. Open the command palette with ⌘K, Ctrl+K or Commands in the mobile menu for motion settings and artwork credits. Volume and motion preferences are local. Audio starts muted on each page load.
 
 ## Terminal intro
 
@@ -37,13 +37,13 @@ A positive featured number sets display order. The first five appear on the bill
 
 ## Maintain the profile
 
-Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. Set resume in content/profile.ts to /documents/resume.pdf after placing the supplied file in public/documents/. The HTML version at /resume remains printable.
+Edit content/profile.ts for jobs, education, achievements, skills and contact details. Job rows share the current date range in their mapping function. Change that mapping when positions have distinct dates. Home biography and lab explanations live in app/sections.tsx. Update social URLs in the home structured data and icon links if handles change. The résumé path lives in content/profile.ts. Keep the private original at the ignored /resume.pdf in the repo root. Only use a phone-free, reviewed copy in public/documents/resume.pdf. Regenerate the first-page preview with `pdftoppm -f 1 -l 1 -scale-to 1584 -singlefile -png public/documents/resume.pdf public/documents/resume`. The HTML version at /resume remains printable.
 
 ## Replace scenery
 
-Keep originals and licence evidence. Update ASSETS.md, the footer and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
+Keep originals and licence evidence. Update ASSETS.md and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
 
-Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview under AI Lab uses the same resume setting as the navigation links and embeds the PDF once configured.
+Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview under AI Lab uses the same resume setting as the navigation links and displays the matching PNG so the browser’s PDF viewer never intercepts scrolling.
 
 ## Deployment
 
@@ -59,7 +59,7 @@ The portfolio uses one nighttime street and eight illustrated project skylines. 
 
 Change the street weather between drizzle, downpour and clear. Sound is independently opt-in. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Swipe or use the arrow buttons to advance. Search applies to the separate archive below.
 
-The archive uses app/archive-layout.ts to pack the filtered projects into twelve-column bands of two or three items. A single match spans the full row. The layout changes to one column below 701px. Each tile uses a midpoint marker watched by a shared IntersectionObserver in app/use-project-center.ts. Crossing the center band of the viewport activates the same icon, lighting and parallax treatments as hovering. Paused and reduced motion modes suppress the automated effect. See qa/review.md for the critique and audit.
+The archive uses app/archive-layout.ts to pack the filtered projects into twelve-column bands of two or three items. A single match spans the full row. The layout changes to one column below 701px. A shared IntersectionObserver in app/use-panel-center.ts activates project and experience hover effects at the viewport center. Paired tiles split the row into consecutive scroll zones, left then right. Moving the pointer over a row takes priority until scrolling resumes. Paused and reduced motion modes suppress the automated effect. See qa/review.md for the critique and audit.
 
 ### Technical skills
 

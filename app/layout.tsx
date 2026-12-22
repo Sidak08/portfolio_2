@@ -7,6 +7,9 @@ import Header from "./header";
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="license" href="/credits.txt" />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -14,7 +17,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header>
           <main id="main">{children}</main>
         </Header>
-        <Footer />
       </body>
     </html>
   );
@@ -36,15 +38,3 @@ export const metadata = {
     ],
   },
 };
-function Footer() {
-  return (
-    <footer>
-      Street artwork adapted from{" "}
-      <a href="https://opengameart.org/content/cyberpunk-street-environment">
-        Cyberpunk Street by Luis Zuno (@ansimuz)
-      </a>{" "}
-      · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·{" "}
-      <a href="/credits.txt">Asset credits</a>
-    </footer>
-  );
-}
