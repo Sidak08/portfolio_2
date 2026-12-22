@@ -95,15 +95,6 @@ export default function Sections() {
         </div>
         <SkillsCarousel />
       </section>
-      <div className="district">
-        <img
-          width="256"
-          height="192"
-          loading="lazy"
-          alt=""
-          src="/art/far-buildings.png"
-        />
-      </div>
       <ExperienceSection>
         <h2>Experience</h2>
         <Work />

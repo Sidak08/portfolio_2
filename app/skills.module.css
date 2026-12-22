@@ -1,7 +1,6 @@
 .skills {
   margin-top: clamp(32px, 5vw, 72px);
   padding-top: clamp(24px, 3vw, 40px);
-  border-top: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   --cell: clamp(110px, 10vw, 140px);
 }
 .heading,

@@ -448,11 +448,6 @@ nav a[href="/#resume"] {
   grid-template-columns: 2fr 3fr;
   gap: 0 40px;
   align-items: center;
-  background:
-    linear-gradient(100deg, #110e22 6%, #1f112ec9 43%, #18142e42),
-    url("/art/back-buildings.png") center 48% / cover;
-  overflow: hidden;
-  image-rendering: pixelated;
 }
 #resume h2 {
   align-self: end;

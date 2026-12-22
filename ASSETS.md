@@ -4,7 +4,7 @@
 Luis Zuno (@ansimuz), https://opengameart.org/content/cyberpunk-street-environment
 CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 The artist posted the layered artwork on March 3, 2017. The archive includes the artist's credit and express permission to copy, modify and distribute commercially. The original release predates modern text-to-image tools. No separate no-AI declaration found.
-The PNG layers in public/art are scaled, tinted, cropped and animated in the street, district, résumé preview and closing skyline. share.png is the supplied composite. app/icon.png is a nearest-neighbor crop of its foreground sign. Retain attribution, source, licence and change notices on redistribution. No implied endorsement or added restrictions.
+The PNG layers in public/art are scaled, tinted, cropped and animated in the street, district, résumé preview and closing skyline. The storefronts are reflected into About and the skyline layers overlap adjacent sections. share.png is the supplied composite. app/icon.png is a nearest-neighbor crop of its foreground sign. Retain attribution, source, licence and change notices on redistribution. No implied endorsement or added restrictions.
 
 ## Rain (Loopable)
 Ylmir, https://opengameart.org/content/rain-loopable
@@ -52,7 +52,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 CraftPix.net 2D Game Assets, https://opengameart.org/content/cyberpunk-backgrounds-pixel-art
 OGA-BY 3.0, https://opengameart.org/content/oga-by-30-faq
 The studio published the source pack on November 24, 2022 under its artist account. The original archive contains separate pixel layers for each scene. No individual illustrator credit or separate no-AI declaration appears in the listing.
-The eight Night scenes are used in public/art/projects for EMNIST, Heart of India, Reservations, iOS Status Bar, AI Que Cards, Boom-Box.ai, Scrapyard and UNI-Sign, in source order. Sky and middle layers use files 1 and 2. Front merges 3 through 5. All are recolored and converted to lossless WebP for cropped, animated backdrops in the carousel, archive and detail pages. The licence allows commercial use, modification and redistribution with attribution. Retain artist, source, licence and modification notice. No endorsement implied.
+The eight Night scenes are used in public/art/projects for EMNIST, Heart of India, Reservations, iOS Status Bar, AI Que Cards, Boom-Box.ai, Scrapyard and UNI-Sign, in source order. Sky and middle layers use files 1 and 2. Front merges 3 through 5. All are recolored and converted to lossless WebP for cropped, animated backdrops in the carousel, archive and detail pages. The section transitions also use cropped, masked layers from UNI-Sign, Boom-Box.ai and Scrapyard Brampton. The licence allows commercial use, modification and redistribution with attribution. Retain artist, source, licence and modification notice. No endorsement implied.
 
 ## Pixelarticons
 Gerrit Halfmann (@halfmage), https://github.com/halfmage/pixelarticons

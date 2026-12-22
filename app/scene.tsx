@@ -87,10 +87,14 @@ export default function Scene() {
     }
     // Use the same visibility signal to stop and restart the loop. A rapid
     // footer-to-home jump can happen entirely between observer deliveries.
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      visibility();
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        visibility();
+      },
+      // Keep the reflection in sync until its bottom edge has left the screen.
+      { rootMargin: "172px 0px 0px" },
+    );
     observer.observe(el);
     const motion = new MutationObserver(visibility);
     motion.observe(document.body, {

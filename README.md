@@ -41,7 +41,7 @@ Edit content/profile.ts for jobs, education, achievements, skills and contact de
 
 ## Replace scenery
 
-Keep originals and licence evidence. Update ASSETS.md and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, district in app/sections.tsx and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
+Keep originals and licence evidence. Update ASSETS.md and public/credits.txt. Current layers in public/art are 192 pixels high with widths of 256, 256 and 352 in back-to-front order. Preserve transparency and tile alignment. Adjust background sizing, color filters, marker coordinates and mobile focal points in app/globals.css. Update transforms in app/scene.tsx, project artwork in app/panels.tsx, overlapping scenery in app/transitions.css and the preload in app/page.tsx. Review the favicon and social preview separately. Keep all content reachable with motion disabled and artwork blocked.
 
 Each project can define a scene object with a folder slug and a six-digit hex accent including the # sign. In public/art/projects/<folder>/ supply sky.webp, middle.webp and front.webp with aligned 576 × 324 frames and transparent upper layers, plus a transparent sign.svg mask. Follow the example in content/projects/reservations.json. Omit scene to use a text panel. The paper preview under AI Lab uses the same resume setting as the navigation links and displays the matching PNG so the browser’s PDF viewer never intercepts scrolling.
 
@@ -54,6 +54,10 @@ After owner authorization, import the repository into Vercel using the Next.js p
 The public Spritefolio listing informed the environmental navigation. Rauno Freiberg, Emil Kowalski, Takuya Matsuyama, Bruno Simon and Brittany Chiang informed the interaction and reading hierarchy. Reference access was through public pages and listings, without an exhaustive hands-on interaction review. The asset search covered the six suggested itch.io listings, OpenGameArt, CraftPix, Lospec, GameDev Market, public repositories and The Spriters Resource for reference. The 2017 street archive supplied independently licensed source layers. Other packs lacked a matching visual style, clear provenance or suitable freely available layers.
 
 The portfolio uses one nighttime street and eight illustrated project skylines. About and AI Lab are reading and technical sections. The arcade uses a featured project selector. Dedicated interior artwork, a personal sprite, alternate times of day and individual project screenshots are absent. No model predictions are simulated. The eight supplied projects use owner-provided descriptions. RsvpSysNext matches the Next.js booking stack. ReservationSys has a different frontend. Other public projects were left out pending stronger evidence of completeness. External deployments may change independently.
+
+## Section transitions
+
+The homepage shares background layers across adjacent sections. In app/transitions.css, adjust --reach to change how far the next scene extends behind the previous content. The foreground reflection follows the same transform as the storefronts. Keep the clipping distance in sync with the observer margin in app/scene.tsx. The skyline strips move with native scroll timelines where supported. Pausing motion or enabling reduced motion keeps the artwork static. If replacing the UNI-Sign, Boom-Box.ai or Scrapyard Brampton layers, also review their crops behind Skills, Projects and AI Lab.
 
 ## Interactive branch
 

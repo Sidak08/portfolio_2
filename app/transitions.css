@@ -1,0 +1,196 @@
+/* One shared backdrop. Negative layers can extend into the previous section
+   without intercepting links, moving anchors or painting over the content. */
+main:has(> #home) {
+  isolation: isolate;
+  overflow-x: clip;
+}
+#home ~ .block {
+  position: relative;
+  border-top: 0;
+  --reach: clamp(120px, 14vw, 228px);
+}
+#home ~ .block::before,
+#home ~ :is(#experience, #projects, #lab)::after {
+  position: absolute;
+  inset: calc(-1 * var(--reach)) 0 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  content: "";
+}
+#home ~ .block::before {
+  z-index: -2;
+  background: linear-gradient(transparent, var(--night) var(--reach));
+}
+#home ~ :is(#experience, #projects, #lab)::after {
+  z-index: -1;
+  bottom: auto;
+  height: calc(var(--reach) * 2);
+}
+
+/* Let the same storefronts reflect down the street into the biography. */
+#about {
+  --night: #150f1d;
+}
+#home .scene {
+  --street-edge: clamp(104px, 16svh, 172px);
+  clip-path: inset(0 0 -172px);
+  pointer-events: none;
+}
+#home .scene i:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 100%;
+  background: inherit;
+  transform-origin: center top;
+  transform: translateY(25%) scaleY(-0.25);
+  opacity: 0.78;
+}
+#home .scene::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  height: 174px;
+  z-index: 1;
+  background:
+    linear-gradient(
+      #060817,
+      #100d201a calc(var(--street-edge) * 0.46),
+      #150f1d var(--street-edge)
+    ),
+    var(
+      --street-shade,
+      linear-gradient(90deg, #150f1df2, #150f1d99 46%, #150f1d55 76%)
+    );
+}
+
+/* Keep the rooftops in the gap between the biography and the tool list. */
+#skills {
+  position: relative;
+}
+#skills::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: -108px;
+  left: 0;
+  right: 0;
+  height: 212px;
+  background: url("/art/projects/uni-sign/front.webp") 50% 29% /
+    max(100%, 620px) auto;
+  filter: brightness(1.35);
+  image-rendering: pixelated;
+  mask-image:
+    linear-gradient(transparent 8%, #000b 50%, transparent 94%),
+    linear-gradient(90deg, transparent, black 49%, #000d 75%, transparent);
+  mask-composite: intersect;
+}
+
+/* The distant district starts under the skills tracks. */
+#experience {
+  --night: var(--work-night);
+}
+#experience.block::after {
+  background: url("/art/far-buildings.png") center 21% / max(100%, 740px) auto;
+  filter: hue-rotate(28deg);
+  mask-image: linear-gradient(transparent 7%, #000b 48%, transparent);
+}
+#experience > h2 {
+  text-shadow: 0 3px 8px var(--work-night);
+}
+
+/* Bring the archive's own rooftop planes up behind the last job. */
+#experience + #projects {
+  --night: #180e20;
+}
+#experience + #projects::after {
+  background:
+    url("/art/projects/boom-box/front.webp") center 40% / max(100%, 680px) auto,
+    url("/art/projects/boom-box/middle.webp") center 25% / max(100%, 680px) auto;
+  mask-image: linear-gradient(
+    transparent 18%,
+    #000b 54%,
+    #0008 73%,
+    transparent
+  );
+}
+
+/* The last project row sits over the edge of the lab district. */
+#lab {
+  --night: #0a161b;
+}
+#lab.block::after {
+  background:
+    url("/art/projects/scrapyard/front.webp") right 20% / max(100%, 675px) auto,
+    url("/art/projects/scrapyard/middle.webp") center 52% / max(100%, 675px)
+      auto;
+  mask-image:
+    linear-gradient(transparent 6%, #000e 48%, #000b 72%, transparent),
+    linear-gradient(90deg, #0001 2%, #000c 55%, black);
+  mask-composite: intersect;
+}
+#lab h2 {
+  text-shadow: 0 3px 8px var(--night);
+}
+
+/* The tower rises into the lab, with the paper in front of both skylines. */
+#resume.block::before {
+  background:
+    linear-gradient(100deg, #110e22 6%, #1f112ec9 43%, #18142e42),
+    url("/art/back-buildings.png") center 36% / cover #140f23;
+  mask-image: linear-gradient(transparent, black calc(var(--reach) + 85px));
+}
+#resume.block {
+  padding-bottom: 30px;
+}
+#contact.block::before {
+  background:
+    linear-gradient(90deg, #171322 5%, #171322e8 48%, #1d102733),
+    url("/art/far-buildings.png") right 14% / auto 117% #161225;
+  mask-image: linear-gradient(transparent, black var(--reach));
+}
+@media (max-width: 700px) {
+  #home .scene {
+    --street-shade: linear-gradient(
+      90deg,
+      #150f1df2,
+      #150f1dd4 53%,
+      #150f1d44 80%
+    );
+  }
+  #skills::before {
+    background-position: 38% 22%;
+    filter: brightness(1.65);
+  }
+  #resume.block::before {
+    background-position:
+      center,
+      87% top;
+    mask-image: linear-gradient(transparent, black calc(var(--reach) + 42px));
+  }
+  #contact.block::before {
+    background-image:
+      linear-gradient(#171322bf, #171322e8), url("/art/far-buildings.png");
+  }
+}
+
+/* Native scroll timelines keep these short skyline strips independent from
+   the section content. Unsupported browsers show the centered crop. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.paused) #home ~ :is(#experience, #projects, #lab)::after {
+      animation: city-depth linear both;
+      animation-timeline: view();
+    }
+    @keyframes city-depth {
+      from {
+        transform: translateY(-22px);
+      }
+      to {
+        transform: translateY(22px);
+      }
+    }
+  }
+}

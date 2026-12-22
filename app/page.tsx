@@ -1,3 +1,4 @@
+import "./transitions.css";
 import Sections from "./sections";
 import { resume } from "../content/profile";
 export const metadata = { alternates: { canonical: "/" } };
