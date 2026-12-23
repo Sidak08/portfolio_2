@@ -1,0 +1,115 @@
+import { test, expect } from "@playwright/test";
+
+for (const width of [390, 1440]) {
+  test(
+    "embedded restaurant storefront, local checkout and kitchen " + width,
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (err) => errors.push(err.message));
+      page.on("request", (req) => {
+        if (
+          req.url().includes("/api/") ||
+          req.method() === "POST" ||
+          !req.url().startsWith("http://localhost:3202/")
+        )
+          errors.push(req.url());
+      });
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/#projects");
+      await page.getByLabel("Next featured project").click();
+      const active = page.locator(".bill .slide:not([inert])"),
+        frame = active.frameLocator("iframe");
+      const bag = frame.locator("#site-cart-trigger");
+      await frame.getByPlaceholder(/Butter Chicken/).fill("Veg Curry Combo");
+      await frame
+        .locator(".menu-card")
+        .last()
+        .getByText("Choose", { exact: true })
+        .click();
+      await frame.getByText("Daal Tadka", { exact: true }).first().click();
+      await frame.getByRole("button", { name: /Add to Cart/ }).click();
+      await expect(bag).toHaveText("1");
+      await active.getByLabel("Expand preview").click();
+      await expect(page.locator(".projectBrowser:modal")).toBeVisible();
+      await page.goBack();
+      await expect(page.locator(".projectBrowser:modal")).toHaveCount(0);
+      await expect(bag).toHaveText("1");
+      await bag.click();
+      await frame.getByText(/View cart & checkout/).click();
+      await expect(frame.locator(".cart-drawer")).toHaveCount(0);
+      await frame.locator('a[href="/checkout"]').click();
+      await expect(frame.locator(".checkout-summary")).toContainText(
+        "CA$18.07",
+      );
+      await frame.getByRole("button", { name: "Place demo order" }).click();
+      await expect(frame.getByText("Your order was received")).toBeVisible();
+      await frame.getByText("Kitchen", { exact: true }).click();
+      await expect(frame.locator("body")).toContainText("Daal Tadka");
+      await frame.locator("select").first().selectOption("preparing");
+      await expect(frame.locator("select").first()).toHaveValue("preparing");
+      await frame.getByText("Track", { exact: true }).click();
+      await expect(
+        frame.getByText("Your order is being prepared"),
+      ).toBeVisible();
+      await active.getByLabel("Reset preview").click();
+      await expect(frame.getByPlaceholder(/Butter Chicken/)).toHaveValue("");
+      await expect(bag).toHaveText("0");
+      expect(errors).toEqual([]);
+    },
+  );
+  test(
+    "RSVP opens with a populated editable room and takes a demo booking " +
+      width,
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (err) => errors.push(err.message));
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/#projects");
+      const active = page.locator(".bill .slide:not([inert])"),
+        frame = active.frameLocator("iframe");
+      const canvas = frame.locator("canvas");
+      await expect(canvas).toBeVisible();
+      await expect(
+        frame.getByLabel("Select table").locator("option"),
+      ).toHaveCount(13);
+      const box = (await canvas.boundingBox())!;
+      const position = {
+        x: box.width * (width === 390 ? 0.5 : 0.455),
+        y: box.height * (width === 390 ? 0.43 : 0.455),
+      };
+      await canvas.click({ position });
+      await frame.getByRole("button", { name: "Book", exact: true }).click();
+      await frame
+        .getByRole("textbox", { name: "Name", exact: true })
+        .fill("Alex");
+      await frame.getByLabel("Party size").fill("2");
+      await frame.getByText("Confirm demo booking").click();
+      await expect(frame.locator(".homeReserveDiv .timeSlotDiv")).toHaveCount(
+        1,
+      );
+      await frame.getByLabel("Close table").click();
+      await frame.getByLabel("Edit layout").click();
+      await expect(
+        frame.getByText("Round Table", { exact: true }),
+      ).toBeVisible();
+      const picker = frame.getByLabel("Select table");
+      await picker.selectOption({ label: "Table 2" });
+      const xy = frame.locator(".infoBoxDiv #infoBoxInfo");
+      await expect(xy).toContainText("X: 198");
+      await frame.getByText("Move with arrow keys").press("ArrowRight");
+      await expect(xy).toContainText("X: 203");
+      await picker.selectOption("");
+      await active.getByLabel("Expand preview").click();
+      await expect(
+        frame.getByText("Edit Layout", { exact: true }),
+      ).toBeAttached();
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".projectBrowser:modal")).toHaveCount(0);
+      await frame.getByLabel("Reservations", { exact: true }).click();
+      await expect(
+        frame.locator(".upComingReserveDiv .timeSlotDiv"),
+      ).toBeVisible();
+      expect(errors).toEqual([]);
+    },
+  );
+}

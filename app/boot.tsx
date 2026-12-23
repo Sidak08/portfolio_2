@@ -84,7 +84,7 @@ export default function Boot({ directories }: { directories: string[] }) {
         onClose={() => {
           const skipped = keyboardSkip.current;
           keyboardSkip.current = false;
-          if (document.querySelector("dialog[open]")) return;
+          if (document.querySelector("dialog:modal")) return;
           if (skipped) {
             document
               .querySelector<HTMLAnchorElement>(".skip")

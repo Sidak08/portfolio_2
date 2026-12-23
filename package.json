@@ -8,8 +8,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "oxlint --format=default app content tests",
-    "typecheck": "tsc --noEmit"
+    "lint": "oxlint --format=default app content tests scripts/previews",
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/previews/build.mjs",
+    "prebuild": "node scripts/previews/build.mjs",
+    "previews": "node scripts/previews/build.mjs"
   },
   "keywords": [],
   "dependencies": {
@@ -27,9 +30,12 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@radix-ui/react-dialog": "^1.1.23",
+    "@radix-ui/react-radio-group": "^1.4.8",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2"

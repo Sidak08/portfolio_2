@@ -12,10 +12,9 @@
   "sandbox": "reservations",
   "showcase": {
     "label": "Reservations",
-    "copy": "I built a venue editor and booking system that connects the floor plan, guest reservations and Stripe payments.",
-    "interaction": "seating"
+    "copy": "I built a venue editor and booking system that connects the floor plan, guest reservations and Stripe payments."
   },
-  "featured": 3,
+  "featured": 1,
   "role": "Developer",
   "demo": "https://youtu.be/Cdt1e-P3qYs",
   "live": "https://reservations.sidak.dev/",

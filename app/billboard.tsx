@@ -12,6 +12,7 @@ import {
 import { Panel, ProjectActions } from "./panels";
 import { Stack } from "./technology";
 import { ShowcaseDemo } from "./showcase-demos";
+import { ProjectBrowser } from "./demos/browser";
 import "./showcase.css";
 
 const interval = 6500;
@@ -81,7 +82,11 @@ export default function Billboard({ items }: { items: Project[] }) {
         start.current = null;
       }}
       onTouchStart={(e) => {
-        if ((e.target as Element).closest(".showcaseDemo,button,a,select")) {
+        if (
+          (e.target as Element).closest(
+            ".showcaseDemo,.browserSpace,button,a,select",
+          )
+        ) {
           start.current = null;
           return;
         }
@@ -204,7 +209,7 @@ export default function Billboard({ items }: { items: Project[] }) {
         onFocus={(e) => {
           hold(true);
           if (e.target.closest(".launchDemo")) play(false);
-          if (e.target.closest(".showcaseDemo")) play(false);
+          if (e.target.closest(".showcaseDemo,.projectBrowser")) play(false);
         }}
         onBlur={() => hold(false)}
       >
@@ -213,7 +218,10 @@ export default function Billboard({ items }: { items: Project[] }) {
             key={p.slug}
             scene={p.scene}
             inert={i !== index}
-            className="slide"
+            className={
+              "slide" +
+              (p.sandbox && p.sandbox !== "emnist" ? " windowSlide" : "")
+            }
           >
             <i data-midpoint aria-hidden />
             <div className="featureStory">
@@ -224,9 +232,20 @@ export default function Billboard({ items }: { items: Project[] }) {
               </h3>
               <p>{p.showcase?.copy ?? p.summary}</p>
               <Stack items={p.technologies} />
-              <ProjectActions p={p} />
+              <ProjectActions
+                p={p}
+                embedded={!!p.sandbox && p.sandbox !== "emnist"}
+              />
             </div>
-            <ShowcaseDemo p={p} />
+            {p.sandbox && p.sandbox !== "emnist" ? (
+              <ProjectBrowser
+                site={p.sandbox}
+                active={index === i}
+                interact={() => play(false)}
+              />
+            ) : (
+              <ShowcaseDemo p={p} />
+            )}
           </Panel>
         ))}
       </div>

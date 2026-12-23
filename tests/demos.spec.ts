@@ -14,6 +14,13 @@ const button = (p: Page, name: string) =>
   app(p).getByRole("button", { name, exact: true });
 async function open(p: Page, id: string) {
   await p.goto("/#demo/" + id);
+  if (id !== "emnist") {
+    await expect(app(p).locator("iframe")).toBeVisible();
+    await button(
+      p,
+      id === "reservations" ? "Booking simulator" : "Order simulator",
+    ).click();
+  }
   await expect(app(p).locator(".demoApp")).toBeVisible();
 }
 test.beforeEach(({ page }) => {
@@ -203,6 +210,7 @@ test("project window history, focus, reset, expansion and lazy loading", async (
   await expect(button(p, "Close demo")).toBeFocused();
   await button(p, "Expand demo").click();
   await button(p, "Restore window").click();
+  await button(p, "Booking simulator").click();
   await button(p, "Edit floor").click();
   await button(p, "Reset demo").click();
   await expect(button(p, "Manage")).toHaveAttribute("aria-pressed", "true");
@@ -260,6 +268,7 @@ test("featured entry, unavailable model recovery and keyboard close", async ({
 }) => {
   await p.route("**/models/emnist.onnx", (r) => r.abort(), { times: 1 });
   await p.goto("/#projects");
+  await p.getByLabel("Show EMNIST").click();
   const link = p.locator(".bill .slide:not([inert]) .launchDemo");
   await link.click();
   await expect(app(p).getByText("Couldn’t run the model.")).toBeVisible();
@@ -268,11 +277,17 @@ test("featured entry, unavailable model recovery and keyboard close", async ({
     timeout: 15000,
   });
   await p.keyboard.press("Control+k");
-  await expect(p.locator("dialog[open]")).toHaveCount(1);
+  await expect(p.locator("dialog:modal")).toHaveCount(1);
   await p.keyboard.press("Escape");
   await expect(link).toBeFocused();
   await p.goto("/projects/heart-of-india");
   await p.locator(".masthead .launchDemo").click();
+  await expect(
+    app(p)
+      .frameLocator("iframe")
+      .getByPlaceholder(/Butter Chicken/),
+  ).toBeVisible();
+  await button(p, "Order simulator").click();
   await expect(app(p).locator(".kitchen")).toBeVisible();
   await p.goBack();
   await expect(app(p)).toHaveCount(0);

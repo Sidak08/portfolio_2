@@ -68,11 +68,17 @@ export function Panel({
     </article>
   );
 }
-export function ProjectActions({ p }: { p: Project }) {
+export function ProjectActions({
+  p,
+  embedded = false,
+}: {
+  p: Project;
+  embedded?: boolean;
+}) {
   if (!p.sandbox && !p.github && !p.live && !p.npm && !p.demo) return null;
   return (
     <div className="projectActions">
-      {p.sandbox && (
+      {p.sandbox && !embedded && (
         <a
           className="launchDemo"
           href={"#demo/" + p.sandbox}

@@ -10,7 +10,7 @@ Choose Skip intro, press Escape or scroll to dismiss it. Refresh the homepage to
 
 ## Run locally
 
-Use Node 24 and npm. No credentials, database or environment variables are needed.
+Use Node 24, npm, Git and tar. No credentials or database are needed. See the project preview source and publication notes below before deploying.
 
     npm ci
     npm run dev
@@ -49,7 +49,7 @@ Each project can define a scene object with a folder slug and a six-digit hex ac
 
 ## Deployment
 
-After owner authorization, import the repository into Vercel using the Next.js preset, Node 24 and the default output settings. Use a protected preview to verify navigation, media rights, contact links, printable résumé and canonical URLs. Promote only with explicit approval. The intended canonical origin is https://sidak.dev in app/layout.tsx, app/page.tsx, app/sitemap.ts and app/robots.ts. No deployment or DNS changes are part of local setup.
+Verify permission to distribute both embedded applications before publishing a build. The RSVP repository licence prohibits redistribution. After owner authorization, import the repository into Vercel using the Next.js preset, Node 24 and the default output settings. Use a protected preview to verify navigation, media rights, contact links, printable résumé and canonical URLs. Promote only with explicit approval. The intended canonical origin is https://sidak.dev in app/layout.tsx, app/page.tsx, app/sitemap.ts and app/robots.ts. No deployment or DNS changes are part of local setup.
 
 ## Scope and research
 
@@ -65,7 +65,7 @@ The homepage shares background layers across adjacent sections. In app/transitio
 
 Change the street weather between drizzle, downpour and clear. Weather effects are visual only. The featured projects rotate every 6.5 seconds in view. Hover or focus a slide to hold it. Picking a project, swiping, using the arrows or interacting with a preview stops rotation until Play. Search applies to the separate archive below.
 
-An optional `showcase` object in each featured project JSON file takes a short `label` for the picker, a sentence or two of `copy` about an engineering decision and an optional `interaction`. See `content/projects/emnist.json`. Without this object, the showcase uses the title, summary and available scene. The four local interactions in `app/showcase-demos.tsx` are `drawing` (28 × 28 input only, no classifier inference), `checkout` (one sample order key reused on retries), `seating` (sample table capacities) and `status-bar` (browser color preview). None of them submit data or place orders. Add future interactions to the schema in `content/data.ts` and the component registry in `app/showcase-demos.tsx`.
+An optional `showcase` object in each featured project JSON file takes a short `label` for the picker, a sentence or two of `copy` about an engineering decision and an optional `interaction`. See `content/projects/emnist.json`. Without this object, the showcase uses the title, summary and available scene. The two small interactions in `app/showcase-demos.tsx` are `drawing` (28 × 28 input only, no classifier inference) and `status-bar` (browser color preview). The Reservations and Heart of India sandbox keys instead render the original app previews described below. Add future interactions to the schema in `content/data.ts` and the component registry in `app/showcase-demos.tsx`.
 
 The archive uses app/archive-layout.ts to pack the filtered projects into twelve-column bands of two or three items. A single match spans the full row. The layout changes to one column below 701px. A shared IntersectionObserver in app/use-panel-center.ts activates project and experience hover effects at the viewport center. Paired tiles split the row into consecutive scroll zones, left then right. Moving the pointer over a row takes priority until scrolling resumes. Paused and reduced motion modes suppress the automated effect. See qa/review.md for the critique and audit.
 
@@ -77,10 +77,22 @@ Edit the arrays in content/profile.ts for both the website and print résumé. A
 
 ## Interactive project windows
 
-Visit /#demo/reservations, /#demo/emnist or /#demo/heart-of-india. The same fragments work on /projects and individual project pages. The `sandbox` field in a project JSON file enables Try demo in the showcase, archive and project detail. Register new keys in content/data.ts and map each key to a lazy import in app/demos/window.tsx. Each window is a native dialog. Closing or resetting discards its local state. No service credentials are required.
+### Original app previews
 
-- Neon Bistro uses fictional bookings in the Toronto calendar day. A 90-minute reservation blocks overlapping intervals on the same table. The example editor uses a 10-unit grid and keeps booked tables and capacity valid across layout edits. The production project has configurable floor elements, a MongoDB dashboard and link-based booking. The sandbox has its own in-memory engine.
-- Heart of India reads app/demos/restaurant/menu.json. This snapshot contains the catalogue fields from the original menu. To update, copy items and each category’s id and name from the source and review the required groups before release. Each current group is single-select. The operator can change availability, preparation state and payment flags. The demo uses default non-inclusive HST rounded per order line. Only simulated data belongs here.
+Reservations opens first in Featured projects. Its 12 tables are laid out in three or four columns based on initial frame width. Pick a table on the canvas or use Select table. In Edit layout, move furniture by dragging it or select a table, tab to the movement control and use arrow keys. Heart of India opens directly on the menu. Customize a dish, place a local order with the sample checkout details, then switch between Kitchen and Track. The frame stays mounted across project switches and expansion. Reset or reload to clear it.
+
+`npm run dev` and `npm run build` invoke `scripts/previews/build.mjs`. The first run reads pinned revisions from sibling Git checkouts `../RsvpSysNext` and `../heart_india`, or fetches the pinned GitHub commits if the repositories are absent. Set `RSVP_SOURCE` or `HEART_SOURCE` to point at other checkouts. Working tree changes are ignored. Git archives of the selected files are cached in `node_modules/.cache/portfolio-previews`. To change revisions, edit the pins, review the component adapters and run `npm run previews`, then rebuild and run `npm test -- tests/previews.spec.ts`.
+
+The esbuild adapters compile selected frontend components into ignored `public/previews/` bundles. The RSVP canvas dashboard uses the original editor, drawing tools and table reservation controls. The storefront uses the original menu, options, cart, checkout, tracking and operator dashboard with a compact navigation bar. The iframe has an opaque origin. CSP blocks network connections and form destinations. Local adapters replace navigation, storage, quote and order APIs, database writes and account access. The app previews have no live data, sign-in, payment processing or push notifications. Use sample data only.
+
+The generated bundles are intended for local review. Check the rights notes in ASSETS.md before any public distribution. Generated files in public are served by Next.js even though Git ignores them.
+
+### Project windows
+
+Visit /#demo/reservations, /#demo/emnist or /#demo/heart-of-india. The same fragments work on /projects and individual project pages. The `sandbox` field in a project JSON file enables Try demo on archive and detail pages. Reservations and Heart of India open the original frontend by default with a separate simulator for the portfolio-specific flows. Switching modes starts a fresh session. Register new keys in content/data.ts and map each key to a lazy import in app/demos/window.tsx. Each window is a native dialog. Closing or resetting discards its local state. No service credentials are required.
+
+- The booking simulator for Neon Bistro uses fictional bookings in the Toronto calendar day. A 90-minute reservation blocks overlapping intervals on the same table. The example editor uses a 10-unit grid and keeps booked tables and capacity valid across layout edits. The production project has configurable floor elements, a MongoDB dashboard and link-based booking. The sandbox has its own in-memory engine.
+- The order simulator for Heart of India reads app/demos/restaurant/menu.json. This snapshot contains the catalogue fields from the original menu. To update, copy items and each category’s id and name from the source and review the required groups before release. Each current group is single-select. The operator can change availability, preparation state and payment flags. The demo uses default non-inclusive HST rounded per order line. Only simulated data belongs here.
 - The embedded drawing pad in the showcase is an input preview. Open Try demo for real local inference. The classifier downloads the model, test examples and WebAssembly on demand. next.config.mjs copies the runtime from the installed onnxruntime-web version into ignored public/ort. Serve those files from the same origin. The uncompressed WASM is about 14 MiB, so enable HTTP compression and cache it when hosting. No handwriting is sent to a server.
 
 ### Reproduce or replace the classifier

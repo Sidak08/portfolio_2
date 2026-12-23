@@ -28,7 +28,8 @@ export default function Header({ children }: { children: React.ReactNode }) {
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (document.querySelector(".demoWindow[open]")) return;
+      if (document.querySelector(".demoWindow[open],.projectBrowser:modal"))
+        return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (dialog.current?.open) dialog.current.close();

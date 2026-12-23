@@ -6,7 +6,7 @@ test("tour", async ({ page: p, browserName }) => {
   await p.goto("/");
   await expect(p.locator("body")).toHaveClass("paused");
   await p.keyboard.press("Control+k");
-  await expect(p.getByRole("dialog")).toBeVisible();
+  await expect(p.getByRole("dialog", { name: "Commands" })).toBeVisible();
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Escape");
   await p.locator(".primary").click();
@@ -193,13 +193,13 @@ test("featured rotation, manual controls and independent parallax layers", async
   await page.mouse.move(1, 1);
   await expect(bill.locator(".progress")).toHaveCount(1);
   await page.getByLabel("Pause featured projects").click();
-  await page.getByLabel("Next featured project").click();
+  await page.getByLabel("Previous featured project").click();
   const selected = bill.locator(".slide:not([inert])");
-  await expect(selected.locator("h3")).toHaveText(projects[2].title);
+  await expect(selected.locator("h3")).toHaveText(projects[0].title);
   for (const [label, href] of [
-    ["GitHub", projects[2].github],
-    ["Video demo", projects[2].demo],
-    ["Try it", projects[2].live],
+    ["GitHub", projects[0].github],
+    ["Video demo", projects[0].demo],
+    ["Try it", projects[0].live],
   ] as const) {
     await expect(selected.getByText(label)).toHaveAttribute("href", href!);
   }
@@ -214,7 +214,7 @@ test("featured rotation, manual controls and independent parallax layers", async
         ),
     )
     .toBe(3);
-  await page.getByLabel("Previous featured project").click();
+  await page.getByLabel("Next featured project").click();
   await expect(bill).toHaveAttribute("data-project", projects[1].slug);
   await page.getByLabel("Play featured projects").click();
   await page.emulateMedia({ reducedMotion: "reduce" });

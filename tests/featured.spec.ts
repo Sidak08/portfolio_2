@@ -14,17 +14,15 @@ test("featured previews work locally and manual selection stops rotation", async
   await page.keyboard.press("Enter");
   await expect(heart).toHaveAttribute("aria-pressed", "true");
   await expect(bill.getByRole("article")).toHaveCount(1);
-  await active.getByText("Test order").click();
-  await active.getByText("Retry order").click();
-  await active.getByText("Retry order").click();
-  await expect(active.locator(".ticket dd")).toHaveText(["3", "1"]);
-  await active.getByLabel("Reset checkout").click();
-  await expect(active.locator(".ticket dd")).toHaveText(["0", "0"]);
+  const frame = active.frameLocator("iframe");
+  await frame.getByPlaceholder(/Butter Chicken/).fill("Garlic Naan");
+  await frame.locator(".menu-card").getByText("Add", { exact: true }).click();
+  await expect(frame.locator("#site-cart-trigger")).toHaveText("1");
   await bill.getByLabel("Show Reservations").click();
-  await active.getByLabel("Table 5, 6 seats").click();
-  await expect(active.locator(".showcaseDemo small")).toContainText(
-    "Table 5, 6 seats",
-  );
+  await frame.getByLabel("Edit layout").click();
+  await expect(frame.getByText("Round Table", { exact: true })).toBeVisible();
+  await heart.click();
+  await expect(frame.locator("#site-cart-trigger")).toHaveText("1");
   await bill.getByLabel("Show iOS Status Bar").click();
   const tint = active.getByLabel("Use Violet");
   await tint.hover();
@@ -71,13 +69,15 @@ test("narrow picker keeps project text and controls clear of previews", async ({
     for (let i = 0; i < count; i++) {
       await select.selectOption(String(i));
       await expect(active).toHaveCount(1);
-      const story = await active.locator(".featureStory").boundingBox();
-      const demo = await active.locator(".showcaseDemo").boundingBox();
+      const story = await active.locator(".featureStory p").boundingBox();
+      const demo = await active
+        .locator(".showcaseDemo,.browserSpace")
+        .boundingBox();
       if (!demo) continue;
       expect(demo.y).toBeGreaterThan(story!.y + story!.height);
       expect(
         await active
-          .locator(".showcaseDemo")
+          .locator(".showcaseDemo,.browserSpace")
           .evaluate((el) => el.scrollWidth <= el.clientWidth),
       ).toBe(true);
       expect(demo.x).toBeGreaterThanOrEqual(0);

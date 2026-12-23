@@ -9,3 +9,6 @@ next-env.d.ts
 /artifacts/
 /public/ort/
 .venv/
+
+# App bundles built from the owner’s project checkouts
+/public/previews/

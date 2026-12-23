@@ -3,7 +3,7 @@
 .bill {
   margin-inline: min(calc(-1 * var(--pad)), (var(--measure) - 100vw) / 2);
   margin-bottom: clamp(40px, 5vw, 80px);
-  --inset: max(6vw, (100% - 1080px)/2);
+  --inset: max(5vw, (100% - 1380px)/2);
   position: relative;
   isolation: isolate;
 }
@@ -130,7 +130,7 @@
     transparent 75%
   );
 }
-.slide:has(.showcaseDemo) .sign {
+.slide:has(.showcaseDemo, .browserSpace) .sign {
   display: none;
 }
 .featureStory,
@@ -264,58 +264,6 @@
     linear-gradient(90deg, #937ce431 1px, transparent 1px),
     linear-gradient(#937ce431 1px, transparent 1px);
   pointer-events: none;
-}
-.ticket {
-  margin: 5px 0;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0 10px;
-  background: #ffefd7;
-  color: #352317;
-  width: 96%;
-  padding: 12px 16px;
-}
-.ticket dd {
-  margin: 0;
-  font: 42px/1.4 var(--pixel);
-}
-.ticket dt:first-child,
-.ticket dd:first-of-type {
-  border-bottom: 1px dashed #554029;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-}
-.floorPlan {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 29px 20px;
-  margin: 18px 0;
-}
-.floorPlan button {
-  position: relative;
-  width: 52px;
-  height: 48px;
-  background: #26233b;
-  border: 1px solid #fff4;
-}
-.floorPlan button::before,
-.floorPlan button::after {
-  content: "";
-  position: absolute;
-  height: 5px;
-  width: 60%;
-  background: inherit;
-  top: -8px;
-}
-.floorPlan button::after {
-  top: auto;
-  bottom: -8px;
-}
-.floorPlan button[aria-pressed="true"] {
-  color: #101124;
-  background: var(--light);
 }
 .statusPreview {
   width: 96%;
@@ -473,5 +421,54 @@
   }
   .featureStory .projectActions a:not(.row) {
     font-size: 13px;
+  }
+}
+.panel.slide.windowSlide {
+  grid-template-columns: minmax(0, 34fr) minmax(0, 62fr);
+  gap: 4%;
+  padding-block: clamp(28px, 3.4vw, 54px);
+}
+.windowSlide .featureStory h3 {
+  font-size: clamp(34px, 3.55vw, 56px);
+}
+.windowSlide .projectActions {
+  column-gap: 18px;
+}
+@media (max-width: 1050px) and (min-width: 851px) {
+  .panel.slide.windowSlide {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 60fr);
+  }
+  .windowSlide .stack {
+    gap: 8px 12px;
+  }
+}
+@media (max-width: 850px) {
+  .panel.slide.windowSlide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-content: start;
+  }
+  .windowSlide .featureStory h3 {
+    font-size: clamp(29px, 5.3vw, 40px);
+  }
+  .windowSlide .featureStory p {
+    max-width: 62ch;
+    margin: 0;
+  }
+  .windowSlide .stack {
+    gap: 6px 13px;
+  }
+  .windowSlide .featureStory {
+    display: contents;
+  }
+  .windowSlide .featureStory :is(.stack, .projectActions) {
+    order: 2;
+  }
+  .windowSlide .featureStory .projectActions {
+    margin: 0;
+    align-self: start;
+  }
+  .windowSlide .featureStory .stack {
+    margin-top: 6px;
   }
 }

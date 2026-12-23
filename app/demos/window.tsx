@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Maximize, Minimize, RotateCcw, X } from "lucide-react";
 import type { Project } from "../../content/data";
+import { PreviewFrame } from "./browser";
 import "./window.css";
 
 const apps = {
@@ -80,7 +81,13 @@ export default function DemoHost({ projects }: { projects: Entry[] }) {
   function dismiss() {
     if (history.state?.sandbox) history.back();
     else {
-      history.replaceState(null, "", location.pathname + location.search);
+      // Only the fragment belongs to the preview. Preserve the route state
+      // so an immediate second deep link is not overwritten by a route change.
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
       set(undefined);
       if (location.pathname === "/")
         document
@@ -93,6 +100,7 @@ export default function DemoHost({ projects }: { projects: Entry[] }) {
   ) : null;
 }
 function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
+  const [original, showOriginal] = useState(project.id !== "emnist");
   const [run, reset] = useState(0),
     [big, expand] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
@@ -126,7 +134,7 @@ function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
         if (e.key !== "Tab") return;
         const els = Array.from(
           e.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary,[tabindex="0"]',
+            'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),iframe,summary,[tabindex="0"]',
           ),
         ).filter((el) => el.getClientRects().length);
         const first = els[0],
@@ -171,7 +179,20 @@ function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
           <X />
         </button>
       </div>
-      <div className="demoBody" ref={body}>
+      {project.id !== "emnist" && (
+        <div className="previewModes">
+          <button aria-pressed={original} onClick={() => showOriginal(true)}>
+            Original app
+          </button>
+          <button aria-pressed={!original} onClick={() => showOriginal(false)}>
+            {project.id === "reservations"
+              ? "Booking simulator"
+              : "Order simulator"}
+          </button>
+          <small>Local demo</small>
+        </div>
+      )}
+      <div className={"demoBody" + (original ? " previewMode" : "")} ref={body}>
         <LoadBoundary key={run}>
           <Suspense
             fallback={
@@ -180,7 +201,11 @@ function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
               </p>
             }
           >
-            <App />
+            {original && project.id !== "emnist" ? (
+              <PreviewFrame site={project.id} escape={close} />
+            ) : (
+              <App />
+            )}
           </Suspense>
         </LoadBoundary>
       </div>

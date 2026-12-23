@@ -11,8 +11,7 @@
   "sandbox": "heart-of-india",
   "showcase": {
     "label": "Heart of India",
-    "copy": "A slow connection shouldn’t send two orders to the kitchen. I built a pickup checkout that treats repeat requests as one order.",
-    "interaction": "checkout"
+    "copy": "A slow connection shouldn’t send two orders to the kitchen. I built a pickup checkout that treats repeat requests as one order."
   },
   "featured": 2,
   "status": "In production",

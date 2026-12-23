@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BatteryFull, RotateCcw, Signal, Wifi, Check } from "lucide-react";
+import { BatteryFull, Signal, Wifi, Check } from "lucide-react";
 import type { Project } from "../content/data";
 
 // Each example runs entirely in the browser. No model, order or booking API.
@@ -76,70 +76,6 @@ function Drawing() {
     </>
   );
 }
-function Checkout() {
-  const [order, update] = useState({ requests: 0, tickets: new Set<string>() });
-  function submit(key: string) {
-    // Retries of a checkout share a key. Only a new key adds a ticket.
-    update(({ requests, tickets }) => ({
-      requests: requests + 1,
-      tickets: new Set(tickets).add(key),
-    }));
-  }
-  const attempts = order.requests;
-  return (
-    <>
-      <h4>Checkout demo</h4>
-      <dl className="ticket">
-        <dt>Requests sent</dt>
-        <dd>{attempts}</dd>
-        <dt>Kitchen tickets</dt>
-        <dd>{order.tickets.size}</dd>
-      </dl>
-      <div className="demoButtons">
-        <button onClick={() => submit("sample-pickup")}>
-          {attempts ? "Retry order" : "Test order"}
-        </button>
-        <button
-          aria-label="Reset checkout"
-          onClick={() => update({ requests: 0, tickets: new Set() })}
-        >
-          <RotateCcw />
-        </button>
-      </div>
-      <small aria-live="polite">
-        {attempts > 1
-          ? attempts + " attempts, still one ticket."
-          : attempts
-            ? "Ticket created. Try again."
-            : "Local example · No real order"}
-      </small>
-    </>
-  );
-}
-function Seating() {
-  const [table, choose] = useState(0);
-  const seats = [2, 4, 2, 4, 6, 4];
-  return (
-    <>
-      <h4>Choose a table</h4>
-      <div className="floorPlan">
-        {seats.map((size, i) => (
-          <button
-            key={i}
-            aria-pressed={table === i}
-            aria-label={`Table ${i + 1}, ${size} seats`}
-            onClick={() => choose(i)}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-      <small aria-live="polite">
-        Sample layout · Table {table + 1}, {seats[table]} seats
-      </small>
-    </>
-  );
-}
 const tints = {
   Violet: "#6844ba",
   Rose: "#b13568",
@@ -181,8 +117,6 @@ function StatusBar() {
 }
 const interactions = {
   drawing: Drawing,
-  checkout: Checkout,
-  seating: Seating,
   "status-bar": StatusBar,
 };
 export function ShowcaseDemo({ p }: { p: Project }) {

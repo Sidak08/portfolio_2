@@ -14,7 +14,7 @@
     "copy": "How do you tell a handwritten O from a zero? I built a neural network to recognize 62 letters and digits from 28 × 28 pixel inputs.",
     "interaction": "drawing"
   },
-  "featured": 1,
+  "featured": 3,
   "role": "Developer",
   "scene": {
     "folder": "emnist",

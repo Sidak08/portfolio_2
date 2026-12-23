@@ -110,3 +110,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Local project previews
+
+- [RsvpSysNext](https://github.com/Sidak08/RsvpSysNext/tree/eeec10957b55e6915e0fb2816cf2b829d6cb097f), copyright 2024 bestseat. The [repository licence](https://github.com/Sidak08/RsvpSysNext/blob/eeec10957b55e6915e0fb2816cf2b829d6cb097f/LICENSE.txt) allows personal non-commercial use and modification and prohibits redistribution. Local builds use the original dashboard components, CSS and eight native SVG assets with adjusted furniture and handle colours, numbered tables, an example room, keyboard selection and responsive controls. Generated files are excluded from Git. Obtain rights holder authorization before public distribution.
+- [Heart of India](https://github.com/Sidak08/heart-of-india/tree/ae257f988cb34748c152ba8fe1664ccf68b3ba7f), Sidak Singh's restaurant project. Local builds use the menu JSON, storefront and kitchen client components, validation, cart logic and styles with compact navigation and local order handling. No logo image, food photography or production integrations are bundled. No general redistribution licence was verified. Confirm publication rights before distributing these components.
+- Both local builds use client code from the owner's projects. No new environmental artwork was added. The preview controls use Lucide icons. Radix UI dialog and radio group primitives used by the storefront are MIT licensed by WorkOS. Preserve upstream notices with any authorized distribution.
