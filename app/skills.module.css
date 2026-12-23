@@ -4,6 +4,10 @@
   --cell: clamp(110px, 10vw, 140px);
 }
 .heading,
+.groups {
+  margin-inline: clamp(16px, 5vw, 96px);
+}
+.heading,
 .controls {
   display: flex;
   align-items: center;
@@ -44,6 +48,7 @@
   display: none;
 }
 .viewport {
+  container-type: inline-size;
   display: grid;
   gap: 32px;
   overflow: hidden;
@@ -54,8 +59,8 @@
   mask-image: linear-gradient(
     90deg,
     transparent,
-    #000 5%,
-    #000 95%,
+    #000 min(5%, 60px),
+    #000 max(95%, 100% - 60px),
     transparent
   );
 }
@@ -108,7 +113,12 @@
   transform: translateY(-3px);
 }
 .track ul {
+  /* Each copy must cover the viewport even at the end of a loop. */
+  min-width: 100cqw;
   padding-top: 6px;
+}
+.track li {
+  flex-grow: 1;
 }
 .groups > div:nth-child(1) {
   --accent: var(--gold);
@@ -162,7 +172,6 @@
     height: 36px;
   }
   .viewport {
-    margin-inline: -6vw;
     gap: 20px;
   }
   .groups ul {

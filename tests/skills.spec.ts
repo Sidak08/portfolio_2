@@ -7,6 +7,32 @@ const position = (page: Page) =>
     .first()
     .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
 
+test("both skill lanes fill the viewport throughout a loop", async ({
+  page,
+}) => {
+  await page.goto("/#skills");
+  await expect(tracks(page)).toHaveCount(2);
+  for (const width of [320, 390, 768, 1440, 1920, 3440]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.getByRole("button", { name: "Previous skills" }).click();
+    const rows = await tracks(page).evaluateAll((tracks) =>
+      tracks.map((track) => {
+        const viewport = track.parentElement!.getBoundingClientRect();
+        const run = track.querySelector("ul")!.getBoundingClientRect();
+        return { left: viewport.left, width: viewport.width, cycle: run.width };
+      }),
+    );
+    for (const row of rows) {
+      expect(row.left).toBe(0);
+      expect(row.width).toBe(width);
+      expect(row.cycle).toBeGreaterThanOrEqual(width);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+});
+
 test("skills are open, keyboard steps loop, and every skill has an icon", async ({
   page,
 }) => {

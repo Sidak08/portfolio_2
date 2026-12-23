@@ -441,8 +441,16 @@ input::placeholder {
   color: #aeb5cf;
 }
 .block {
-  padding: 90px max(var(--pad), (100% - 1120px)/2);
+  --gutter: max(var(--pad), (100% - 1120px)/2);
+  padding: 90px var(--gutter);
   border-top: 1px solid #292c44;
+}
+/* The biography keeps its reading width. Skills use the whole page. */
+#about {
+  padding-inline: 0;
+}
+#about > :is(h2, .columns) {
+  margin-inline: var(--gutter);
 }
 .block h2,
 .detail h1 {
