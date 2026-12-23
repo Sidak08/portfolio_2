@@ -19,7 +19,28 @@ for (const width of [390, 1440]) {
       await page.getByLabel("Next featured project").click();
       const active = page.locator(".bill .slide:not([inert])"),
         frame = active.frameLocator("iframe");
-      const bag = frame.locator("#site-cart-trigger");
+      const bag = frame.locator("#site-cart-trigger .cart-count");
+      const home = frame.locator(".hero-actions");
+      await expect(home).toBeVisible();
+      await expect
+        .poll(() =>
+          frame
+            .locator(".hero-seal img")
+            .evaluate((image: HTMLImageElement) => image.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      if (width === 390) {
+        await frame.getByLabel("Open navigation").click();
+        await frame.getByRole("dialog").getByText("About Us").click();
+      } else {
+        await frame.locator(".desktop-nav").getByText("About Us").click();
+      }
+      await expect(frame.locator("main h1")).toContainText("Brampton");
+      for (const route of ["/privacy", "/ordering-policy", "/"]) {
+        await frame.locator('footer a[href="' + route + '"]').click();
+        await expect(frame.locator("main h1")).toHaveCount(1);
+      }
+      await home.getByText("View Menu").click();
       await frame.getByPlaceholder(/Butter Chicken/).fill("Veg Curry Combo");
       await frame
         .locator(".menu-card")
@@ -34,7 +55,7 @@ for (const width of [390, 1440]) {
       await page.goBack();
       await expect(page.locator(".projectBrowser:modal")).toHaveCount(0);
       await expect(bag).toHaveText("1");
-      await bag.click();
+      await frame.locator("#site-cart-trigger").click();
       await frame.getByText(/View cart & checkout/).click();
       await expect(frame.locator(".cart-drawer")).toHaveCount(0);
       await frame.locator('a[href="/checkout"]').click();
@@ -43,7 +64,7 @@ for (const width of [390, 1440]) {
       );
       await frame.getByRole("button", { name: "Place demo order" }).click();
       await expect(frame.getByText("Your order was received")).toBeVisible();
-      await frame.getByText("Kitchen", { exact: true }).click();
+      await frame.getByRole("button", { name: "Kitchen", exact: true }).click();
       await expect(frame.locator("body")).toContainText("Daal Tadka");
       await frame.locator("select").first().selectOption("preparing");
       await expect(frame.locator("select").first()).toHaveValue("preparing");
@@ -52,7 +73,7 @@ for (const width of [390, 1440]) {
         frame.getByText("Your order is being prepared"),
       ).toBeVisible();
       await active.getByLabel("Reset preview").click();
-      await expect(frame.getByPlaceholder(/Butter Chicken/)).toHaveValue("");
+      await expect(home).toBeVisible();
       await expect(bag).toHaveText("0");
       expect(errors).toEqual([]);
     },

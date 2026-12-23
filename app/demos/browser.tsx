@@ -58,7 +58,11 @@ export function PreviewFrame({
         ref={frame}
         title={names[site]}
         className="previewFrame"
-        sandbox="allow-scripts allow-forms"
+        sandbox={
+          site === "heart-of-india"
+            ? "allow-scripts allow-forms allow-popups"
+            : "allow-scripts allow-forms"
+        }
         referrerPolicy="no-referrer"
         hidden={failed}
       />
@@ -157,7 +161,9 @@ export function ProjectBrowser({
         <div className="previewChrome">
           <Monitor aria-hidden />
           <span>{names[site]}</span>
-          <small>Local demo</small>
+          <small>
+            {site === "heart-of-india" ? "Test orders only" : "Local demo"}
+          </small>
           <button
             title="Reset preview"
             aria-label="Reset preview"

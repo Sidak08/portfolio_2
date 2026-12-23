@@ -15,14 +15,15 @@ test("featured previews work locally and manual selection stops rotation", async
   await expect(heart).toHaveAttribute("aria-pressed", "true");
   await expect(bill.getByRole("article")).toHaveCount(1);
   const frame = active.frameLocator("iframe");
+  await frame.locator(".hero-actions").getByText("Order Online").click();
   await frame.getByPlaceholder(/Butter Chicken/).fill("Garlic Naan");
   await frame.locator(".menu-card").getByText("Add", { exact: true }).click();
-  await expect(frame.locator("#site-cart-trigger")).toHaveText("1");
+  await expect(frame.locator("#site-cart-trigger .cart-count")).toHaveText("1");
   await bill.getByLabel("Show Reservations").click();
   await frame.getByLabel("Edit layout").click();
   await expect(frame.getByText("Round Table", { exact: true })).toBeVisible();
   await heart.click();
-  await expect(frame.locator("#site-cart-trigger")).toHaveText("1");
+  await expect(frame.locator("#site-cart-trigger .cart-count")).toHaveText("1");
   await bill.getByLabel("Show iOS Status Bar").click();
   const tint = active.getByLabel("Use Violet");
   await tint.hover();

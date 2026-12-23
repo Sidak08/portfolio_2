@@ -543,7 +543,7 @@ Version 1.8.1 from https://www.npmjs.com/package/pixelarticons/v/1.8.1 describes
 
 Neon Bistro is a local, fictional example inspired by Sidak Singh's reservation editor. The interactive SVG uses new geometry, no third-party furniture assets. Source references https://github.com/Sidak08/RsvpSysNext and https://github.com/Sidak08/ReservationSys. The window signs reuse the Pixelarticons masks credited above.
 
-Heart of India menu data from Sidak Singh's project https://github.com/Sidak08/heart-of-india/blob/main/heart-of-india-menu.json (file ef9d7fd3113a7f69d1e2c66a42b92a57bc5f7a8a). Local catalogue snapshot for this portfolio demonstration, limited to menu items and category identifiers and names. No photography, logo, customer records or production settings included. The restaurant retains its brand. Recheck terms for any other use.
+Heart of India menu data from Sidak Singh's project https://github.com/Sidak08/heart-of-india/blob/main/heart-of-india-menu.json (file ef9d7fd3113a7f69d1e2c66a42b92a57bc5f7a8a). Local catalogue snapshot for this portfolio demonstration, limited to menu items and category identifiers and names. The full storefront preview also includes the original restaurant logo, public pages and navigation from commit ae257f9. No photography, customer records or production settings included. The restaurant retains its brand. Recheck terms for any other use.
 
 EMNIST ByClass. Gregory Cohen, Saeed Afshar, Jonathan Tapson and André van Schaik, “EMNIST: Extending MNIST to handwritten letters,” 2017. Dataset https://www.nist.gov/itl/products-and-services/emnist-dataset and NIST data terms https://www.nist.gov/open/license. The seven examples in public/models/examples.json are human handwriting from the test split, transposed for display and encoded as grayscale bytes. Modifications and trained weights are the portfolio's work. No NIST endorsement is implied.
 
@@ -596,3 +596,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Heart of India typography uses Cormorant Garamond and Source Sans 3 via Fontsource (SIL OFL 1.1). See /licenses/cormorant-garamond.txt and /licenses/source-sans-3.txt.

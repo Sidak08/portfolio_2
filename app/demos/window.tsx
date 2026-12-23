@@ -182,14 +182,18 @@ function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
       {project.id !== "emnist" && (
         <div className="previewModes">
           <button aria-pressed={original} onClick={() => showOriginal(true)}>
-            Original app
+            {project.id === "heart-of-india" ? "Full website" : "Original app"}
           </button>
           <button aria-pressed={!original} onClick={() => showOriginal(false)}>
             {project.id === "reservations"
               ? "Booking simulator"
               : "Order simulator"}
           </button>
-          <small>Local demo</small>
+          <small>
+            {project.id === "heart-of-india"
+              ? "Test orders only"
+              : "Local demo"}
+          </small>
         </div>
       )}
       <div className={"demoBody" + (original ? " previewMode" : "")} ref={body}>

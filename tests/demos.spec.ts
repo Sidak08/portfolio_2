@@ -282,6 +282,11 @@ test("featured entry, unavailable model recovery and keyboard close", async ({
   await expect(link).toBeFocused();
   await p.goto("/projects/heart-of-india");
   await p.locator(".masthead .launchDemo").click();
+  await app(p)
+    .frameLocator("iframe")
+    .locator(".hero-actions")
+    .getByText("View Menu")
+    .click();
   await expect(
     app(p)
       .frameLocator("iframe")

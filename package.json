@@ -16,7 +16,9 @@
   },
   "keywords": [],
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/jersey-10": "^5.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",

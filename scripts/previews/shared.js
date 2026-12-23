@@ -22,9 +22,7 @@ window.addEventListener("keydown", (event) => {
     notify("escape");
 });
 const mounted = new MutationObserver(() => {
-  if (
-    document.querySelector(".floorCommands option:nth-child(2),.menu-layout")
-  ) {
+  if (document.querySelector(".floorCommands option:nth-child(2),.hero-grid")) {
     mounted.disconnect();
     notify("ready");
   }

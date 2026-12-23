@@ -131,11 +131,13 @@ html:has(.projectBrowser:modal) {
     height: clamp(448px, 61svh, 610px);
   }
   .previewModes {
+    flex-wrap: wrap;
     padding: 5px;
     gap: 4px;
   }
-  .previewModes button {
-    padding-inline: 8px;
+  .demoWindow .previewModes button {
+    font-size: 13px;
+    padding-inline: 7px;
   }
 }
 @media (max-width: 360px) {

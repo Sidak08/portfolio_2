@@ -1,11 +1,18 @@
 import "./shared";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
-import { ShoppingBag } from "lucide-react";
-import { CartProvider, useCart } from "@/components/cart-provider";
+import { Route } from "./navigation";
+import Home from "@/app/page";
+import About from "@/app/about/page";
+import Menu from "@/app/menu/page";
+import Privacy from "@/app/privacy/page";
+import Policy from "@/app/ordering-policy/page";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { MobileCartBar } from "@/components/mobile-cart-bar";
+import { CartProvider } from "@/components/cart-provider";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CartPageClient } from "@/components/cart-page-client";
-import { MenuClient } from "@/components/menu-client";
 import { CheckoutClient } from "@/components/checkout-client";
 import { OrderStatusClient } from "@/components/order-status-client";
 import { OperatorDashboard } from "@/components/operator-dashboard";
@@ -133,54 +140,48 @@ window.fetch = async (path, { body, method } = {}) => {
   return Response.json({ order });
 };
 
+const pages = {
+  "/": Home,
+  "/menu": Menu,
+  "/about": About,
+  "/privacy": Privacy,
+  "/ordering-policy": Policy,
+  "/cart": CartPageClient,
+  "/checkout": CheckoutClient,
+};
+const settings = { ...restaurant, orderingEnabled: true };
+const menu = { categories, items: catalogue };
+
 function Store() {
-  const [route, setRoute] = useState("/menu");
-  const cart = useCart();
+  const [route, setRoute] = useState("/");
   function go(path) {
+    if (path !== "/menu") window.menuQuery = "";
     setRoute(path);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   window.navigate = go;
   const orderId = route.startsWith("/order/") ? route.split("/")[2] : null;
+  const Page = pages[route] ?? Home;
   return (
-    <>
-      <header className="site-header">
-        <div className="tricolour-strip" aria-hidden>
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="container previewHead">
-          <button className="brand-copy" onClick={() => go("/menu")}>
-            <strong>Heart of India</strong>
+    <Route.Provider value={route}>
+      <SiteHeader {...restaurant} />
+      {orders.length > 0 && (
+        <nav className="orderLinks" aria-label="Local orders">
+          <span>Sample orders only</span>
+          <button
+            aria-pressed={!!orderId}
+            onClick={() => go("/order/" + orders[0].id)}
+          >
+            Track
           </button>
-          <button aria-pressed={route === "/menu"} onClick={() => go("/menu")}>
-            Menu
-          </button>
-          {orders.length > 0 && (
-            <button
-              aria-pressed={!!orderId}
-              onClick={() => go("/order/" + orders[0].id)}
-            >
-              Track
-            </button>
-          )}
           <button
             aria-pressed={route === "/operator"}
             onClick={() => go("/operator")}
           >
             Kitchen
           </button>
-          <button
-            id="site-cart-trigger"
-            aria-label={"Cart, " + cart.itemCount + " items"}
-            onClick={() => cart.openCart("site-cart-trigger")}
-          >
-            <ShoppingBag size={17} />
-            {cart.itemCount}
-          </button>
-        </div>
-      </header>
+        </nav>
+      )}
       {route === "/operator" ? (
         <OperatorDashboard
           initialOrders={orders}
@@ -191,15 +192,13 @@ function Store() {
         />
       ) : orderId ? (
         <OrderStatusClient orderId={orderId} />
-      ) : route === "/checkout" ? (
-        <CheckoutClient />
-      ) : route === "/cart" ? (
-        <CartPageClient />
       ) : (
-        <MenuClient categories={categories} menuItems={catalogue} />
+        <Page settings={settings} catalogue={menu} />
       )}
+      <SiteFooter {...restaurant} />
       <CartDrawer />
-    </>
+      <MobileCartBar />
+    </Route.Provider>
   );
 }
 createRoot(document.getElementById("app")).render(

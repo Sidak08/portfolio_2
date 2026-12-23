@@ -75,6 +75,9 @@ export function ProjectActions({
   p: Project;
   embedded?: boolean;
 }) {
+  const restaurant = p.sandbox === "heart-of-india";
+  const launchLabel = restaurant ? "Explore site" : "Try demo";
+  const liveLabel = restaurant ? "Live website" : "Try it live";
   if (!p.sandbox && !p.github && !p.live && !p.npm && !p.demo) return null;
   return (
     <div className="projectActions">
@@ -83,7 +86,7 @@ export function ProjectActions({
           className="launchDemo"
           href={"#demo/" + p.sandbox}
           aria-haspopup="dialog"
-          aria-label={"Try demo for " + p.title}
+          aria-label={launchLabel + " for " + p.title}
           onClick={(e) => {
             if (e.button || e.metaKey || e.shiftKey || e.ctrlKey || e.altKey)
               return;
@@ -93,7 +96,7 @@ export function ProjectActions({
             window.dispatchEvent(new Event("open-demo"));
           }}
         >
-          <Play aria-hidden fill="currentColor" /> Try demo
+          <Play aria-hidden fill="currentColor" /> {launchLabel}
         </a>
       )}
       {p.github && (
@@ -116,9 +119,9 @@ export function ProjectActions({
         </a>
       )}
       {p.live && (
-        <a href={p.live} aria-label={"Try it live · " + p.title}>
+        <a href={p.live} aria-label={liveLabel + " · " + p.title}>
           <ExternalLink aria-hidden />
-          Try it live
+          {liveLabel}
         </a>
       )}
       {p.npm && (

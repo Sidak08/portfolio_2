@@ -1,7 +1,13 @@
 // Compile client components only. Never import the projects' Next configurations,
 // server routes, environment files or working-tree changes.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  existsSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve, join } from "node:path";
 import { build } from "esbuild";
 
@@ -40,13 +46,23 @@ const projects = [
       "lib/date-format.ts",
       "lib/operations.ts",
       "app/globals.css",
+      "app/page.tsx",
+      "app/about/page.tsx",
+      "app/menu/page.tsx",
+      "app/privacy/page.tsx",
+      "app/ordering-policy/page.tsx",
+      "public/heart-of-india-logo.png",
       "heart-of-india-menu.json",
     ],
   },
 ];
 function checkout({ repo, ref, source, files }) {
   const root = join(cache, ref);
-  if (existsSync(join(root, ".ready"))) return root;
+  if (
+    existsSync(join(root, ".ready")) &&
+    files.every((file) => existsSync(join(root, file)))
+  )
+    return root;
   mkdirSync(root, { recursive: true });
   if (!existsSync(join(source, ".git"))) {
     source = join(cache, repo + ".git");
@@ -80,6 +96,10 @@ for (const project of projects) {
     dir = resolve("public/previews", project.name);
   mkdirSync(dir, { recursive: true });
   for (const asset of project.files.filter((p) => p.startsWith("public/"))) {
+    if (asset.endsWith(".png")) {
+      copyFileSync(join(root, asset), join(dir, asset.slice(7)));
+      continue;
+    }
     const color = asset.endsWith("Table.svg") ? "#9cd8ff" : "#57759a";
     const svg = readFileSync(join(root, asset), "utf8")
       .replaceAll("#8B8B8B", color)
@@ -94,10 +114,12 @@ for (const project of projects) {
     drop: ["console"],
     jsx: "automatic",
     target: "es2022",
+    loader: { ".woff2": "dataurl" },
     define: { "process.env.NODE_ENV": '"production"' },
     alias: {
       "table-picker": join(here, "table-picker.jsx"),
       "@": root,
+      "next/image": join(here, "restaurant-image.jsx"),
       "next/link": join(here, "navigation.jsx"),
       "next/navigation": join(here, "navigation.jsx"),
       axios: join(here, "floor.js"),
@@ -260,8 +282,21 @@ for (const project of projects) {
                 )
                 .replace("console.log(res.body);", "");
             } else {
+              // Render the original public pages with synchronous, local props.
+              // Do not bundle their server modules or use live restaurant settings.
+              if (path.endsWith("/page.tsx")) {
+                code = code
+                  .replace(/^import .* from "@\/lib\/server\/.*";$/gm, "")
+                  .replace(
+                    /async function (\w+Page)\(\)/,
+                    "function $1({settings,catalogue})",
+                  )
+                  .replace(/const (?:settings|\[.*?\]) = await [^;]+;/g, "")
+                  .replace("displayHours(settings.weeklyHours)", "[]");
+              }
               // Keep the shipping client state machines, replacing only external IO.
               code = code
+                .replace("Operator sign in", "Kitchen")
                 .replaceAll("window.localStorage", "window.previewStorage")
                 .replaceAll("sessionStorage.", "window.previewStorage.")
                 .replace(
@@ -318,7 +353,7 @@ for (const project of projects) {
     join(dir, "index.html"),
     `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>${project.repo} · Local preview</title><link rel="stylesheet" href="app.css">
 </head><body><div id="app"></div><script src="app.js"></script></body></html>`,
   );

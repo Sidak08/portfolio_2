@@ -1,15 +1,26 @@
-import { cloneElement } from "react";
+import { cloneElement, createContext, useContext } from "react";
+export const Route = createContext("/");
 export function usePathname() {
-  return "/menu";
+  return useContext(Route);
 }
 export function useSearchParams() {
-  return new URLSearchParams();
+  return new URLSearchParams(window.menuQuery);
 }
-const router = { replace() {} };
+const router = {
+  replace(url) {
+    window.menuQuery = url.split("?")[1];
+  },
+};
 export function useRouter() {
   return router;
 }
-export default function Link({ href, children, onClick, ...props }) {
+export default function Link({
+  href,
+  children,
+  onClick,
+  prefetch: _prefetch,
+  ...props
+}) {
   if (href.startsWith("dashboard/") || href === "") {
     const label = {
       "dashboard/home": "Reservations",
