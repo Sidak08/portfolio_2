@@ -178,7 +178,7 @@ export default function SkillsCarousel() {
     <section
       id="skills"
       className={styles.skills}
-      aria-labelledby="skills-heading"
+      aria-label="Technical skills and tools"
       onKeyDown={(event) => {
         if (expanded || !["ArrowLeft", "ArrowRight"].includes(event.key))
           return;
@@ -186,48 +186,45 @@ export default function SkillsCarousel() {
         step.current(event.key === "ArrowRight" ? 1 : -1);
       }}
     >
-      <div className={styles.heading}>
-        <h3 id="skills-heading">Technical skills &amp; tools</h3>
-        <div className={styles.controls}>
-          <button
-            onClick={() => expand(!expanded)}
-            className={styles.toggle}
-            aria-controls="skill-view"
-            aria-expanded={expanded}
-          >
-            {expanded ? <GalleryHorizontal /> : <List />}
-            {expanded ? "Carousel" : "View all"}
-          </button>
-          {!expanded && (
-            <>
-              <button
-                onClick={() => step.current(-1)}
-                aria-label="Previous skills"
-              >
-                <ChevronLeft />
-              </button>
-              <button
-                className={styles.pause}
-                aria-label={
-                  paused ? "Resume skills carousel" : "Pause skills carousel"
-                }
-                onClick={() => pause(!paused)}
-              >
-                {paused ? <Play /> : <Pause />}
-              </button>
-              <button onClick={() => step.current(1)} aria-label="Next skills">
-                <ChevronRight />
-              </button>
-            </>
-          )}
-        </div>
+      <div className={styles.controls}>
+        <button
+          onClick={() => expand(!expanded)}
+          className={styles.toggle}
+          aria-controls="skill-view"
+          aria-expanded={expanded}
+        >
+          {expanded ? <GalleryHorizontal /> : <List />}
+          {expanded ? "Carousel" : "View all"}
+        </button>
+        {!expanded && (
+          <>
+            <button
+              onClick={() => step.current(-1)}
+              aria-label="Previous skills"
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              className={styles.pause}
+              aria-label={
+                paused ? "Resume skills carousel" : "Pause skills carousel"
+              }
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+            <button onClick={() => step.current(1)} aria-label="Next skills">
+              <ChevronRight />
+            </button>
+          </>
+        )}
       </div>
       <div id="skill-view">
         {expanded ? (
           <div className={styles.groups}>
             {Object.entries(skills).map(([category, names]) => (
               <div key={category}>
-                <h4>{category}</h4>
+                <h3>{category}</h3>
                 <ul>
                   {names.map((name) => (
                     <SkillItem name={name} key={name} />

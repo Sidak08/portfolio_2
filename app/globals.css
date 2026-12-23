@@ -487,9 +487,6 @@ input::placeholder {
 .caseStudy {
   background: #180e20;
 }
-#experience .row {
-  border-color: color-mix(in srgb, var(--accent) 23%, transparent);
-}
 
 .block a:hover {
   text-decoration: underline;
@@ -1015,17 +1012,6 @@ dialog {
   text-align: center;
   margin-bottom: clamp(24px, 3vw, 40px);
 }
-#experience .row {
-  padding-inline: clamp(12px, 2vw, 30px);
-  grid-template-columns: minmax(0, 21%) 1fr 24px;
-  column-gap: clamp(20px, 3vw, 48px);
-}
-#experience .row > small {
-  padding-top: 5px;
-  font:
-    500 15px/1.6 "Geist Variable",
-    sans-serif;
-}
 .row strong {
   color: var(--accent);
   font-size: 17px;
@@ -1074,18 +1060,6 @@ dialog {
   max-width: 65ch;
 }
 @media (max-width: 900px) {
-  #experience .row {
-    grid-template-columns: 1fr;
-    padding-inline: 0;
-    gap: 10px;
-  }
-  #experience .row > small br {
-    display: none;
-  }
-  #experience .row > small {
-    display: flex;
-    gap: 14px;
-  }
   .archiveBar {
     justify-content: center;
   }
@@ -1098,37 +1072,10 @@ dialog {
 .row > small span {
   color: inherit;
 }
-#experience .row > small span:last-child {
-  color: #c1c7df;
-}
-#experience .row > small {
-  flex-wrap: wrap;
-  row-gap: 0;
-}
 @media (max-width: 900px) {
-  #experience .row > small {
-    justify-content: space-between;
-  }
   #projects,
   #experience {
     padding-top: 40px;
-  }
-}
-@media (min-width: 701px) and (max-width: 900px) {
-  #experience .row {
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 24px;
-  }
-  #experience .row > small {
-    display: block;
-  }
-  #experience .row > small br {
-    display: block;
-  }
-}
-@media (max-width: 700px) {
-  #experience .row > small span {
-    font-size: 14px;
   }
 }
 html:has(#terminal-intro[open]) {

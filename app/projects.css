@@ -25,9 +25,6 @@
     border-color 0.25s,
     background-color 0.32s;
 }
-#experience .panel.row + .panel.row {
-  margin-top: 20px;
-}
 .stack,
 .projectActions {
   display: flex;
@@ -61,58 +58,95 @@
 .stack li:hover :is(img, svg) {
   transform: translateY(-2px) scale(1.14);
 }
+/* The date and role share a marker. Each role connects to the next
+   regardless of how many lines the description or stack takes up. */
+#experience {
+  --dates: clamp(146px, 17vw, 195px);
+  --lane: clamp(26px, 3vw, 44px);
+  --rail: calc(var(--dates) + var(--lane));
+  --marker: 35px;
+  --job-gap: 24px;
+}
 #experience .panel {
-  border: 1px solid #9ed9ff25;
-  padding: clamp(20px, 3vw, 36px);
-  background: #101e3366;
-  overflow: hidden;
+  grid-template-columns: var(--dates) minmax(0, 1fr);
+  column-gap: calc(2 * var(--lane));
+  padding: 18px 0;
+  border: 0;
 }
-#experience .panel:before {
+#experience .panel + .panel {
+  margin-top: var(--job-gap);
+}
+#experience .panel > small {
+  padding-top: 5px;
+  text-align: right;
+  font:
+    550 15px/1.6 "Geist Variable",
+    sans-serif;
+}
+#experience .panel > small span:last-child {
+  color: #c1c7df;
+  font-weight: 400;
+}
+#experience .panel::before,
+#experience .panel::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    440px circle at calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%),
-    #589dff25,
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.38s;
+  pointer-events: none;
+  left: var(--rail);
+  top: var(--marker);
 }
-#experience .panel:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 14%;
-  height: 72%;
-  width: 3px;
-  background: var(--accent);
-  box-shadow: 0 0 20px var(--accent);
-  transform: scaleY(0);
-  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.35, 1);
+#experience .panel:not(:last-child)::before {
+  width: 2px;
+  margin-left: -1px;
+  height: calc(100% + var(--job-gap));
+  background: #375777;
+}
+#experience .panel::after {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--sky);
+  background: #325a80;
+  box-shadow: inset 0 0 0 2px var(--work-night);
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s ease-out;
 }
 #experience .panel h3 {
-  transition:
-    color 0.25s,
-    transform 0.32s;
+  transition: color 0.2s;
 }
-#experience .panel:is([data-pointed], [data-centered]) {
-  background-color: #12233b;
-  border-color: #74cfff80;
-}
-#experience .panel:is([data-pointed], [data-centered]):before {
-  opacity: 1;
-}
-#experience .panel:is([data-pointed], [data-centered]):after {
-  transform: scaleY(1);
+#experience .panel:is([data-pointed], [data-centered])::after {
+  background: #d4efff;
+  transform: translate(-50%, -50%) rotate(45deg) scale(1.18);
+  box-shadow:
+    inset 0 0 0 2px #15619d,
+    0 0 14px #74cfff99;
 }
 #experience .panel:is([data-pointed], [data-centered]) h3 {
   color: #b5e4ff;
 }
-@media (min-width: 901px) {
-  #experience .row {
-    grid-template-columns: minmax(160px, 21%) 1fr;
+@media (max-width: 700px) {
+  #experience {
+    --rail: 9px;
+    --marker: 25px;
+    --job-gap: 20px;
+  }
+  #experience .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0 14px 32px;
+  }
+  #experience .panel > small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  #experience .panel > small br {
+    display: none;
   }
 }
 /* The skyline is already separated by the artist into depth planes. */

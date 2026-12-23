@@ -55,7 +55,10 @@ test("skills are open, keyboard steps loop, and every skill has an icon", async 
   await button.press("ArrowLeft");
   expect(await position(page)).not.toBe(x);
   await page.getByRole("button", { name: "View all" }).click();
-  const list = page.locator("#skills");
+  const list = page.getByRole("region", { name: "Technical skills and tools" });
+  await expect(
+    list.getByRole("heading", { name: /technical skills/i }),
+  ).toHaveCount(0);
   await expect(list.locator("li")).toHaveCount(
     Object.values(skills).flat().length,
   );
@@ -169,7 +172,7 @@ test("section colors distinguish destinations and match the active menu", async 
       id === "home"
         ? ".primary"
         : id === "skills"
-          ? "#skills-heading"
+          ? '#skills [aria-controls="skill-view"]'
           : "#" + id + " h2",
     );
     const color = await title.evaluate((el) =>
