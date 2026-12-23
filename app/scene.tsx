@@ -1,6 +1,13 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
 import { CloudRain, CloudMoon, CloudDrizzle } from "lucide-react";
+// Far buildings hold their position longer on scroll. Nearby storefronts
+// respond more to the pointer, leaving the interface on a stationary plane.
+const depth = [
+  { x: 5, y: 2, scroll: 0.62 },
+  { x: 18, y: 8, scroll: 0.34 },
+  { x: 38, y: 16, scroll: 0.04 },
+];
 const weather = ["Drizzle", "Downpour", "Clear"];
 const icons = [CloudDrizzle, CloudRain, CloudMoon];
 export default function Scene() {
@@ -20,6 +27,7 @@ export default function Scene() {
       a = 0,
       b = 0,
       id = 0,
+      previous = 0,
       last = 0;
     const rain = Array.from({ length: 460 }, () => [
       Math.random(),
@@ -32,6 +40,9 @@ export default function Scene() {
         y = (e.clientY / innerHeight) * 2 - 1;
       }
     }
+    function center() {
+      x = y = 0;
+    }
     function draw(t: number) {
       id = 0;
       if (document.hidden) return;
@@ -39,21 +50,23 @@ export default function Scene() {
         // The first transform can be applied before the throttled rain frame.
         layers.forEach((l) => (l.style.transform = ""));
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        last = 0;
+        previous = last = 0;
+        a = b = 0;
         return;
       }
       id = requestAnimationFrame(draw);
-      a += (x - a) * 0.055;
-      b += (y - b) * 0.055;
-      layers.forEach(
-        (l, i) =>
-          (l.style.transform =
-            "translate3d(" +
-            -a * [4, 9, 15][i] +
-            "px," +
-            (scrollY * [0.38, 0.23, 0.05][i] - b * (i + 1) * 3) +
-            "px,0)"),
-      );
+      const dt = previous ? Math.min(t - previous, 50) : 16;
+      previous = t;
+      const ease = 1 - Math.exp(-dt / 165);
+      a += (x - a) * ease;
+      b += (y - b) * ease;
+      const scroll = Math.max(0, window.scrollY);
+      layers.forEach((layer, i) => {
+        const plane = depth[i];
+        const tx = -a * plane.x;
+        const ty = scroll * plane.scroll - b * plane.y;
+        layer.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+      });
       if (t - last < 32) return;
       last = t;
       const w = el.clientWidth,
@@ -113,6 +126,7 @@ export default function Scene() {
     tick();
     const timer = setInterval(tick, 10000);
     window.addEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", center);
 
     return () => {
       observer.disconnect();
@@ -121,6 +135,7 @@ export default function Scene() {
       clearInterval(timer);
       cancelAnimationFrame(id);
       window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", center);
     };
   }, [mode]);
   return (

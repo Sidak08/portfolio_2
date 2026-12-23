@@ -117,9 +117,9 @@
   mask-image: linear-gradient(transparent, black 18%, black 70%, transparent);
 }
 .slide .vista img {
-  width: 106%;
+  width: max(106%, 100% + 68px);
   height: 112%;
-  inset: -6% -3% auto auto;
+  inset: -6% min(-3%, -34px) auto auto;
   object-position: center 46%;
 }
 .slide .vista:after {

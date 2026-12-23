@@ -55,3 +55,39 @@ test("scenery spans section boundaries without intercepting navigation", async (
   await page.locator("#contact .links a[href='#home']").click();
   await expect(page.locator("#home h1")).toBeInViewport();
 });
+
+test("street depth follows pointer and scroll without moving the interface", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#home");
+  await page.evaluate(() => document.fonts.ready);
+  const text = page.locator("#home h1");
+  const initial = await text.boundingBox();
+  const layers = page.locator(".scene i");
+  const depth = () =>
+    layers.evaluateAll((els) =>
+      els.map((el) => {
+        const m = new DOMMatrix(getComputedStyle(el).transform);
+        return { x: m.m41, y: m.m42 };
+      }),
+    );
+  await page.mouse.move(1439, 899);
+  await expect
+    .poll(async () => {
+      const [far, , near] = await depth();
+      return far.x - near.x;
+    })
+    .toBeGreaterThan(30);
+  expect(await text.boundingBox()).toEqual(initial);
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  await expect
+    .poll(async () => {
+      const [far, , near] = await depth();
+      return far.y - near.y;
+    })
+    .toBeGreaterThan(155);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(layers.last()).toHaveCSS("transform", "none");
+});

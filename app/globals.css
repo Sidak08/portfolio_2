@@ -178,20 +178,24 @@ header > .mobile {
   background: #10152d;
 }
 .scene i {
-  inset: auto auto -2% -3%;
-  width: 106%;
-  height: 104%;
-  background: url(/art/far-buildings.png) repeat-x center bottom / auto
+  /* Overscan covers the largest pointer offset on either axis. */
+  inset: min(-2%, -18px) -40px;
+  width: auto;
+  height: auto;
+  /* Extend the artwork's top sky pixel above the skyline on tall screens. */
+  background: #052c46 url(/art/far-buildings.png) repeat-x center bottom / auto
     calc(var(--unit) * 100);
   image-rendering: pixelated;
   filter: hue-rotate(24deg);
 }
 .scene i:nth-child(2) {
+  background-color: transparent;
   background-image: url(/art/back-buildings.png);
   background-position: 75% bottom;
   filter: hue-rotate(-28deg);
 }
 .scene i:nth-child(3) {
+  background-color: transparent;
   background-image: url(/art/foreground.png);
   background-position: calc(50% - var(--unit) * 1) bottom;
   filter: hue-rotate(-29deg) saturate(0.87);

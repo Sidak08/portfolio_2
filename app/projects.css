@@ -136,9 +136,9 @@
   overflow: hidden;
 }
 .vista img {
-  inset: -7% -4% auto auto;
-  width: 78%;
-  height: 114%;
+  inset: -22px -34px auto auto;
+  width: calc(76% + 68px);
+  height: calc(100% + 44px);
   object-fit: cover;
   image-rendering: pixelated;
   transition: transform 0.46s cubic-bezier(0.18, 0.7, 0.3, 1);
@@ -147,10 +147,10 @@
   --speed: 4px;
 }
 .vista img:nth-child(2) {
-  --speed: 10px;
+  --speed: 15px;
 }
 .vista img:nth-child(3) {
-  --speed: 19px;
+  --speed: 32px;
 }
 .vista:after {
   content: "";
@@ -172,7 +172,7 @@
   height: 100%;
   display: grid;
   place-items: center;
-  --speed: -13px;
+  --speed: -18px;
   z-index: 1;
   transition: transform 0.38s ease-out;
   filter: drop-shadow(0 4px 0 #0e092d88) drop-shadow(0 0 14px var(--light));
@@ -216,8 +216,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   body:not(.paused) :is(.slide, .project)[data-centered]:not([inert]) {
-    --x: 0.7;
-    --y: -0.55;
+    --x: 0.82;
+    --y: -0.65;
   }
   body:not(.paused) .project[data-centered]:not([inert]) h3 a {
     color: var(--light);
@@ -234,7 +234,7 @@
   body:not(.paused) :is(.slide, .project) :is(.vista img, .sign) {
     transform: translate3d(
       calc(var(--x) * var(--speed)),
-      calc(var(--y) * var(--speed) * 0.7),
+      calc(var(--y) * var(--speed) * 0.6),
       0
     );
   }
@@ -432,10 +432,7 @@ nav a[href="/#resume"] {
     height: 140px;
   }
   .vista img {
-    width: 116%;
-    height: 124%;
-    right: -8%;
-    top: -10%;
+    width: calc(100% + 68px);
     object-position: 50% 44%;
   }
   .vista:after {
@@ -599,8 +596,8 @@ nav a[href="/#resume"] {
     flex: 0 0 auto;
   }
   .archiveGrid .project:not(.landscape, .full) .vista img {
-    inset: -6% -8% auto auto;
-    width: 116%;
+    width: max(116%, 100% + 68px);
+    right: min(-8%, -34px);
     height: 96%;
     object-position: 50% 30%;
   }

@@ -101,6 +101,8 @@ test("large archive with sparse entries", () => {
 });
 test("motion preference and discovery", async ({ page: p }) => {
   await p.goto("/");
+  // Wait for the motion preference and keyboard handlers to hydrate.
+  await expect(p.locator("body")).toHaveClass("paused");
   await p.keyboard.press("Control+k");
   await p.getByRole("button", { name: "Toggle animations" }).click();
   await p
