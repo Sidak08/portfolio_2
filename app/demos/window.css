@@ -46,29 +46,29 @@ dialog.demoWindow {
   border: 0;
   border-radius: 0;
 }
-.demoWindow span {
+.demoSurface span {
   color: inherit;
 }
-.demoWindow :is(h2, h3, h4, p) {
+.demoSurface :is(h2, h3, h4, p) {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.demoWindow h3 {
+.demoSurface h3 {
   font: 38px/0.98 var(--pixel);
   color: var(--accent);
 }
-.demoWindow h4 {
+.demoSurface h4 {
   font-size: 18px;
   letter-spacing: -0.02em;
 }
-.demoWindow small,
-.demoWindow .hint {
+.demoSurface small,
+.demoSurface .hint {
   font: 13px/1.45 var(--mono);
   color: var(--muted);
 }
-.demoWindow button,
-.demoWindow select,
-.demoWindow input:not([type="range"]) {
+.demoSurface button,
+.demoSurface select,
+.demoSurface input:not([type="range"]) {
   width: auto;
   min-width: 0;
   padding: 8px 12px;
@@ -82,21 +82,21 @@ dialog.demoWindow {
   cursor: pointer;
   scroll-margin: 12px;
 }
-.demoWindow input:not([type="range"]) {
+.demoSurface input:not([type="range"]) {
   cursor: text;
   background: #090b18;
   width: 100%;
 }
-.demoWindow select {
+.demoSurface select {
   max-width: 100%;
 }
-.demoWindow input[type="range"] {
+.demoSurface input[type="range"] {
   cursor: pointer;
   width: 100%;
   margin: 0;
   min-height: 28px;
 }
-.demoWindow button {
+.demoSurface button {
   font-weight: 550;
   transition:
     background-color 0.18s,
@@ -104,42 +104,42 @@ dialog.demoWindow {
     border-color 0.18s,
     transform 0.18s;
 }
-.demoWindow button svg {
+.demoSurface button svg {
   flex: none;
   width: 17px;
   height: 17px;
 }
-.demoWindow button:disabled {
+.demoSurface button:disabled {
   opacity: 0.46;
   cursor: not-allowed;
 }
-.demoWindow button:enabled:hover,
-.demoWindow button[aria-pressed="true"] {
+.demoSurface button:enabled:hover,
+.demoSurface button[aria-pressed="true"] {
   border-color: var(--edge);
   background-color: var(--wash);
   color: var(--accent);
 }
-.demoWindow button:active:enabled {
+.demoSurface button:active:enabled {
   transform: translateY(1px);
 }
-.demoWindow button.primaryDemo {
+.demoSurface button.primaryDemo {
   color: #101121;
   background: var(--accent);
   border-color: transparent;
   font-weight: 680;
 }
-.demoWindow button.primaryDemo:enabled:hover {
+.demoSurface button.primaryDemo:enabled:hover {
   background: white;
   color: #101121;
 }
-.demoWindow .danger {
+.demoSurface .danger {
   color: #ff9eac;
 }
-.demoWindow :focus-visible {
+.demoSurface :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.demoWindow ::selection {
+.demoSurface ::selection {
   background: var(--accent);
   color: #101121;
 }
@@ -166,7 +166,7 @@ dialog.demoWindow {
   margin-right: 6px;
   flex: none;
 }
-.demoWindow .demoBar button {
+.demoSurface .demoBar button {
   border-color: transparent;
   background: transparent;
   width: 40px;
@@ -215,41 +215,41 @@ dialog.demoWindow {
   border-color: transparent;
   color: var(--muted);
 }
-.demoWindow details {
+.demoSurface details {
   border-top: 1px solid var(--line);
   margin-top: 22px;
   padding: 14px 0 0;
 }
-.demoWindow summary {
+.demoSurface summary {
   cursor: pointer;
   color: var(--accent);
   font-weight: 600;
   min-height: 36px;
 }
-.demoWindow details p {
+.demoSurface details p {
   max-width: 76ch;
   color: #d0d2e2;
   margin: 6px 0 14px;
 }
-.demoWindow label {
+.demoSurface label {
   display: grid;
   gap: 5px;
   min-width: 0;
   color: var(--muted);
   font-size: 14px;
 }
-.demoWindow label :is(select, input:not([type="range"])) {
+.demoSurface label :is(select, input:not([type="range"])) {
   color: white;
   width: 100%;
 }
-.demoWindow [role="alert"] {
+.demoSurface [role="alert"] {
   color: #ffacb8;
 }
 @media (max-width: 800px) {
   .demoApp {
     padding: 18px;
   }
-  .demoWindow .demoTop {
+  .demoSurface .demoTop {
     margin-bottom: 16px;
   }
 }
@@ -270,29 +270,29 @@ dialog.demoWindow {
   .demoBar h2 {
     font-size: 15px;
   }
-  .demoWindow button,
-  .demoWindow select,
-  .demoWindow input:not([type="range"]) {
+  .demoSurface button,
+  .demoSurface select,
+  .demoSurface input:not([type="range"]) {
     min-height: 44px;
   }
-  .demoWindow input:not([type="range"]),
-  .demoWindow select {
+  .demoSurface input:not([type="range"]),
+  .demoSurface select {
     font-size: 16px;
   }
-  .demoWindow .demoBar button {
+  .demoSurface .demoBar button {
     width: 44px;
   }
-  .demoWindow .demoTabs {
+  .demoSurface .demoTabs {
     gap: 2px;
   }
-  .demoWindow .demoTabs button {
+  .demoSurface .demoTabs button {
     padding-inline: 9px;
     font-size: 14px;
   }
   .demoApp {
     padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
   }
-  .demoWindow h3 {
+  .demoSurface h3 {
     font-size: 34px;
   }
 }

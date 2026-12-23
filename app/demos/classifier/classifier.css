@@ -1,4 +1,20 @@
-.demoWindow[data-demo="emnist"] {
+.demoBody:has(.classifier) {
+  container: reader / inline-size;
+}
+.inlineClassifier {
+  --bg: #0e1020;
+  --muted: #b4b9d2;
+  --edge: #5c507c;
+  --wash: #27233b;
+  min-height: 0;
+  background: var(--bg);
+  font:
+    15px/1.45 "Geist Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--accent);
+}
+.demoSurface[data-demo="emnist"] {
   --accent: #c2a7ff;
   --line: #393351;
   --surface: #211d36;
@@ -113,7 +129,7 @@
 .examples {
   margin-top: 20px;
 }
-.demoWindow .examples button {
+.demoSurface .examples button {
   font: 18px var(--mono);
   min-width: 42px;
 }
@@ -138,14 +154,14 @@
   overflow: auto;
   padding: 4px;
 }
-.demoWindow .mapStrip button {
+.demoSurface .mapStrip button {
   padding: 3px;
   font-size: 12px;
 }
 .mapStrip canvas {
   width: 36px;
 }
-@media (max-width: 800px) {
+@container reader (max-width: 800px) {
   .reader {
     gap: 4%;
   }
@@ -165,7 +181,7 @@
     display: none;
   }
 }
-@media (max-width: 640px) {
+@container reader (max-width: 540px) {
   .reader,
   .layers {
     grid-template-columns: 1fr;
@@ -215,11 +231,119 @@
 .classifier .drawHint {
   margin-bottom: 8px;
 }
-@media (max-width: 640px) {
+@container reader (max-width: 540px) {
   .classifier .drawHint {
     font-size: 12px;
   }
   .reader > div:first-child {
     max-width: min(100%, 34dvh);
+  }
+}
+
+.projectBrowser:not(:modal) .classifier {
+  padding: 16px 20px;
+}
+.projectBrowser:not(:modal) .reader {
+  grid-template-columns: min(42%, clamp(224px, 30svh, 320px)) minmax(0, 1fr);
+  gap: 5%;
+  justify-content: center;
+}
+.inlineClassifier .demoTop {
+  margin-bottom: 12px;
+}
+.inlineClassifier .prediction {
+  min-height: 86px;
+}
+.inlineClassifier .prediction b {
+  font-size: 94px;
+}
+.inlineClassifier .probabilities {
+  margin: 10px 0;
+}
+.inlineClassifier .probabilities > div {
+  min-height: 30px;
+}
+.inlineClassifier .penTools button {
+  padding-inline: 8px;
+}
+.inlineClassifier .penTools button svg {
+  display: none;
+}
+.inlineClassifier .examples {
+  margin-top: 14px;
+}
+@container reader (max-width: 540px) {
+  .projectBrowser:not(:modal) .reader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .projectBrowser:not(:modal) .classifier {
+    padding: 12px;
+  }
+  .inlineClassifier .demoTop {
+    justify-content: center;
+  }
+  .inlineClassifier .demoTop h3 {
+    display: none;
+  }
+  .inlineClassifier .demoTabs button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .projectBrowser:not(:modal) .inkpad {
+    width: min(100%, 24svh, 220px);
+    margin: auto;
+  }
+  .inlineClassifier .drawHint {
+    text-align: center;
+  }
+  .inlineClassifier .prediction {
+    min-height: 66px;
+    justify-content: center;
+  }
+  .inlineClassifier .prediction b {
+    font-size: 74px;
+  }
+  .inlineClassifier .prediction strong {
+    font-size: 25px;
+  }
+  .inlineClassifier .prediction small {
+    font-size: 11px;
+  }
+  .inlineClassifier .processed {
+    margin-left: 0;
+  }
+  .inlineClassifier .processed canvas {
+    width: 48px;
+  }
+}
+
+.projectBrowser:not(:modal) .inlineClassifier {
+  overscroll-behavior: auto;
+}
+.inlineClassifier details {
+  margin-top: 14px;
+  padding-top: 10px;
+}
+@container reader (min-width: 541px) and (max-width: 670px) {
+  .inlineClassifier .demoTop h3 {
+    font-size: 30px;
+  }
+  .inlineClassifier .prediction strong {
+    font-size: 25px;
+  }
+  .inlineClassifier .prediction small,
+  .inlineClassifier .drawHint {
+    font-size: 11px;
+  }
+  .inlineClassifier .penTools label {
+    display: grid;
+    gap: 0;
+  }
+  .inlineClassifier .penTools button {
+    padding-inline: 6px;
+  }
+  .inlineClassifier .prediction b {
+    font-size: 74px;
   }
 }

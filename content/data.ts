@@ -14,7 +14,7 @@ const schema = z.strictObject({
     .strictObject({
       label: str,
       copy: str,
-      interaction: z.enum(["drawing", "status-bar"]).optional(),
+      interaction: z.literal("status-bar").optional(),
     })
     .optional(),
   tags: list.optional(),

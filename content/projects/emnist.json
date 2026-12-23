@@ -11,8 +11,7 @@
   "sandbox": "emnist",
   "showcase": {
     "label": "EMNIST",
-    "copy": "How do you tell a handwritten O from a zero? I built a neural network to recognize 62 letters and digits from 28 × 28 pixel inputs.",
-    "interaction": "drawing"
+    "copy": "How do you tell a handwritten O from a zero? I built a neural network to recognize 62 letters and digits from 28 × 28 pixel inputs."
   },
   "featured": 3,
   "role": "Developer",

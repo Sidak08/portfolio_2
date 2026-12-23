@@ -47,12 +47,14 @@ test("featured previews work locally and manual selection stops rotation", async
     "rgb(255, 255, 255)",
   );
   await bill.getByLabel("Show EMNIST").click();
-  const canvas = active.locator("canvas");
+  const prediction = active.locator(".prediction b");
+  await expect(prediction).toHaveText("7", { timeout: 15000 });
+  const canvas = active.locator(".inkpad canvas");
   const hasInk = () =>
     canvas.evaluate((el: HTMLCanvasElement) =>
       el
         .getContext("2d")!
-        .getImageData(0, 0, 28, 28)
+        .getImageData(0, 0, el.width, el.height)
         .data.some((x) => x !== 0),
     );
   await active.getByText("Clear").click();
@@ -62,7 +64,18 @@ test("featured previews work locally and manual selection stops rotation", async
   await canvas.hover({ position: { x: 150, y: 135 } });
   await page.mouse.up();
   expect(await hasInk()).toBe(true);
-  await active.getByLabel("Show sample O", { exact: true }).click();
+  await expect(prediction).toBeVisible();
+  await active.getByText("All characters", { exact: true }).click();
+  await active.getByLabel("Load sample A", { exact: true }).click();
+  await expect(prediction).toHaveText("A");
+  await active.getByLabel("Expand preview").click();
+  await expect(active.locator(".projectBrowser:modal")).toBeVisible();
+  await expect(prediction).toHaveText("A");
+  await page.keyboard.press("Escape");
+  await expect(active.locator(".projectBrowser:modal")).toHaveCount(0);
+  await expect(prediction).toHaveText("A");
+  await active.getByLabel("Reset preview").click();
+  await expect(prediction).toHaveText("7");
   expect(await hasInk()).toBe(true);
   await page.mouse.move(0, 0);
   await expect(bill.getByLabel("Play featured projects")).toBeVisible();

@@ -1,10 +1,21 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Maximize2, Minimize2, RotateCw, Monitor } from "lucide-react";
+import { LoadBoundary } from "./load-boundary";
 import "./browser.css";
+
+const Classifier = lazy(() => import("./classifier"));
 
 type Site = "reservations" | "heart-of-india";
 const names = {
+  emnist: "EMNIST / Classifier",
   reservations: "RSVP / Floor plan",
   "heart-of-india": "Heart of India",
 };
@@ -88,7 +99,7 @@ export function ProjectBrowser({
   active,
   interact,
 }: {
-  site: Site;
+  site: keyof typeof names;
   active: boolean;
   interact: () => void;
 }) {
@@ -113,6 +124,7 @@ export function ProjectBrowser({
   }, [active]);
   // Keep the frame mounted while changing top layers so the cart and layout survive.
   useEffect(() => {
+    let focusFrame = 0;
     function restore() {
       const node = shell.current!;
       const big = active && history.state?.inlinePreview === site;
@@ -121,10 +133,17 @@ export function ProjectBrowser({
       if (big) node.showModal();
       else node.open = true;
       setExpanded(big);
-      toggle.current?.focus({ preventScroll: true });
+      // Restore focus after the browser finishes reapplying the fragment.
+      cancelAnimationFrame(focusFrame);
+      focusFrame = requestAnimationFrame(() =>
+        toggle.current?.focus({ preventScroll: true }),
+      );
     }
     window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      window.removeEventListener("popstate", restore);
+    };
   }, [active, site]);
   function resize(big: boolean) {
     const node = shell.current!;
@@ -183,14 +202,33 @@ export function ProjectBrowser({
             {expanded ? <Minimize2 /> : <Maximize2 />}
           </button>
         </div>
-        {near && (
-          <PreviewFrame
-            site={site}
-            interact={interact}
-            escape={() => resize(false)}
-            key={run}
-          />
-        )}
+        {near &&
+          (site === "emnist" ? (
+            <div
+              key={run}
+              className="demoSurface demoBody inlineClassifier"
+              data-demo="emnist"
+            >
+              <LoadBoundary>
+                <Suspense
+                  fallback={
+                    <p className="demoLoading" role="status">
+                      Loading classifier…
+                    </p>
+                  }
+                >
+                  <Classifier />
+                </Suspense>
+              </LoadBoundary>
+            </div>
+          ) : (
+            <PreviewFrame
+              site={site}
+              interact={interact}
+              escape={() => resize(false)}
+              key={run}
+            />
+          ))}
       </dialog>
     </div>
   );

@@ -204,7 +204,8 @@ export default function Billboard({ items }: { items: Project[] }) {
         }}
         onPointerLeave={() => hover(false)}
         onPointerDown={(e) => {
-          if ((e.target as Element).closest(".showcaseDemo")) play(false);
+          if ((e.target as Element).closest(".showcaseDemo,.projectBrowser"))
+            play(false);
         }}
         onFocus={(e) => {
           hold(true);
@@ -218,10 +219,7 @@ export default function Billboard({ items }: { items: Project[] }) {
             key={p.slug}
             scene={p.scene}
             inert={i !== index}
-            className={
-              "slide" +
-              (p.sandbox && p.sandbox !== "emnist" ? " windowSlide" : "")
-            }
+            className={"slide" + (p.sandbox ? " windowSlide" : "")}
           >
             <i data-midpoint aria-hidden />
             <div className="featureStory">
@@ -232,12 +230,9 @@ export default function Billboard({ items }: { items: Project[] }) {
               </h3>
               <p>{p.showcase?.copy ?? p.summary}</p>
               <Stack items={p.technologies} />
-              <ProjectActions
-                p={p}
-                embedded={!!p.sandbox && p.sandbox !== "emnist"}
-              />
+              <ProjectActions p={p} embedded={!!p.sandbox} />
             </div>
-            {p.sandbox && p.sandbox !== "emnist" ? (
+            {p.sandbox ? (
               <ProjectBrowser
                 site={p.sandbox}
                 active={index === i}

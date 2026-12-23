@@ -1,17 +1,16 @@
 "use client";
 import {
-  Component,
   lazy,
   Suspense,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
 } from "react";
 import { Maximize, Minimize, RotateCcw, X } from "lucide-react";
 import type { Project } from "../../content/data";
 import { PreviewFrame } from "./browser";
+import { LoadBoundary } from "./load-boundary";
 import "./window.css";
 
 const apps = {
@@ -20,25 +19,6 @@ const apps = {
   "heart-of-india": lazy(() => import("./restaurant")),
 };
 type Entry = { id: keyof typeof apps; title: string; scene: Project["scene"] };
-class LoadBoundary extends Component<{ children: ReactNode }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? (
-      <p role="alert">
-        This demo couldn’t load. Check your connection and{" "}
-        <a href={location.href} onClick={() => location.reload()}>
-          reload the page
-        </a>
-        .
-      </p>
-    ) : (
-      this.props.children
-    );
-  }
-}
 export default function DemoHost({ projects }: { projects: Entry[] }) {
   const [current, set] = useState<Entry>();
   useEffect(() => {
@@ -118,7 +98,7 @@ function DemoWindow({ project, close }: { project: Entry; close: () => void }) {
   }, []);
   return (
     <dialog
-      className={"demoWindow" + (big ? " expanded" : "")}
+      className={"demoWindow demoSurface" + (big ? " expanded" : "")}
       ref={dialog}
       aria-labelledby="demoTitle"
       data-demo={project.id}

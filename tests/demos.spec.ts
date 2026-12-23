@@ -269,13 +269,14 @@ test("featured entry, unavailable model recovery and keyboard close", async ({
   await p.route("**/models/emnist.onnx", (r) => r.abort(), { times: 1 });
   await p.goto("/#projects");
   await p.getByLabel("Show EMNIST").click();
-  const link = p.locator(".bill .slide:not([inert]) .launchDemo");
-  await link.click();
-  await expect(app(p).getByText("Couldn’t run the model.")).toBeVisible();
-  await button(p, "Retry").click();
-  await expect(app(p).locator(".prediction b")).toHaveText("7", {
+  const preview = p.locator(".bill .slide:not([inert]) .projectBrowser");
+  await expect(preview.getByText("Couldn’t run the model.")).toBeVisible();
+  await preview.getByRole("button", { name: "Retry" }).click();
+  await expect(preview.locator(".prediction b")).toHaveText("7", {
     timeout: 15000,
   });
+  const link = preview.getByLabel("Expand preview");
+  await link.click();
   await p.keyboard.press("Control+k");
   await expect(p.locator("dialog:modal")).toHaveCount(1);
   await p.keyboard.press("Escape");
