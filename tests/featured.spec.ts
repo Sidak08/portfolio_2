@@ -34,6 +34,18 @@ test("featured previews work locally and manual selection stops rotation", async
     "background-color",
     "rgb(104, 68, 186)",
   );
+  await expect(active.locator(".phoneNotch")).toBeVisible();
+  await active.getByLabel("Custom status bar color").fill("#ffffff");
+  await expect(active.locator(".phoneStatus")).toHaveCSS(
+    "color",
+    "rgb(0, 0, 0)",
+  );
+  await expect(active.locator(".statusPreview code")).toHaveText("#FFFFFF");
+  await active.getByLabel("Use Midnight").click();
+  await expect(active.locator(".phoneStatus")).toHaveCSS(
+    "color",
+    "rgb(255, 255, 255)",
+  );
   await bill.getByLabel("Show EMNIST").click();
   const canvas = active.locator("canvas");
   const hasInk = () =>
