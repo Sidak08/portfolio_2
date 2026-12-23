@@ -72,12 +72,26 @@ for (const width of [390, 1440]) {
       await expect(
         frame.getByLabel("Select table").locator("option"),
       ).toHaveCount(13);
-      const box = (await canvas.boundingBox())!;
-      const position = {
-        x: box.width * (width === 390 ? 0.5 : 0.455),
-        y: box.height * (width === 390 ? 0.43 : 0.455),
-      };
-      await canvas.click({ position });
+      // Use the rendered transform so these hit tests follow zoom and the
+      // extra tool column that appears while editing.
+      async function clickFloor(x: number, y: number) {
+        const position = await canvas.evaluate(
+          (el: HTMLCanvasElement, point) => {
+            const matrix = el.getContext("2d")!.getTransform();
+            const { x, y } = matrix.transformPoint(point);
+            return { x, y };
+          },
+          { x, y },
+        );
+        await canvas.click({ position });
+      }
+      const booking = frame.locator(".homeReserveDiv.animate");
+      await clickFloor(225, 160); // chair
+      await expect(booking).toHaveCount(0);
+      await clickFloor(75, 160); // booth seat
+      await expect(booking).toHaveCount(0);
+      await clickFloor(225, 201);
+      await expect(booking.locator("h1").first()).toContainText("Square Table");
       await frame.getByRole("button", { name: "Book", exact: true }).click();
       await frame
         .getByRole("textbox", { name: "Name", exact: true })
@@ -92,6 +106,13 @@ for (const width of [390, 1440]) {
       await expect(
         frame.getByText("Round Table", { exact: true }),
       ).toBeVisible();
+      await clickFloor(225, 160);
+      await expect(frame.locator(".infoBoxDiv.animate h1").first()).toHaveText(
+        "Chair",
+      );
+      await frame.getByLabel("Reservations", { exact: true }).click();
+      await expect(booking).toHaveCount(0);
+      await frame.getByLabel("Edit layout").click();
       const picker = frame.getByLabel("Select table");
       await picker.selectOption({ label: "Table 2" });
       const xy = frame.locator(".infoBoxDiv #infoBoxInfo");

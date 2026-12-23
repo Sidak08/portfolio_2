@@ -1,3 +1,5 @@
+import { isTable } from "./floor.js";
+
 // Alternate input for the original canvas. Use the dashboard's selected index
 // so keyboard, touch and mouse visitors all edit the same tables.
 export function TablePicker({ mode, items, selected, select, update }) {
@@ -34,7 +36,7 @@ export function TablePicker({ mode, items, selected, select, update }) {
         <option value="">Select table</option>
         {items.map(
           (item, i) =>
-            item.title.includes("Table") && (
+            isTable(item) && (
               <option key={item.id} value={i}>
                 Table {item.number ?? item.id}
               </option>
@@ -49,7 +51,7 @@ export function TablePicker({ mode, items, selected, select, update }) {
         <span>
           {edit
             ? "Drag to move · Pick an item to add"
-            : "Select to book · Drag to pan"}
+            : "Tap a table to book · Drag to pan"}
         </span>
       )}
     </div>

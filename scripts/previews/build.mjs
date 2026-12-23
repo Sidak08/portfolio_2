@@ -116,15 +116,25 @@ for (const project of projects) {
             if (project.name === "reservations") {
               if (path.endsWith("dashboard/layout.jsx")) {
                 code =
-                  'import {TablePicker} from "table-picker";import {viewport,coordinates,labels} from "axios";' +
+                  'import {TablePicker} from "table-picker";import {viewport,coordinates,labels,isTable} from "axios";' +
                   code
                     .replace(
                       "<BottomBar />",
                       "<TablePicker mode={activeNav} items={elementsArray} selected={activeElement} select={setActiveElement} update={setElementsArray}/>",
                     )
                     .replace(
-                      "<HomeReserve",
-                      "<HomeReserve dismiss={() => setActiveElement(false)}",
+                      /<HomeReserve\s+activeElement=\{activeElement\}/,
+                      "<HomeReserve dismiss={() => setActiveElement(false)} activeElement={isTable(elementsArray[activeElement]) ? activeElement : false}",
+                    )
+                    // Keep furniture editable. Only the reservation view restricts
+                    // its hover outlines and pointer hit tests to tables.
+                    .replace(
+                      /(if \(active == "home"\) \{\s*setCursorStyle\("grab"\);\s*for [^{]+\{)/,
+                      "$1 if (!isTable(elementsArray[i])) continue;",
+                    )
+                    .replace(
+                      /(if \(active === "home"\) \{\s*for [^{]+\{\s*if \()/,
+                      "$1 isTable(elementsArray[i]) &&",
                     )
                     .replaceAll(
                       'context.strokeStyle = "#3F12D7"',

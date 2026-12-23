@@ -3,6 +3,12 @@ const portrait = innerWidth < 500;
 const columns = portrait ? 3 : 4;
 const width = columns * 150,
   height = (12 / columns) * 134;
+const tables = new Set(["Round Table", "Rectangle Table", "Square Table"]);
+export function isTable(item) {
+  return tables.has(item?.title);
+}
+
+const zoom = 0.88;
 let scale, left, top;
 export function viewport(ctx, mode) {
   const sidebar = innerWidth < 500 ? 0 : 64;
@@ -10,10 +16,11 @@ export function viewport(ctx, mode) {
   const header = innerWidth < 500 ? 58 : 0;
   scale = Math.max(
     0.1,
-    Math.min(
-      (innerWidth - sidebar - tools - 24) / width,
-      (innerHeight - header - 74) / height,
-    ),
+    zoom *
+      Math.min(
+        (innerWidth - sidebar - tools - 24) / width,
+        (innerHeight - header - 74) / height,
+      ),
   );
   left = (innerWidth + sidebar + tools - width * scale) / 2;
   top = (innerHeight + header - 42 - height * scale) / 2;

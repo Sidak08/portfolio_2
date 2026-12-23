@@ -3,6 +3,12 @@ const notify = (type) => parent.postMessage("preview:" + type, "*");
 for (const event of ["pointerdown", "focusin", "keydown"]) {
   window.addEventListener(event, () => notify("interact"), { passive: true });
 }
+// When the storefront opens a sheet, its primary action can fall below
+// the portfolio viewport even though it is visible inside the iframe.
+window.addEventListener("focusin", (event) => {
+  const sheet = event.target.closest?.('[role="dialog"]');
+  if (sheet && !sheet.contains(event.relatedTarget)) notify("sheet");
+});
 window.addEventListener("wheel", () => notify("interact"), {
   once: true,
   passive: true,

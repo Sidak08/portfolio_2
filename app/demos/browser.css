@@ -1,5 +1,5 @@
 .browserSpace {
-  height: clamp(480px, 59svh, 670px);
+  height: clamp(510px, 66svh, 760px);
   min-width: 0;
 }
 .projectBrowser[open] {
@@ -85,6 +85,12 @@ html:has(.projectBrowser:modal) {
   color: var(--light);
   text-decoration: underline;
 }
+@media (min-width: 851px) {
+  .demoWindow:has(.previewMode):not(.expanded) {
+    width: min(1280px, 94vw);
+    height: min(92dvh, 1024px);
+  }
+}
 .demoBody.previewMode {
   display: flex;
   flex-direction: column;
@@ -122,7 +128,7 @@ html:has(.projectBrowser:modal) {
     border-radius: 0;
   }
   .browserSpace {
-    height: clamp(416px, 56svh, 540px);
+    height: clamp(448px, 61svh, 610px);
   }
   .previewModes {
     padding: 5px;

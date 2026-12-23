@@ -31,6 +31,10 @@ export function PreviewFrame({
     function message(e: MessageEvent) {
       if (!el.contentWindow || e.source !== el.contentWindow) return;
       if (e.data === "preview:interact") callbacks.current.interact?.();
+      if (e.data === "preview:sheet")
+        el.closest(".projectBrowser:not(:modal)")?.scrollIntoView({
+          block: "nearest",
+        });
       if (e.data === "preview:escape") callbacks.current.escape();
       if (e.data === "preview:ready") clearTimeout(timer);
       if (e.data === "preview:error") {
