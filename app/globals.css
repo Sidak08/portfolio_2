@@ -450,8 +450,16 @@ input::placeholder {
   border-top: 1px solid #292c44;
 }
 /* The biography keeps its reading width. Skills use the whole page. */
+#about,
+#experience {
+  --carousel-half-gap: clamp(26px, 3.25vw, 46px);
+}
 #about {
   padding-inline: 0;
+  padding-bottom: var(--carousel-half-gap);
+}
+#experience {
+  padding-top: var(--carousel-half-gap);
 }
 #about > :is(h2, .columns) {
   margin-inline: var(--gutter);
@@ -1073,8 +1081,7 @@ dialog {
   color: inherit;
 }
 @media (max-width: 900px) {
-  #projects,
-  #experience {
+  #projects {
     padding-top: 40px;
   }
 }
